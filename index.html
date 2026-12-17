@@ -5246,8 +5246,7 @@
         color: #22e5f2;
         text-shadow: 0 0 10px rgba(34, 229, 242, 0.28);
         pointer-events: none;
-        opacity: 0;
-        transition: opacity 180ms ease;
+        opacity: 1;
       }
 
       #btq-app-transition.fx-on .btq-type-box {
@@ -12989,7 +12988,7 @@
           "wallet.bitqoin.cc": true,
         };
         var SAFETY_TIMEOUT_MS = 4000;
-        var FX_DELAY_MS = 650;
+        var FX_DELAY_MS = 0;
         var CHAR_MS = 25;
         var STORAGE_KEY = "btq_last_phrase_idx";
         var PHRASES = [
@@ -13083,11 +13082,16 @@
           overlay.classList.add("is-active");
           overlay.setAttribute("aria-hidden", "false");
           void overlay.offsetWidth;
-          fxTimer = window.setTimeout(function () {
-            fxTimer = null;
+          if (FX_DELAY_MS > 0) {
+            fxTimer = window.setTimeout(function () {
+              fxTimer = null;
+              overlay.classList.add("fx-on");
+              runTyping(liveEl, phrase);
+            }, FX_DELAY_MS);
+          } else {
             overlay.classList.add("fx-on");
             runTyping(liveEl, phrase);
-          }, FX_DELAY_MS);
+          }
           safetyTimer = window.setTimeout(hideTransitionOverlay, SAFETY_TIMEOUT_MS);
         }
 
