@@ -8965,7 +8965,7 @@
       <!-- Cross-Subdomain Transition Overlay -->
       <div id="btq-app-transition" aria-hidden="true">
         <div class="btq-aura-wrap" aria-hidden="true"><div class="btq-aura"></div></div>
-        <img src="./logo.png" alt="" class="btq-transition-mark" decoding="async" />
+        <img src="./logo.png" alt="" class="btq-transition-mark" decoding="sync" loading="eager" />
         <div class="btq-type-box" aria-hidden="true">
           <span class="btq-type-ghost"><span class="btq-type-ghost-text"></span><span class="btq-cursor"></span></span>
           <span class="btq-type-live"><span class="btq-type-live-text"></span><span class="btq-cursor"></span></span>
@@ -12990,13 +12990,18 @@
         var SAFETY_TIMEOUT_MS = 4000;
         var FX_DELAY_MS = 0;
         var CHAR_MS = 25;
-        var STORAGE_KEY = "btq_last_phrase_idx";
+        var CYCLE_NEXT_KEY = "btq_p_next";
+        var CYCLE_CUR_KEY = "btq_p_cur";
+        var CYCLE_TS_KEY = "btq_p_ts";
         var PHRASES = [
           "QUANTUM LEAP\u2026",
-          "POST-QUANTUM\u2026",
           "FUTURE-PROOF\u2026",
-          "QUANTUM SHIELD\u2026",
+          "POST-QUANTUM\u2026",
           "BACK TO THE FUTURE\u2026",
+          "QUANTUM SHIELD\u2026",
+          "UNHACKABLE\u2026",
+          "NEXT-GEN WALLET\u2026",
+          "UNBREAKABLE\u2026",
         ];
         var safetyTimer = null;
         var fxTimer = null;
@@ -13021,20 +13026,38 @@
           }
         }
 
+        function readCycleVal(key) {
+          try {
+            var m = document.cookie.match(new RegExp("(?:^|; )" + key + "=([^;]*)"));
+            if (m) return decodeURIComponent(m[1]);
+          } catch (_) {}
+          try {
+            return window.localStorage.getItem(key);
+          } catch (_) {}
+          return null;
+        }
+
+        function writeCycleVal(key, val) {
+          var s = String(val);
+          try {
+            var parts = [key + "=" + encodeURIComponent(s), "path=/", "max-age=2592000", "SameSite=Lax"];
+            if (/(^|\.)bitqoin\.cc$/i.test(location.hostname)) parts.push("domain=.bitqoin.cc");
+            if (location.protocol === "https:") parts.push("Secure");
+            document.cookie = parts.join("; ");
+          } catch (_) {}
+          try {
+            window.localStorage.setItem(key, s);
+          } catch (_) {}
+        }
+
         function pickPhrase() {
-          var last = -1;
-          try {
-            var raw = window.localStorage.getItem(STORAGE_KEY);
-            if (raw !== null) last = parseInt(raw, 10);
-          } catch (_) {}
-          var idx = Math.floor(Math.random() * PHRASES.length);
-          if (PHRASES.length > 1 && idx === last) {
-            idx = (idx + 1 + Math.floor(Math.random() * (PHRASES.length - 1))) % PHRASES.length;
-          }
-          try {
-            window.localStorage.setItem(STORAGE_KEY, String(idx));
-          } catch (_) {}
-          return PHRASES[idx];
+          var len = PHRASES.length;
+          var next = parseInt(readCycleVal(CYCLE_NEXT_KEY) || "0", 10);
+          if (isNaN(next) || next < 0 || next >= len) next = 0;
+          writeCycleVal(CYCLE_CUR_KEY, next);
+          writeCycleVal(CYCLE_TS_KEY, Date.now());
+          writeCycleVal(CYCLE_NEXT_KEY, (next + 1) % len);
+          return PHRASES[next];
         }
 
         function runTyping(el, phrase) {
@@ -13085,7 +13108,6 @@
             hideTransitionOverlay();
           }
         });
-        window.addEventListener("pagehide", hideTransitionOverlay);
 
         document.addEventListener("click", function (event) {
           if (
