@@ -5150,7 +5150,7 @@
         touch-action: manipulation;
       }
 
-      /* Full-screen cross-subdomain navigation transition overlay */
+      /* Full-screen cross-subdomain navigation transition overlay (Option B) */
       #btq-app-transition {
         position: fixed;
         inset: 0;
@@ -5178,35 +5178,147 @@
 
       #btq-app-transition:empty::before {
         content: "";
-        width: 56px;
-        height: 56px;
+        width: 72px;
+        height: 72px;
         background: url("./logo.png") center / contain no-repeat;
-        animation: btqTransitionPulse 1.4s ease-in-out infinite;
+        filter: drop-shadow(0 0 14px rgba(34, 229, 242, 0.22));
+        animation: btqTransitionBreathe 2.2s ease-in-out infinite;
+      }
+
+      #btq-app-transition .btq-aura-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 320ms ease;
+      }
+
+      #btq-app-transition.fx-on .btq-aura-wrap {
+        opacity: 1;
+      }
+
+      #btq-app-transition .btq-aura {
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(34, 229, 242, 0.55) 0%,
+          rgba(34, 229, 242, 0.14) 45%,
+          transparent 72%
+        );
+        animation: btqTransitionAura 2.2s ease-in-out infinite;
       }
 
       #btq-app-transition .btq-transition-mark,
       #btq-app-transition img,
       #btq-app-transition svg {
+        position: relative;
+        z-index: 2;
         display: block;
-        width: 56px;
-        height: 56px;
+        width: 72px;
+        height: 72px;
         object-fit: contain;
         user-select: none;
         pointer-events: none;
-        animation: btqTransitionPulse 1.4s ease-in-out infinite;
+        filter: drop-shadow(0 0 14px rgba(34, 229, 242, 0.22));
+        animation: btqTransitionBreathe 2.2s ease-in-out infinite;
       }
 
-      @keyframes btqTransitionPulse {
+      #btq-app-transition .btq-type-box {
+        position: absolute;
+        top: calc(50% + 58px);
+        left: 50%;
+        z-index: 3;
+        transform: translateX(-50%);
+        display: inline-grid;
+        justify-items: start;
+        align-items: center;
+        min-height: 18px;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: #22e5f2;
+        text-shadow: 0 0 10px rgba(34, 229, 242, 0.28);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+
+      #btq-app-transition.fx-on .btq-type-box {
+        opacity: 1;
+      }
+
+      #btq-app-transition .btq-type-ghost,
+      #btq-app-transition .btq-type-live {
+        grid-area: 1 / 1;
+        white-space: pre;
+      }
+
+      #btq-app-transition .btq-type-ghost {
+        visibility: hidden;
+      }
+
+      #btq-app-transition .btq-cursor {
+        display: inline-block;
+        width: 0.56em;
+        height: 0.95em;
+        margin-left: 3px;
+        vertical-align: -0.13em;
+        background: currentColor;
+        animation: btqTransitionBlink 0.9s steps(1, end) infinite;
+      }
+
+      #btq-app-transition .btq-type-ghost .btq-cursor {
+        animation: none;
+      }
+
+      @keyframes btqTransitionBreathe {
         0%,
         100% {
-          opacity: 1;
-          transform: scale(0.97);
-          filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.22));
+          opacity: 0.86;
+          transform: scale(0.96);
         }
         50% {
           opacity: 1;
-          transform: scale(1.03);
-          filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.48));
+          transform: scale(1.04);
+        }
+      }
+
+      @keyframes btqTransitionAura {
+        0%,
+        100% {
+          opacity: 0.28;
+          transform: scale(0.84);
+        }
+        50% {
+          opacity: 0.85;
+          transform: scale(1.18);
+        }
+      }
+
+      @keyframes btqTransitionBlink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #btq-app-transition .btq-transition-mark,
+        #btq-app-transition .btq-aura,
+        #btq-app-transition .btq-cursor,
+        #btq-app-transition:empty::before {
+          animation: none;
         }
       }
 
@@ -8853,7 +8965,12 @@
 
       <!-- Cross-Subdomain Transition Overlay -->
       <div id="btq-app-transition" aria-hidden="true">
+        <div class="btq-aura-wrap" aria-hidden="true"><div class="btq-aura"></div></div>
         <img src="./logo.png" alt="" class="btq-transition-mark" decoding="async" />
+        <div class="btq-type-box" aria-hidden="true">
+          <span class="btq-type-ghost"><span class="btq-type-ghost-text"></span><span class="btq-cursor"></span></span>
+          <span class="btq-type-live"><span class="btq-type-live-text"></span><span class="btq-cursor"></span></span>
+        </div>
       </div>
     </div>
 
@@ -12872,17 +12989,81 @@
           "wallet.bitqoin.cc": true,
         };
         var SAFETY_TIMEOUT_MS = 4000;
+        var FX_DELAY_MS = 650;
+        var CHAR_MS = 25;
+        var STORAGE_KEY = "btq_last_phrase_idx";
+        var PHRASES = [
+          "QUANTUM LEAP\u2026",
+          "POST-QUANTUM\u2026",
+          "FUTURE-PROOF\u2026",
+          "QUANTUM SHIELD\u2026",
+          "BACK TO THE FUTURE\u2026",
+        ];
         var safetyTimer = null;
+        var fxTimer = null;
+        var typeTimer = null;
 
         function getOverlay() {
           return document.getElementById("btq-app-transition");
         }
 
-        function hideTransitionOverlay() {
+        function clearTimers() {
           if (safetyTimer !== null) {
             clearTimeout(safetyTimer);
             safetyTimer = null;
           }
+          if (fxTimer !== null) {
+            clearTimeout(fxTimer);
+            fxTimer = null;
+          }
+          if (typeTimer !== null) {
+            clearTimeout(typeTimer);
+            typeTimer = null;
+          }
+        }
+
+        function pickPhrase() {
+          var last = -1;
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (raw !== null) last = parseInt(raw, 10);
+          } catch (_) {}
+          var idx = Math.floor(Math.random() * PHRASES.length);
+          if (PHRASES.length > 1 && idx === last) {
+            idx = (idx + 1 + Math.floor(Math.random() * (PHRASES.length - 1))) % PHRASES.length;
+          }
+          try {
+            window.localStorage.setItem(STORAGE_KEY, String(idx));
+          } catch (_) {}
+          return PHRASES[idx];
+        }
+
+        function runTyping(el, phrase) {
+          if (!el) return;
+          var reduced =
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduced) {
+            el.textContent = phrase;
+            return;
+          }
+          var i = 0;
+          function step() {
+            if (i < phrase.length) {
+              i++;
+              el.textContent = phrase.slice(0, i);
+              if (i < phrase.length) {
+                typeTimer = window.setTimeout(step, CHAR_MS);
+              } else {
+                typeTimer = null;
+              }
+            }
+          }
+          step();
+        }
+
+        function hideTransitionOverlay() {
+          clearTimers();
           var overlay = getOverlay();
           if (!overlay) return;
           overlay.classList.remove("is-active");
@@ -12892,12 +13073,21 @@
         function showTransitionOverlay() {
           var overlay = getOverlay();
           if (!overlay) return;
-          if (safetyTimer !== null) {
-            clearTimeout(safetyTimer);
-          }
+          clearTimers();
+          var phrase = pickPhrase();
+          var ghostEl = overlay.querySelector(".btq-type-ghost-text");
+          var liveEl = overlay.querySelector(".btq-type-live-text");
+          if (ghostEl) ghostEl.textContent = phrase;
+          if (liveEl) liveEl.textContent = "";
+          overlay.classList.remove("fx-on");
           overlay.classList.add("is-active");
           overlay.setAttribute("aria-hidden", "false");
           void overlay.offsetWidth;
+          fxTimer = window.setTimeout(function () {
+            fxTimer = null;
+            overlay.classList.add("fx-on");
+            runTyping(liveEl, phrase);
+          }, FX_DELAY_MS);
           safetyTimer = window.setTimeout(hideTransitionOverlay, SAFETY_TIMEOUT_MS);
         }
 
