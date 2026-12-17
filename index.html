@@ -13039,26 +13039,7 @@
 
         function runTyping(el, phrase) {
           if (!el) return;
-          var reduced =
-            window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (reduced) {
-            el.textContent = phrase;
-            return;
-          }
-          var i = 0;
-          function step() {
-            if (i < phrase.length) {
-              i++;
-              el.textContent = phrase.slice(0, i);
-              if (i < phrase.length) {
-                typeTimer = window.setTimeout(step, CHAR_MS);
-              } else {
-                typeTimer = null;
-              }
-            }
-          }
-          step();
+          el.textContent = phrase;
         }
 
         function hideTransitionOverlay() {
