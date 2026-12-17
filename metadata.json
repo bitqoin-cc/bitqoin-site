@@ -1,0 +1,8 @@
+{
+  "name": "Bitqoin",
+  "description": "Quantum-resistant Bitqoin (BTQ) wallet and portal on QRL Mainnet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
