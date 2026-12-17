@@ -5173,9 +5173,7 @@
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        transition:
-          opacity 120ms ease,
-          visibility 0s linear 0s;
+        transition: none;
       }
 
       #btq-app-transition:empty::before {
@@ -5201,7 +5199,7 @@
       @keyframes btqTransitionPulse {
         0%,
         100% {
-          opacity: 0.78;
+          opacity: 1;
           transform: scale(0.97);
           filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.22));
         }
