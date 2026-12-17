@@ -13073,28 +13073,34 @@
           overlay.setAttribute("aria-hidden", "true");
         }
 
-        function showTransitionOverlay() {
+        function showTransitionOverlay(withText) {
           var overlay = getOverlay();
           if (!overlay) return;
           clearTimers();
-          var phrase = pickPhrase();
           var ghostEl = overlay.querySelector(".btq-type-ghost-text");
           var liveEl = overlay.querySelector(".btq-type-live-text");
-          if (ghostEl) ghostEl.textContent = phrase;
-          if (liveEl) liveEl.textContent = "";
           overlay.classList.remove("fx-on");
           overlay.classList.add("is-active");
           overlay.setAttribute("aria-hidden", "false");
-          void overlay.offsetWidth;
-          if (FX_DELAY_MS > 0) {
-            fxTimer = window.setTimeout(function () {
-              fxTimer = null;
+          if (withText) {
+            var phrase = pickPhrase();
+            if (ghostEl) ghostEl.textContent = phrase;
+            if (liveEl) liveEl.textContent = "";
+            void overlay.offsetWidth;
+            if (FX_DELAY_MS > 0) {
+              fxTimer = window.setTimeout(function () {
+                fxTimer = null;
+                overlay.classList.add("fx-on");
+                runTyping(liveEl, phrase);
+              }, FX_DELAY_MS);
+            } else {
               overlay.classList.add("fx-on");
               runTyping(liveEl, phrase);
-            }, FX_DELAY_MS);
+            }
           } else {
-            overlay.classList.add("fx-on");
-            runTyping(liveEl, phrase);
+            if (ghostEl) ghostEl.textContent = "";
+            if (liveEl) liveEl.textContent = "";
+            void overlay.offsetWidth;
           }
           safetyTimer = window.setTimeout(hideTransitionOverlay, SAFETY_TIMEOUT_MS);
         }
@@ -13161,7 +13167,7 @@
             return;
           }
 
-          showTransitionOverlay();
+          showTransitionOverlay(host === "wallet.bitqoin.cc");
         });
       })();
     </script>
