@@ -8466,12 +8466,13 @@
             class="btq-form"
             name="btq-contact"
             method="POST"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
+            action="https://api.web3forms.com/submit"
             novalidate
           >
-            <input type="hidden" name="form-name" value="btq-contact" />
-            <div style="display:none;"><input name="bot-field" /></div>
+            <input type="hidden" name="access_key" value="8c0d350c-4eac-4f8b-b83b-b271e43d78b9" />
+            <input type="hidden" name="subject" value="New Contact Message — Bitqoin.cc" />
+            <input type="hidden" name="from_name" value="Bitqoin.cc Contact Form" />
+            <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
 
             <div class="btq-field">
               <label class="btq-label" for="contact-name">
@@ -11853,13 +11854,15 @@
               contactSubmitBtn.textContent = "Sending...";
             }
 
-            var encoded = new URLSearchParams({
-              "form-name": "btq-contact",
-              "bot-field": "",
-              name: contactName.value,
-              email: contactEmail.value,
-              message: contactMessage.value,
-            }).toString();
+            var payload = JSON.stringify({
+              access_key: "8c0d350c-4eac-4f8b-b83b-b271e43d78b9",
+              subject: "New Contact Message — Bitqoin.cc",
+              from_name: "Bitqoin.cc Contact Form",
+              botcheck: false,
+              name: contactName.value.trim(),
+              email: contactEmail.value.trim(),
+              message: contactMessage.value.trim(),
+            });
 
             var showSuccess = function () {
               contactForm.style.display = "none";
@@ -11869,6 +11872,13 @@
               if (stage) stage.scrollTop = 0;
             };
 
+            var showError = function (msg) {
+              if (contactError) {
+                contactError.textContent = msg || "Unable to send message right now. Please try again.";
+                contactError.classList.add("visible");
+              }
+            };
+
             var resetButton = function () {
               if (contactSubmitBtn) {
                 contactSubmitBtn.disabled = false;
@@ -11876,16 +11886,25 @@
               }
             };
 
-            fetch("/", {
+            fetch("https://api.web3forms.com/submit", {
               method: "POST",
-              headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body: encoded,
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: payload,
             })
-              .then(function () {
-                showSuccess();
+              .then(function (res) {
+                return res.json().then(function (data) {
+                  if (res.ok && data && data.success) {
+                    showSuccess();
+                  } else {
+                    showError((data && data.message) || "Unable to send message right now. Please try again.");
+                  }
+                });
               })
               .catch(function () {
-                showSuccess();
+                showError("Network error. Please check your connection and try again.");
               })
               .finally(function () {
                 resetButton();
