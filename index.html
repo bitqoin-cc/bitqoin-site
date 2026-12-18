@@ -62,8 +62,8 @@
     />
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preload" as="image" href="./vault-poster.webp" media="(pointer: fine)" fetchpriority="high" />
-    <link rel="preload" as="image" href="./vault-poster-mobile.webp" media="(pointer: coarse)" fetchpriority="high" />
+    <link rel="preload" as="image" href="./vault-poster.webp?v=2" media="(pointer: fine)" fetchpriority="high" />
+    <link rel="preload" as="image" href="./vault-poster-mobile.webp?v=2" media="(pointer: coarse)" fetchpriority="high" />
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin />
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js" crossorigin />
 
@@ -95,7 +95,19 @@
       defer
     ></script>
 
+    <script>
+      (function () {
+        var h = window.location.hash ? window.location.hash.toLowerCase() : "";
+        if (/^#(btq|token|onboarding|airdrop|docs|faq|news|about|contact)$/.test(h)) {
+          document.documentElement.classList.add("btq-hash-boot");
+          window.setTimeout(function () {
+            document.documentElement.classList.remove("btq-hash-boot");
+          }, 2500);
+        }
+      })();
+    </script>
     <style>
+      html.btq-hash-boot #view-home { display: none !important; }
       /* ==========================================================================
          Bitqoin (bitqoin.cc) — Foundational App Shell Styles
          Ultra-minimal, mobile-first native-app feel on solid pitch-black (#000000)
@@ -5634,7 +5646,7 @@
                   title="Open Documentation"
                 >
                   <div class="vault-glow" aria-hidden="true"></div>
-                  <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"><picture class="vault-poster"><source srcset="./vault-poster-mobile.webp" media="(pointer: coarse)" /><img src="./vault-poster.webp" alt="" class="vault-poster-img" width="218" height="141" decoding="sync" fetchpriority="high" /></picture></div>
+                  <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"><picture class="vault-poster"><source srcset="./vault-poster-mobile.webp?v=2" media="(pointer: coarse)" /><img src="./vault-poster.webp?v=2" alt="" class="vault-poster-img" width="218" height="141" decoding="sync" fetchpriority="high" /></picture></div>
                 </button>
               </div>
 
@@ -12078,6 +12090,7 @@
         if (!routeFromHash()) {
           showView("view-home");
         }
+        document.documentElement.classList.remove("btq-hash-boot");
 
         // =====================================================================
         // Cryptographic Hex-Decode Reveal for H1 Headline
