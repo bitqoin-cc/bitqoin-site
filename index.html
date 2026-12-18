@@ -62,7 +62,8 @@
     />
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preload" as="image" href="./vault-poster.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./vault-poster.webp" media="(pointer: fine)" fetchpriority="high" />
+    <link rel="preload" as="image" href="./vault-poster-mobile.webp" media="(pointer: coarse)" fetchpriority="high" />
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin />
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js" crossorigin />
 
@@ -580,10 +581,18 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: contain;
+        display: block;
         pointer-events: none;
         opacity: 1;
         transition: opacity 260ms ease;
+      }
+
+      .vault-3d-mount .vault-poster-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
       }
 
       .vault-3d-mount.is-ready .vault-poster {
@@ -835,7 +844,7 @@
         border: none;
         border-radius: 8px;
         background: transparent;
-        color: var(--text-muted);
+        color: #ffffff;
         cursor: pointer;
         user-select: none;
         transition:
@@ -4545,28 +4554,6 @@
         font-weight: 600;
       }
 
-      /* Subtle active hairline bar along top edge of active tab */
-      .mobile-tab::before {
-        content: "";
-        position: absolute;
-        top: -4px;
-        left: 50%;
-        width: 24px;
-        height: 2px;
-        border-radius: 999px;
-        background: var(--accent-cyan);
-        opacity: 0;
-        transform: translateX(-50%) scaleX(0.4);
-        transition:
-          opacity 180ms var(--ease-out),
-          transform 180ms var(--ease-out);
-      }
-
-      .mobile-tab.active::before {
-        opacity: 1;
-        transform: translateX(-50%) scaleX(1);
-      }
-
       /* ==========================================================================
          3B. Minimal Desktop Footer (min-width: 768px)
          Hidden on mobile; clean, unboxed typography on desktop
@@ -5260,15 +5247,16 @@
       #btq-app-transition .btq-type-box {
         position: absolute;
         top: calc(50% + 58px);
-        left: 50%;
+        left: 0;
+        right: 0;
         z-index: 3;
-        transform: translateX(-50%);
-        display: inline-grid;
-        justify-items: start;
+        display: flex;
+        justify-content: center;
         align-items: center;
-        min-height: 18px;
+        height: 18px;
         font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
         font-size: 11.5px;
+        line-height: 18px;
         letter-spacing: 0.13em;
         text-transform: uppercase;
         color: #22e5f2;
@@ -5296,17 +5284,11 @@
       }
 
       #btq-app-transition .btq-type-ghost {
-        visibility: hidden;
+        display: none;
       }
 
       #btq-app-transition .btq-cursor {
-        display: inline-block;
-        width: 0.56em;
-        height: 0.95em;
-        margin-left: 3px;
-        vertical-align: -0.13em;
-        background: currentColor;
-        animation: btqTransitionBlink 0.9s steps(1, end) infinite;
+        display: none;
       }
 
       #btq-app-transition .btq-type-ghost .btq-cursor {
@@ -5652,7 +5634,7 @@
                   title="Open Documentation"
                 >
                   <div class="vault-glow" aria-hidden="true"></div>
-                  <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"><img src="./vault-poster.webp" alt="" class="vault-poster" width="218" height="141" decoding="sync" fetchpriority="high" /></div>
+                  <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"><picture class="vault-poster"><source srcset="./vault-poster-mobile.webp" media="(pointer: coarse)" /><img src="./vault-poster.webp" alt="" class="vault-poster-img" width="218" height="141" decoding="sync" fetchpriority="high" /></picture></div>
                 </button>
               </div>
 
