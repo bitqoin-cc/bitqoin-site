@@ -61,6 +61,9 @@
       rel="stylesheet"
     />
 
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin />
+
     <!-- Three.js ES Module Import Map (3D Bank Vault on Home View) -->
     <script type="importmap">
       {
@@ -13005,16 +13008,7 @@
         var CYCLE_NEXT_KEY = "btq_p_next";
         var CYCLE_CUR_KEY = "btq_p_cur";
         var CYCLE_TS_KEY = "btq_p_ts";
-        var PHRASES = [
-          "QUANTUM LEAP",
-          "FUTURE-PROOF",
-          "POST-QUANTUM",
-          "BACK TO THE FUTURE",
-          "QUANTUM SHIELD",
-          "UNHACKABLE",
-          "NEXT-GEN WALLET",
-          "UNBREAKABLE",
-        ];
+        var PHRASES = ["QUANTUM LEAP"];
         var safetyTimer = null;
         var fxTimer = null;
         var typeTimer = null;
