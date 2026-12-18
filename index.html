@@ -5229,6 +5229,10 @@
         animation: btqTransitionBreathe 2.2s ease-in-out infinite;
       }
 
+      #btq-app-transition.is-active .btq-aura-wrap {
+        opacity: 1;
+      }
+
       #btq-app-transition .btq-type-box {
         position: absolute;
         top: calc(50% + 58px);
@@ -5246,11 +5250,19 @@
         color: #22e5f2;
         text-shadow: 0 0 10px rgba(34, 229, 242, 0.28);
         pointer-events: none;
-        opacity: 1;
+        opacity: 0;
+        visibility: hidden;
       }
 
       #btq-app-transition.fx-on .btq-type-box {
         opacity: 1;
+        visibility: visible;
+      }
+
+      @media (max-width: 767px) {
+        #btq-app-transition {
+          bottom: calc(72px + env(safe-area-inset-bottom));
+        }
       }
 
       #btq-app-transition .btq-type-ghost,
@@ -12994,14 +13006,14 @@
         var CYCLE_CUR_KEY = "btq_p_cur";
         var CYCLE_TS_KEY = "btq_p_ts";
         var PHRASES = [
-          "QUANTUM LEAP\u2026",
-          "FUTURE-PROOF\u2026",
-          "POST-QUANTUM\u2026",
-          "BACK TO THE FUTURE\u2026",
-          "QUANTUM SHIELD\u2026",
-          "UNHACKABLE\u2026",
-          "NEXT-GEN WALLET\u2026",
-          "UNBREAKABLE\u2026",
+          "QUANTUM LEAP",
+          "FUTURE-PROOF",
+          "POST-QUANTUM",
+          "BACK TO THE FUTURE",
+          "QUANTUM SHIELD",
+          "UNHACKABLE",
+          "NEXT-GEN WALLET",
+          "UNBREAKABLE",
         ];
         var safetyTimer = null;
         var fxTimer = null;
