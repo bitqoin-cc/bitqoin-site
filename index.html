@@ -62,7 +62,9 @@
     />
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preload" as="image" href="./vault-poster.webp" fetchpriority="high" />
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin />
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js" crossorigin />
 
     <!-- Three.js ES Module Import Map (3D Bank Vault on Home View) -->
     <script type="importmap">
@@ -571,18 +573,37 @@
         height: clamp(128px, 18.5dvh, 158px);
         display: block;
         opacity: 1;
-        filter: contrast(1.06);
       }
 
-      .vault-3d-mount.is-ready {
+      .vault-3d-mount .vault-poster {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
         opacity: 1;
+        transition: opacity 260ms ease;
+      }
+
+      .vault-3d-mount.is-ready .vault-poster {
+        opacity: 0;
       }
 
       .vault-3d-mount canvas {
+        position: relative;
+        z-index: 1;
         display: block;
         width: 100%;
         height: 100%;
         pointer-events: none;
+        opacity: 0;
+        filter: contrast(1.06);
+        transition: opacity 260ms ease;
+      }
+
+      .vault-3d-mount.is-ready canvas {
+        opacity: 1;
       }
 
       /* ==========================================================================
@@ -809,9 +830,9 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 36px;
-        height: 36px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        width: 40px;
+        height: 40px;
+        border: none;
         border-radius: 8px;
         background: transparent;
         color: var(--text-muted);
@@ -5432,8 +5453,8 @@
           <details id="header-mobile-menu" class="header-mobile-menu">
             <summary class="header-menu-toggle" aria-label="Settings and Menu">
               <svg
-                width="18"
-                height="18"
+                width="24"
+                height="24"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -5442,10 +5463,8 @@
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <circle cx="12" cy="12" r="3" />
-                <path
-                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
-                />
+                <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </summary>
             <div
@@ -5633,7 +5652,7 @@
                   title="Open Documentation"
                 >
                   <div class="vault-glow" aria-hidden="true"></div>
-                  <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"></div>
+                  <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"><img src="./vault-poster.webp" alt="" class="vault-poster" width="218" height="141" decoding="sync" fetchpriority="high" /></div>
                 </button>
               </div>
 
@@ -12056,6 +12075,17 @@
           }
           if (hash === "#onboarding" || hash === "#airdrop") {
             showView("view-airdrop");
+            return true;
+          }
+          var hashMap = {
+            "#docs": "view-docs",
+            "#faq": "view-faq",
+            "#news": "view-news",
+            "#about": "view-about",
+            "#contact": "view-contact",
+          };
+          if (hashMap[hash]) {
+            showView(hashMap[hash]);
             return true;
           }
           return false;
