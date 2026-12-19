@@ -1110,6 +1110,31 @@
         animation: viewFadeIn 180ms var(--ease-out);
       }
 
+      #center-stage > .view.active:not(#view-home) {
+        animation: btqOpticalFocus 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        will-change: opacity, filter, transform;
+      }
+
+      @keyframes btqOpticalFocus {
+        0% {
+          opacity: 0;
+          filter: blur(8px);
+          transform: translateY(14px) scale(0.985);
+        }
+        100% {
+          opacity: 1;
+          filter: blur(0);
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #center-stage > .view.active:not(#view-home) {
+          animation: none;
+          will-change: auto;
+        }
+      }
+
       @keyframes viewFadeIn {
         from {
           opacity: 0;
