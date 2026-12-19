@@ -1111,8 +1111,7 @@
       }
 
       #center-stage > .view.active:not(#view-home) {
-        animation: btqOpticalFocus 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-        will-change: opacity, filter, transform;
+        animation: btqOpticalFocus 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
       }
 
       @keyframes btqOpticalFocus {
@@ -1123,15 +1122,14 @@
         }
         100% {
           opacity: 1;
-          filter: blur(0);
-          transform: translateY(0) scale(1);
+          filter: none;
+          transform: none;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
         #center-stage > .view.active:not(#view-home) {
           animation: none;
-          will-change: auto;
         }
       }
 
