@@ -207,6 +207,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
+        white-space: nowrap;
         margin: 10px 0 0;
         padding: 6px 10px;
         border: none;
@@ -214,6 +215,7 @@
         font-family: var(--font-mono);
         font-size: 10.5px;
         font-weight: 600;
+        line-height: 1;
         letter-spacing: 0.16em;
         text-transform: uppercase;
         color: #b4bece;
@@ -225,10 +227,19 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 21px;
+        flex-shrink: 0;
+        position: relative;
+        top: -0.5px;
         line-height: 1;
+        letter-spacing: 0;
         color: rgba(0, 240, 255, 0.72);
         transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
+      }
+
+      .home-proof-arrow svg {
+        display: block;
+        width: 20px;
+        height: 12px;
       }
 
       .home-proof-section:has(#btn-vault-emblem:hover, #btn-vault-emblem:focus-visible, .home-proof-heading:hover, .home-proof-heading:focus-visible) .home-proof-heading {
@@ -5933,7 +5944,7 @@
               onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;"
             >
               <span>Proof of Quantum Resistance</span>
-              <span class="home-proof-arrow" aria-hidden="true">→</span>
+              <span class="home-proof-arrow" aria-hidden="true"><svg viewBox="0 0 20 12" width="20" height="12" fill="none" aria-hidden="true"><path d="M1 6H18.5M13.5 1.75L18.5 6L13.5 10.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
             </button>
           </div>
 
