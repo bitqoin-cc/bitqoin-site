@@ -3395,30 +3395,13 @@
         flex-shrink: 0;
         display: block;
       }
-.btq-deposit-panel.active {
-        display: block;
-      }
-.btq-deposit-chains {
-        margin: 0 0 12px;
-        font-size: 12.5px;
-        line-height: 1.45;
-        color: var(--text-muted);
-      }
-
-      .btq-address-row {
+.btq-address-row {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
         gap: 12px;
       }
-.btq-deposit-subnote {
-        margin: 10px 0 0;
-        font-size: 12px;
-        line-height: 1.45;
-        color: var(--accent-emerald);
-      }
-
-      /* EVM & QRL Minimalist Payment Panel & Progressive Disclosure */
+/* EVM & QRL Minimalist Payment Panel & Progressive Disclosure */
 .btq-direct-controls {
         display: none;
         margin-bottom: 12px;
@@ -3665,38 +3648,6 @@
       }
 
       /* Progressive Disclosure Stage (Hidden Until a Method Is Selected) */
-.btq-step2-stage.visible {
-        display: block;
-        animation: viewFadeIn 190ms var(--ease-out);
-      }
-.btq-step2-stage[data-pay-mode="wallet"] #btq-manual-clean-card {
-        display: none;
-      }
-.btq-step2-stage[data-pay-mode="manual"] #btq-wallet-panels {
-        display: none;
-      }
-/* Ultra-Compact Zero-Scroll Overrides Scoped Strictly to #view-btq */
-#view-btq .view-heading {
-        font-size: clamp(1.35rem, 3vw, 1.65rem);
-        margin-bottom: 4px;
-      }
-#view-btq .btq-stepper {
-        margin: 0 0 12px;
-        padding: 0 0 8px;
-      }
-#view-btq .btq-pay-tab {
-        min-height: 36px;
-        padding: 6px 8px;
-        font-size: 13px;
-      }
-#view-btq .btq-direct-card {
-        padding: 12px 14px;
-      }
-#view-btq .btq-direct-btn {
-        min-height: 42px;
-        padding: 10px 16px;
-        font-size: 15px;
-      }
 #btq-step-2 .btq-step-actions {
         margin-top: 10px;
         gap: 10px;
@@ -4827,13 +4778,7 @@
 .btq-step-indicator {
           font-size: 13px;
         }
-#view-btq .btq-pay-tab {
-          min-height: 36px;
-          padding: 6px 8px;
-          font-size: 13px;
-        }
-
-        #center-stage > #view-btq {
+#center-stage > #view-btq {
           max-width: 600px;
         }
 
@@ -8174,7 +8119,7 @@
           });
         })();
 
-        // Hash routing: automatically open #view-btq for #btq, #view-token for #token, and #view-airdrop for #onboarding or #airdrop
+        // Hash routing: open #view-token for #btq/#token, and #view-airdrop for #onboarding or #airdrop
         function routeFromHash() {
           var hash = window.location.hash ? window.location.hash.toLowerCase() : "";
           if (hash === "#btq") {
