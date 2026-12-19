@@ -5527,7 +5527,7 @@
 }
 .btq-ft-panel--info .desktop-nav-link, .btq-ft-panel--info .btq-footer-link {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  text-transform: uppercase; letter-spacing: 0.12em; color: #ffffff; text-decoration: none; border-bottom: none;
+  text-transform: uppercase; letter-spacing: 0.12em; color: #b4bece; text-decoration: none; border-bottom: none;
   transition: color 180ms ease, text-shadow 180ms ease;
 }
 .btq-ft-panel--info .desktop-nav-link:hover, .btq-ft-panel--info .desktop-nav-link.active, .btq-ft-panel--info .btq-footer-link:hover {
@@ -5536,11 +5536,11 @@
 .btq-ft-panel .footer-sep, .btq-ft-panel .btq-footer-sep { color: rgba(0, 240, 255, 0.45); }
 .btq-ft-panel--token .footer-token-row, .btq-ft-panel--token .btq-footer-token-row,
 .btq-ft-panel--token .footer-notice, .btq-ft-panel--token .btq-footer-notice {
-  color: #ffffff; white-space: nowrap; flex-wrap: nowrap; margin: 0;
+  color: #b4bece; white-space: nowrap; flex-wrap: nowrap; margin: 0;
 }
 .btq-ft-panel--token .footer-token-id, .btq-ft-panel--token .btq-footer-token-id,
 .btq-ft-panel--token .footer-notice-link, .btq-ft-panel--token .footer-link {
-  color: #ffffff; text-decoration: none; transition: color 180ms ease, text-shadow 180ms ease;
+  color: #b4bece; text-decoration: none; transition: color 180ms ease, text-shadow 180ms ease;
 }
 .btq-ft-panel--token .footer-token-id:hover, .btq-ft-panel--token .btq-footer-token-id:hover,
 .btq-ft-panel--token .footer-notice-link:hover, .btq-ft-panel--token .footer-link:hover {
@@ -5567,7 +5567,7 @@
   border-bottom: none;
   background: transparent;
   box-shadow: none;
-  color: #ffffff;
+  color: #b4bece;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
@@ -5607,33 +5607,33 @@
   justify-content: center;
   gap: 8px;
   padding: 0;
-  color: #ffffff;
+  color: #b4bece;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-transform: none;
 }
 
 .btq-ft-panel--token .footer-token-label {
-  color: #ffffff;
+  color: #b4bece;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-transform: none;
 }
 
 .btq-ft-panel--token .footer-token-id {
-  color: #ffffff;
+  color: #b4bece;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-transform: none;
   text-decoration: none;
   border-bottom: none;
   transition:
@@ -5652,15 +5652,15 @@
 .btq-ft-panel--token .btq-copy-btn.footer-token-copy {
   min-height: 18px;
   padding: 1px 7px;
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.05);
+  color: #b4bece;
+  border-color: rgba(180, 190, 206, 0.28);
+  background: rgba(180, 190, 206, 0.06);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 500;
   line-height: 1.15;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-transform: none;
   transition:
     color 160ms var(--ease-out),
     text-shadow 160ms var(--ease-out),
@@ -5679,13 +5679,13 @@
 .btq-ft-panel--token .footer-notice {
   margin: 0;
   padding: 0;
-  color: #ffffff;
+  color: #b4bece;
   font-family: var(--font-mono);
-  font-size: clamp(8px, 0.8vw, 10.5px);
+  font-size: clamp(9.5px, 0.88vw, 11px);
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -5695,35 +5695,6 @@
   font-size: inherit;
   font-weight: 600;
   text-shadow: 0 0 8px rgba(0, 240, 255, 0.35);
-}
-
-.btq-ft-panel--token .footer-notice .footer-sep {
-  color: rgba(0, 240, 255, 0.45);
-  font-family: var(--font-mono);
-  font-size: inherit;
-}
-
-.btq-ft-panel--token .footer-notice-link {
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: inherit;
-  font-weight: 500;
-  line-height: inherit;
-  letter-spacing: inherit;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-bottom: none;
-  transition:
-    color 160ms var(--ease-out),
-    text-shadow 160ms var(--ease-out);
-}
-
-.btq-ft-panel--token .footer-notice-link:hover,
-.btq-ft-panel--token .footer-notice-link.active {
-  color: #00f0ff;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
-  text-decoration: none;
-  border-bottom: none;
 }
 
     </style>
@@ -9250,6 +9221,8 @@
                 <button type="button" class="desktop-nav-link" data-target="view-about">About</button>
                 <span class="footer-sep" aria-hidden="true">·</span>
                 <button type="button" class="desktop-nav-link" data-target="view-contact">Contact</button>
+                <span class="footer-sep" aria-hidden="true">·</span>
+                <button type="button" class="desktop-nav-link" data-target="view-doc-disclosures">Disclaimer</button>
               </nav>
             </div>
 
@@ -9261,8 +9234,7 @@
               </div>
             
               <p class="footer-notice">
-                Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid addresses start with <code>Q</code>). <span class="footer-sep" aria-hidden="true">·</span>
-                <button type="button" class="footer-notice-link" data-target="view-doc-disclosures">Legal Disclaimer</button>
+                Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid addresses start with <code>Q</code>).
               </p>
             </div>
           </div>
