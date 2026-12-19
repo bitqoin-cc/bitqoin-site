@@ -98,7 +98,7 @@
     <script>
       (function () {
         var h = window.location.hash ? window.location.hash.toLowerCase() : "";
-        if (/^#(btq|token|onboarding|airdrop|docs|faq|news|about|contact)$/.test(h)) {
+        if (/^#(btq|token|onboarding|airdrop|docs|faq|news|about|contact|disclaimer)$/.test(h)) {
           document.documentElement.classList.add("btq-hash-boot");
           window.setTimeout(function () {
             document.documentElement.classList.remove("btq-hash-boot");
@@ -12342,6 +12342,7 @@
             "#news": "view-news",
             "#about": "view-about",
             "#contact": "view-contact",
+            "#disclaimer": "view-doc-disclosures",
           };
           if (hashMap[hash]) {
             showView(hashMap[hash]);
