@@ -490,6 +490,14 @@
           margin: 0 0 8px;
         }
 
+        #view-home .hero-line-slot--desktop {
+          display: none;
+        }
+
+        #view-home .hero-line-slot--mobile {
+          display: inline-block;
+        }
+
         #view-home .hero-subtitle {
           order: 3;
           font-size: 0.94rem;
@@ -554,22 +562,39 @@
           transform: scale(0.98);
         }
 
-        #view-home .trust-strip {
+        #view-home .trust-strip,
+        #view-home .btq-trust-row {
           order: 6;
           margin: 0;
           max-width: 100%;
-          flex-wrap: nowrap;
-          gap: 0 clamp(4px, 1.5vw, 8px);
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: center;
+          gap: 8px 14px;
           font-size: clamp(10px, 2.95vw, 12.5px);
           letter-spacing: 0;
         }
 
-        #view-home .trust-strip .btq-trust-icon {
-          margin-right: clamp(3px, 1vw, 5px);
-          vertical-align: -2px;
+        #view-home .btq-trust-row .trust-item {
+          display: inline-flex;
+          align-items: center;
+          line-height: 1.25;
         }
 
-        #view-home .trust-strip .btq-trust-icon svg {
+        #view-home .btq-trust-row .trust-sep {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          line-height: 1;
+        }
+
+        #view-home .btq-trust-row .btq-trust-icon {
+          margin-right: clamp(3px, 1vw, 5px);
+          vertical-align: 0;
+        }
+
+        #view-home .btq-trust-row .btq-trust-icon svg {
           width: clamp(11.5px, 3.3vw, 13.5px);
           height: clamp(11.5px, 3.3vw, 13.5px);
         }
@@ -616,7 +641,7 @@
           width: 100%;
           aspect-ratio: 780 / 468;
           height: auto;
-          max-height: clamp(120px, calc(100dvh - 456px), 305px);
+          max-height: clamp(120px, calc(100dvh - 468px), 305px);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -644,15 +669,16 @@
           display: none;
         }
 
-        #view-home .mobile-preview-caption {
+        #view-home .mobile-preview-caption,
+        #view-home .btq-preview-kicker {
           order: 8;
           display: block;
-          margin: 0 0 10px;
+          margin: 14px 0 10px;
           padding: 0;
           font-family: var(--font-mono);
           font-size: 9px;
           font-weight: 500;
-          letter-spacing: 0.14em;
+          letter-spacing: 0.18em;
           text-transform: uppercase;
           line-height: 1.2;
           color: rgba(180, 190, 206, 0.64);
@@ -660,10 +686,24 @@
           white-space: nowrap;
         }
 
-        #view-home .mobile-product-strip {
-          order: 7;
-          margin-top: clamp(18px, 4.2dvh, 38px);
-          margin-bottom: 4px;
+        #view-home .btq-eco-nav {
+          order: 1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 14px;
+          margin: 8px 0 12px;
+          font-size: 11px;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          max-width: 100%;
+          white-space: nowrap;
+        }
+
+        #view-home .btq-eco-nav .btq-eco-nav-active {
+          color: #00f0ff;
+          font-weight: 600;
+          text-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
         }
       }
 
@@ -1303,6 +1343,10 @@
         position: relative;
         display: inline-block;
         white-space: nowrap;
+      }
+
+      .hero-line-slot--mobile {
+        display: none;
       }
 
       .hero-line-sizer {
@@ -5946,6 +5990,7 @@
         }
 
         #view-home .hero-title {
+          order: 1;
           flex-direction: row;
           flex-wrap: nowrap;
           justify-content: center;
@@ -5955,11 +6000,44 @@
           margin: 0 0 6px;
         }
 
+        #view-home .trust-strip {
+          order: 2;
+          display: flex;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          gap: 16px;
+          margin: 2px 0 10px;
+        }
+
+        #view-home .trust-strip .trust-item {
+          display: inline-flex;
+          align-items: center;
+          line-height: 1.3;
+        }
+
+        #view-home .trust-strip .trust-sep {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          line-height: 1;
+        }
+
+        #view-home .trust-strip .btq-trust-icon {
+          vertical-align: 0;
+        }
+
         #view-home .hero-subtitle {
+          order: 3;
+          max-width: none;
+          white-space: nowrap;
+          text-wrap: nowrap;
+          font-size: clamp(0.88rem, 1.45vw, 1.05rem);
           margin: 0 0 14px;
         }
 
         #view-home .hero-cta-row {
+          order: 4;
           margin-bottom: 0;
         }
 
@@ -5970,11 +6048,8 @@
           padding-bottom: 9px;
         }
 
-        #view-home .trust-strip {
-          margin: 10px 0 0;
-        }
-
         .home-proof-section {
+          order: 5;
           width: 100%;
           max-width: 900px;
           margin-top: 0;
@@ -6334,9 +6409,13 @@
           </div>
 
           <h1 class="hero-title" id="hero-title" aria-label="Post-quantum wallet, made simple.">
-            <span class="hero-line-slot">
+            <span class="hero-line-slot hero-line-slot--desktop">
               <span class="hero-line-sizer" aria-hidden="true">Post-quantum wallet,</span>
               <span class="hero-line-live" data-final="Post-quantum wallet,">Post-quantum wallet,</span>
+            </span>
+            <span class="hero-line-slot hero-line-slot--mobile">
+              <span class="hero-line-sizer" aria-hidden="true">Post-quantum crypto,</span>
+              <span class="hero-line-live" data-final="Post-quantum crypto,">Post-quantum crypto,</span>
             </span>
             <span class="hero-line-slot">
               <span class="hero-line-sizer" aria-hidden="true">made simple.</span>
@@ -6376,7 +6455,7 @@
             Proof of Quantum Resistance
           </button>
 
-          <p class="trust-strip">
+          <p class="trust-strip btq-trust-row">
             <a class="trust-item" href="#air-gapped" onclick="event.preventDefault(); showView('view-doc-airgap');var v=document.getElementById('view-doc-airgap');if(v)v.scrollTop=0;"><span class="btq-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5" /><path d="m21 2-9.6 9.6" /><path d="m15.5 7.5 3 3L22 7l-3-3" /></svg></span>Non-custodial</a>
             <span class="trust-sep" aria-hidden="true">·</span>
             <a class="trust-item" href="#air-gapped" onclick="event.preventDefault(); showView('view-doc-airgap');var v=document.getElementById('view-doc-airgap');if(v)v.scrollTop=0;"><span class="btq-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></span>No installation</a>
@@ -6384,7 +6463,7 @@
             <a class="trust-item" href="#air-gapped" onclick="event.preventDefault(); showView('view-doc-airgap');var v=document.getElementById('view-doc-airgap');if(v)v.scrollTop=0;"><span class="btq-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20" /><path d="M8.5 16.5a5 5 0 0 1 7 0" /><path d="M2 8.82a15 15 0 0 1 4.17-2.65" /><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76" /><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68" /><path d="M5 13a10 10 0 0 1 5.24-2.76" /><line x1="12" y1="20" x2="12.01" y2="20" /></svg></span>Works offline</a>
           </p>
 
-          <p class="mobile-preview-caption">THE WALLET // IN ACTION</p>
+          <p class="mobile-preview-caption btq-preview-kicker">THE WALLET // IN ACTION</p>
 
           <figure class="mobile-preview-card" id="mobile-preview-card" aria-label="BitQoin wallet interface demo preview">
             <div class="mobile-preview-stage">
@@ -6492,8 +6571,8 @@
             </button>
           </div>
 
-          <nav class="mobile-product-strip" aria-label="Bitqoin ecosystem">
-            <a class="mobile-product-link" href="https://wallet.bitqoin.cc">Wallet</a>
+          <nav class="mobile-product-strip btq-eco-nav" aria-label="Bitqoin ecosystem">
+            <a class="mobile-product-link btq-eco-nav-active" href="https://wallet.bitqoin.cc" aria-current="page">Wallet</a>
             <span class="mobile-product-sep" aria-hidden="true">·</span>
             <a
               class="mobile-product-link"
@@ -9090,6 +9169,8 @@
           var totalChars = 0;
 
           for (var i = 0; i < lines.length; i++) {
+            var slot = lines[i].closest(".hero-line-slot");
+            if (slot && window.getComputedStyle(slot).display === "none") continue;
             var text = lines[i].getAttribute("data-final") || "";
             targets.push({ el: lines[i], text: text, offset: totalChars });
             totalChars += text.length;
