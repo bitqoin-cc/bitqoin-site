@@ -6545,7 +6545,7 @@
                   >
                     <div class="vault-glow" aria-hidden="true"></div>
                     <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"><picture class="vault-poster"><source srcset="./vault-poster-mobile.webp?v=2" media="(pointer: coarse)" /><img src="./vault-poster.webp?v=2" alt="" class="vault-poster-img" width="218" height="141" decoding="sync" fetchpriority="high" /></picture></div>
-                    <div class="vault-desktop-gif-frame" aria-hidden="true">
+                    <div class="vault-desktop-gif-frame btq-hero-phone" aria-hidden="true">
                       <img
                         src="./public/bitqoin-wallet.gif"
                         alt=""
@@ -10262,5 +10262,62 @@
         });
       })();
     </script>
-  </body>
+      <style id="btq-hero-phone-effects">
+      @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+        .vault-desktop-gif-frame.btq-hero-phone {
+          position: relative !important;
+          overflow: visible !important;
+          border: none !important;
+          outline: none !important;
+          border-radius: 0 !important;
+          background: transparent !important;
+          box-shadow: none !important;
+          filter: none !important;
+          transform-style: preserve-3d;
+          transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+          transition: transform 200ms ease-out;
+          will-change: transform;
+        }
+        .vault-desktop-gif-frame.btq-hero-phone::before,
+        .vault-desktop-gif-frame.btq-hero-phone::after {
+          display: none !important;
+          content: none !important;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .vault-desktop-gif-frame.btq-hero-phone { transform: none !important; filter: none !important; }
+      }
+    </style>
+    <script id="btq-hero-phone-tilt">
+      (function () {
+        var mq = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)");
+        var rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+        if (!mq.matches || rm.matches) return;
+        var host = document.getElementById("btn-vault-emblem");
+        host.addEventListener("click", function (e) {
+          if (!mq.matches) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          window.open("https://wallet.bitqoin.cc/", "_blank", "noopener,noreferrer");
+        }, true);
+
+        var phone = host && host.querySelector(".vault-desktop-gif-frame.btq-hero-phone");
+        if (!host || !phone) return;
+        host.addEventListener("pointermove", function (e) {
+          if (e.pointerType !== "mouse" || !mq.matches || rm.matches) return;
+          var r = phone.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+          var py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+          phone.style.setProperty("--ry", ((px - 0.5) * 12.5).toFixed(2) + "deg");
+          phone.style.setProperty("--rx", ((0.5 - py) * 12.5).toFixed(2) + "deg");
+        });
+        host.addEventListener("pointerleave", function () {
+          phone.style.setProperty("--rx", "0deg");
+          phone.style.setProperty("--ry", "0deg");
+        });
+      })();
+    </script>
+
+</body>
 </html>
