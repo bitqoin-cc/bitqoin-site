@@ -6547,7 +6547,7 @@
                     <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"><picture class="vault-poster"><source srcset="./vault-poster-mobile.webp?v=2" media="(pointer: coarse)" /><img src="./vault-poster.webp?v=2" alt="" class="vault-poster-img" width="218" height="141" decoding="sync" fetchpriority="high" /></picture></div>
                     <div class="vault-desktop-gif-frame btq-hero-phone" aria-hidden="true">
                       <img
-                        src="./public/bitqoin-wallet.gif"
+                        src="./public/bitqoin-wallet.webp"
                         alt=""
                         class="vault-desktop-gif"
                         width="624"
@@ -10266,6 +10266,7 @@
       @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
         .vault-desktop-gif-frame.btq-hero-phone {
           position: relative !important;
+          z-index: 2;
           overflow: visible !important;
           border: none !important;
           outline: none !important;
@@ -10274,9 +10275,12 @@
           box-shadow: none !important;
           filter: none !important;
           transform-style: preserve-3d;
-          transform: perspective(1100px) scale(1.06) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+          transform: perspective(1100px) scale(1.12) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
           transition: transform 200ms ease-out;
           will-change: transform;
+        }
+        .vault-desktop-gif-frame.btq-hero-phone .vault-desktop-gif {
+          background: transparent !important;
         }
         .vault-desktop-gif-frame.btq-hero-phone::before,
         .vault-desktop-gif-frame.btq-hero-phone::after {
