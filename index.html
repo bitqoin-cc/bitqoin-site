@@ -10266,7 +10266,8 @@
       @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
         .vault-desktop-gif-frame.btq-hero-phone {
           position: relative !important;
-          z-index: 2;
+          z-index: 20;
+          margin-bottom: 18px;
           overflow: visible !important;
           border: none !important;
           outline: none !important;
@@ -10275,7 +10276,7 @@
           box-shadow: none !important;
           filter: none !important;
           transform-style: preserve-3d;
-          transform: perspective(1100px) scale(1.12) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+          transform: translateY(-10px) perspective(1100px) scale(1.12) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
           transition: transform 200ms ease-out;
           will-change: transform;
         }
