@@ -10898,17 +10898,24 @@
 
 <style id="btq-mobile-menu-guard">
   @media (max-width: 767px) {
-    body:has(details[open]) #btq-coachmarks,
-    body:has(details[open]) #btq-refer-card,
-    body:has(details[open]) #btq-mobile-gif-wrap,
-    body[data-btq-menu-open="1"] #btq-coachmarks,
-    body[data-btq-menu-open="1"] #btq-refer-card,
-    body[data-btq-menu-open="1"] #btq-mobile-gif-wrap {
-      display: none !important;
-    }
-    details[open] .header-menu,
-    details[open] > :not(summary) {
+    .app-header:has(.header-mobile-menu[open]),
+    body[data-btq-menu-open="1"] .app-header {
       z-index: 10010 !important;
+    }
+    .header-mobile-menu[open] > .header-menu-toggle {
+      z-index: 10013 !important;
+    }
+    .header-mobile-menu[open] > .header-menu-backdrop {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 10005 !important;
+      background: rgba(0, 0, 0, 0.94) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .header-mobile-menu[open] > .header-menu-drawer {
+      z-index: 10012 !important;
+      background-color: #050505 !important;
     }
   }
 </style>
