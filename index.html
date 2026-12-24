@@ -6327,6 +6327,41 @@
         @media (prefers-reduced-motion: reduce) {
           .btq-coachmark-arrow { animation: none !important; will-change: auto; }
         }
+/* btq-press-kit-styles */
+#view-press .press-copy-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 14px; }
+#view-press .press-copy-btn, #view-press .press-play-btn {
+  font: inherit; font-size: 0.85rem; padding: 6px 12px; border-radius: 6px;
+  border: 1px solid rgba(0, 240, 255, 0.45); background: rgba(0, 240, 255, 0.08);
+  color: inherit; cursor: pointer;
+}
+#view-press .press-copy-btn:hover, #view-press .press-play-btn:hover { background: rgba(0, 240, 255, 0.18); }
+#view-press .press-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px; margin: 12px 0 16px;
+}
+#view-press .press-card {
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 8px;
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+#view-press .press-thumb {
+  height: 112px; display: flex; align-items: center; justify-content: center;
+  border-radius: 6px; background: rgba(12, 16, 24, 0.72); overflow: hidden;
+}
+#view-press .press-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+#view-press .press-meta { font-size: 0.82rem; opacity: 0.85; }
+#view-press .press-links { display: flex; gap: 10px; font-size: 0.85rem; flex-wrap: wrap; }
+#view-press .press-player {
+  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px;
+  padding: 12px; background: rgba(12, 16, 24, 0.65);
+}
+#view-press .press-player-poster {
+  width: 100%; max-height: 320px; object-fit: contain; border-radius: 6px; display: block;
+}
+#view-press .press-player-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; margin-top: 10px;
+}
 </style>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap">
 </head>
@@ -6455,6 +6490,7 @@
               <button type="button" class="header-menu-item" onclick="showView('view-news');var v=document.getElementById('view-news');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');">News</button>
               <button type="button" class="header-menu-item" onclick="showView('view-about');var v=document.getElementById('view-about');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');">About</button>
               <button type="button" class="header-menu-item" onclick="showView('view-contact');var v=document.getElementById('view-contact');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');">Contact</button>
+              <button type="button" class="header-menu-item" onclick="showView('view-press');var v=document.getElementById('view-press');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');">Press</button>
               <a class="header-menu-item" href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" onclick="this.closest('details').removeAttribute('open');"><span>GitHub</span><span class="header-menu-ext" aria-hidden="true">↗</span></a>
               <button type="button" class="header-menu-item" onclick="showView('view-doc-disclosures');var v=document.getElementById('view-doc-disclosures');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');">Disclaimer</button>
             </nav>
@@ -8411,6 +8447,162 @@
         </section>
 
         <!-- About View: About Bitqoin (BTQ) (Hidden Initially) -->
+          <section
+            id="view-press"
+            class="view view--doc view--narrow"
+            aria-hidden="true"
+            aria-label="BitQoin Press & Media Kit"
+          >
+            <button
+              type="button"
+              class="view-back-link"
+              onclick="showView('view-home')"
+            >
+              ← Home
+            </button>
+
+            <h2 class="view-heading">Press &amp; Media Kit</h2>
+
+            <p class="wp-subtitle">
+              Minimalist 3-in-1 post-quantum ecosystem on QRL Mainnet.
+            </p>
+
+            <div class="wp-body">
+              <h3>Boilerplate</h3>
+              <p id="press-boilerplate-copy">
+                BitQoin is a minimalist 3-in-1 post-quantum ecosystem on QRL Mainnet (coin, quantum-resistant wallet, explorer). It is non-custodial, requires no installation, works offline, is MIT open-source, and uses XMSS/qrllib local WebAssembly.
+              </p>
+              <div class="press-copy-row">
+                <button type="button" class="press-copy-btn" data-copy-target="press-boilerplate-copy">Copy Boilerplate</button>
+              </div>
+
+              <h3>Key Facts &amp; Contact</h3>
+              <ul>
+                <li><strong>1.0 Release Target:</strong> January 4, 2027 (scheduled target)</li>
+                <li><strong>Network &amp; Stack:</strong> QRL Mainnet · non-custodial · offline-capable · MIT open-source · XMSS/qrllib WASM</li>
+                <li><strong>Press Contact:</strong> <a href="mailto:press@bitqoin.cc">press@bitqoin.cc</a></li>
+              </ul>
+
+
+              <h3>Brand &amp; Visual Assets</h3>
+              <p class="press-meta">
+                Preserve aspect ratios; do not stretch, recolor, crop, or add unapproved badges/endorsement claims.
+              </p>
+              <div class="press-grid">
+                <article class="press-card">
+                  <div class="press-thumb"><img src="/public/logo.png" alt="BitQoin logo mark" loading="lazy" /></div>
+                  <div><strong>logo.png</strong></div>
+                  <div class="press-meta">1024×1024 · 42.6 KB · Mark</div>
+                  <div class="press-links">
+                    <a href="/public/logo.png" target="_blank" rel="noopener noreferrer">Open</a>
+                    <a href="/public/logo.png" download="logo.png">Download</a>
+                  </div>
+                </article>
+                <article class="press-card">
+                  <div class="press-thumb"><img src="/public/bitqoin-brand.png" alt="BitQoin brand graphic" loading="lazy" /></div>
+                  <div><strong>bitqoin-brand.png</strong></div>
+                  <div class="press-meta">1336×383 · 58.0 KB · Lockup</div>
+                  <div class="press-links">
+                    <a href="/public/bitqoin-brand.png" target="_blank" rel="noopener noreferrer">Open</a>
+                    <a href="/public/bitqoin-brand.png" download="bitqoin-brand.png">Download</a>
+                  </div>
+                </article>
+                <article class="press-card">
+                  <div class="press-thumb"><img src="/public/bitqoin-wordmark.png" alt="BitQoin wordmark" loading="lazy" /></div>
+                  <div><strong>bitqoin-wordmark.png</strong></div>
+                  <div class="press-meta">2400×800 · 40.2 KB · Wordmark</div>
+                  <div class="press-links">
+                    <a href="/public/bitqoin-wordmark.png" target="_blank" rel="noopener noreferrer">Open</a>
+                    <a href="/public/bitqoin-wordmark.png" download="bitqoin-wordmark.png">Download</a>
+                  </div>
+                </article>
+                <article class="press-card">
+                  <div class="press-thumb"><img src="/public/bitqoin-wallet.webp" alt="BitQoin wallet animated preview" loading="lazy" /></div>
+                  <div><strong>bitqoin-wallet.webp</strong></div>
+                  <div class="press-meta">780×1080 · 207 frames · 2.3 MB</div>
+                  <div class="press-links">
+                    <a href="/public/bitqoin-wallet.webp" target="_blank" rel="noopener noreferrer">Open</a>
+                    <a href="/public/bitqoin-wallet.webp" download="bitqoin-wallet.webp">Download</a>
+                  </div>
+                </article>
+              </div>
+
+              <h3>Preview Demo (Click to Play)</h3>
+              <div class="press-player" id="press-preview-player" data-gif="/public/bitqoin-preview-15s.gif" data-poster="/public/logo.png">
+                <!-- P5 swap hook: replace with <video controls preload="none" poster="..."> (MP4 + optional WebM) -->
+                <img
+                  id="press-preview-media"
+                  class="press-player-poster"
+                  src="/public/logo.png"
+                  alt="BitQoin preview poster (click Play preview to load 15s animation)"
+                  loading="lazy"
+                />
+                <div class="press-player-bar">
+                  <span class="press-meta" id="press-preview-status">Paused · bitqoin-preview-15s.gif (780×1690, 210 frames, 1.8 MB)</span>
+                  <div class="press-links">
+                    <button type="button" class="press-play-btn" id="press-play-btn">Play preview</button>
+                    <a href="/public/bitqoin-preview-15s.gif" target="_blank" rel="noopener noreferrer">Open GIF</a>
+                  </div>
+                </div>
+              </div>
+
+                            <h3>Official Links</h3>
+              <ul>
+                <li><a href="https://bitqoin.cc" target="_blank" rel="noopener noreferrer">Website (bitqoin.cc)</a></li>
+                <li><a href="https://wallet.bitqoin.cc" target="_blank" rel="noopener noreferrer">Wallet</a></li>
+                <li><a href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              </ul>
+            </div>
+
+            <script>
+              (function () {
+                var root = document.getElementById("view-press");
+                if (!root || root.dataset.pressBound) return;
+                root.dataset.pressBound = "1";
+
+                root.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+                  btn.addEventListener("click", function () {
+                    var target = document.getElementById(btn.getAttribute("data-copy-target"));
+                    if (!target) return;
+                    var text = (target.innerText || "").trim();
+                    var prev = btn.textContent;
+                    var done = function () {
+                      btn.textContent = "Copied";
+                      setTimeout(function () { btn.textContent = prev; }, 1600);
+                    };
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                      navigator.clipboard.writeText(text).then(done).catch(done);
+                    } else {
+                      done();
+                    }
+                  });
+                });
+
+                var player = document.getElementById("press-preview-player");
+                var media = document.getElementById("press-preview-media");
+                var playBtn = document.getElementById("press-play-btn");
+                var status = document.getElementById("press-preview-status");
+                if (player && media && playBtn) {
+                  var playing = false;
+                  playBtn.addEventListener("click", function () {
+                    playing = !playing;
+                    if (playing) {
+                      media.src = player.getAttribute("data-gif");
+                      media.alt = "BitQoin 15-second wallet preview playing";
+                      playBtn.textContent = "Reset to poster";
+                      if (status) status.textContent = "Playing · bitqoin-preview-15s.gif (780×1690, 210 frames, 1.8 MB)";
+                    } else {
+                      media.src = player.getAttribute("data-poster");
+                      media.alt = "BitQoin preview poster (click Play preview to load 15s animation)";
+                      playBtn.textContent = "Play preview";
+                      if (status) status.textContent = "Paused · bitqoin-preview-15s.gif (780×1690, 210 frames, 1.8 MB)";
+                    }
+                  });
+                }
+              })();
+            </script>
+          </section>
+
         <section
           id="view-about"
           class="view view--doc view--narrow"
@@ -8637,6 +8829,8 @@
                 <button type="button" class="desktop-nav-link" data-target="view-about">About</button>
                 <span class="footer-sep" aria-hidden="true">·</span>
                 <button type="button" class="desktop-nav-link" data-target="view-contact">Contact</button>
+                <span class="footer-sep" aria-hidden="true">·</span>
+                <button type="button" class="desktop-nav-link" data-target="view-press">Press</button>
                 <span class="footer-sep" aria-hidden="true">·</span>
                 <button type="button" class="desktop-nav-link" data-target="view-doc-disclosures">Disclaimer</button>
               </nav>
@@ -9173,6 +9367,7 @@
             "#news": "view-news",
             "#about": "view-about",
             "#contact": "view-contact",
+            "#press": "view-press",
             "#disclaimer": "view-doc-disclosures",
           };
           if (hashMap[hash]) {
