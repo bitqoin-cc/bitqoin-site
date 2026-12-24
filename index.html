@@ -10569,13 +10569,13 @@
     position: fixed !important;
     left: 0 !important;
     right: 0 !important;
-    bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+    bottom: calc(56px + env(safe-area-inset-bottom)) !important;
     display: grid !important;
     grid-template-columns: repeat(4, 1fr) !important;
     align-items: end !important;
     pointer-events: none !important;
     z-index: 60 !important;
-    padding: 0 2px 6px !important;
+    padding: 0 2px 0 !important;
   }
   .btq-coachmarks.is-hidden { display: none !important; }
   .btq-coachmark-item {
@@ -10584,7 +10584,7 @@
     align-items: center;
     gap: 2px;
   }
-  .btq-coachmark-item--hi { transform: translateY(-10px); }
+  .btq-coachmark-item--hi { transform: translateY(-8px); }
   .btq-coachmark-item--lo { transform: translateY(0px); }
   .btq-coachmark-label {
     font-family: "Caveat", "Bradley Hand", "Comic Sans MS", cursive !important;
@@ -10812,19 +10812,24 @@
 
 <style id="btq-mobile-balance">
 @media (max-width: 767px) {
+  #view-home p.trust-strip,
+  #view-home p.btq-trust-row {
+    margin-top: 4px !important;
+    margin-bottom: 0 !important;
+  }
   #view-home .hero-title,
   #view-home h1 {
-    font-size: clamp(24px, 6.5vw, 29px) !important;
-    line-height: 1.16 !important;
-    max-width: 16ch !important;
+    font-size: clamp(25px, 6.8vw, 31px) !important;
+    line-height: 1.15 !important;
+    max-width: 18ch !important;
     margin-left: auto !important;
     margin-right: auto !important;
-    margin-top: 18px !important;
-    margin-bottom: 14px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
   }
   #view-home .hero-subtitle,
-  #view-home .hero-copy,
-  #view-home p {
+  #view-home .hero-copy {
+    margin-top: 0 !important;
     margin-bottom: 22px !important;
   }
   #view-home .cta-group,
@@ -10838,7 +10843,7 @@
     width: 32px !important;
   }
   #btq-coachmarks {
-    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+    bottom: calc(56px + env(safe-area-inset-bottom)) !important;
   }
   #btq-refer-card {
     bottom: calc(102px + env(safe-area-inset-bottom)) !important;
@@ -10858,7 +10863,7 @@
     flex-direction: column !important;
     align-items: center !important;
     gap: 2px !important;
-    font-size: clamp(22px, 6.2vw, 28px) !important;
+    font-size: clamp(25px, 6.8vw, 31px) !important;
     line-height: 1.15 !important;
     white-space: normal !important;
     text-align: center !important;
@@ -10904,8 +10909,8 @@
     cursor: pointer;
   }
   .btq-preview-trigger svg {
-    width: 20px;
-    height: 20px;
+    width: 26px;
+    height: 26px;
     flex: 0 0 auto;
   }
   .btq-preview-modal[data-open="1"] {
@@ -10996,10 +11001,11 @@
     }
 
     var pillH=wrap.offsetHeight||40;
-    var pad=12;
-    var topEdge=proofBottom+pad;
-    var botEdge=labelTop-pad-pillH;
-    var top=(botEdge>=topEdge)?((topEdge+botEdge)/2):Math.max(proofBottom+8, labelTop-pillH-8);
+    var padTop=24;
+    var padBot=10;
+    var topEdge=proofBottom+padTop;
+    var botEdge=labelTop-padBot-pillH;
+    var top=(botEdge>=topEdge)?(topEdge+(botEdge-topEdge)*0.62):Math.max(proofBottom+16, labelTop-pillH-6);
 
     wrap.style.top=Math.round(top)+"px";
     wrap.style.bottom="auto";
