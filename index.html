@@ -6265,8 +6265,71 @@
         box-shadow: 0 0 38px rgba(0, 240, 255, 0.68);
       }
 
-    </style>
-  </head>
+    
+        /* === BTQ MOBILE STEP 1 PATCH === */
+        @media (max-width: 767px) {
+          #view-home .mobile-preview-card,
+          #view-home .mobile-preview-caption,
+          #view-home .btq-preview-kicker,
+          #view-home .btq-eco-nav { display: none !important; }
+          #view-home .trust-strip,
+          #view-home .btq-trust-row { order: -1; margin-top: 6px; margin-bottom: 8px; }
+        }
+
+        /* === BTQ MOBILE STEP 2 COACHMARKS === */
+        @media (max-width: 767px) {
+          .btq-coachmarks {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: calc(72px + env(safe-area-inset-bottom));
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            align-items: end;
+            pointer-events: none;
+            z-index: 45;
+            padding: 0 4px 4px;
+          }
+          .btq-coachmark-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+          }
+          .btq-coachmark-label {
+            font-family: var(--font-sans, system-ui, sans-serif);
+            font-size: 11px;
+            font-style: italic;
+            color: var(--accent-cyan, #00f0ff);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.45);
+            line-height: 1.1;
+          }
+          .btq-coachmark-arrow {
+            width: 16px;
+            height: 24px;
+            filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.55));
+            will-change: transform;
+            animation: btqCoachBob 2.5s ease-in-out infinite;
+          }
+          .btq-coachmark-item:nth-child(2) .btq-coachmark-arrow { animation-delay: 0.14s; }
+          .btq-coachmark-item:nth-child(3) .btq-coachmark-arrow { animation-delay: 0.28s; }
+          .btq-coachmark-item:nth-child(4) .btq-coachmark-arrow { animation-delay: 0.42s; }
+          .mobile-tab-bar [data-tab="claim"],
+          .mobile-tab-bar .tab-claim {
+            box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.35), 0 0 12px rgba(0, 240, 255, 0.22);
+            border-radius: 10px;
+          }
+        }
+        @keyframes btqCoachBob {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(4px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .btq-coachmark-arrow { animation: none !important; will-change: auto; }
+        }
+</style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap">
+</head>
   <body>
     <div class="app-shell">
       <!-- Persistent Top Header -->
@@ -6403,7 +6466,16 @@
       <main id="center-stage" aria-live="polite">
         <!-- Default Home View (Visible on Page Load) -->
         <section id="view-home" class="view active" aria-label="Bitqoin Wallet Home">
-          <div class="live-status">
+        
+
+                    <p class="trust-strip btq-trust-row">
+            <a class="trust-item" href="#air-gapped" onclick="event.preventDefault(); showView('view-doc-airgap');var v=document.getElementById('view-doc-airgap');if(v)v.scrollTop=0;"><span class="btq-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5" /><path d="m21 2-9.6 9.6" /><path d="m15.5 7.5 3 3L22 7l-3-3" /></svg></span>Non-custodial</a>
+            <span class="trust-sep" aria-hidden="true">·</span>
+            <a class="trust-item" href="#air-gapped" onclick="event.preventDefault(); showView('view-doc-airgap');var v=document.getElementById('view-doc-airgap');if(v)v.scrollTop=0;"><span class="btq-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></span>No installation</a>
+            <span class="trust-sep" aria-hidden="true">·</span>
+            <a class="trust-item" href="#air-gapped" onclick="event.preventDefault(); showView('view-doc-airgap');var v=document.getElementById('view-doc-airgap');if(v)v.scrollTop=0;"><span class="btq-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20" /><path d="M8.5 16.5a5 5 0 0 1 7 0" /><path d="M2 8.82a15 15 0 0 1 4.17-2.65" /><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76" /><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68" /><path d="M5 13a10 10 0 0 1 5.24-2.76" /><line x1="12" y1="20" x2="12.01" y2="20" /></svg></span>Works offline</a>
+          </p>
+<div class="live-status">
             <span class="live-dot" aria-hidden="true"></span>
             <span>LIVE ON QUANTUM RESISTANT LEDGER MAINNET</span>
           </div>
@@ -6455,40 +6527,7 @@
             Proof of Quantum Resistance
           </button>
 
-          <p class="trust-strip btq-trust-row">
-            <a class="trust-item" href="#air-gapped" onclick="event.preventDefault(); showView('view-doc-airgap');var v=document.getElementById('view-doc-airgap');if(v)v.scrollTop=0;"><span class="btq-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5" /><path d="m21 2-9.6 9.6" /><path d="m15.5 7.5 3 3L22 7l-3-3" /></svg></span>Non-custodial</a>
-            <span class="trust-sep" aria-hidden="true">·</span>
-            <a class="trust-item" href="#air-gapped" onclick="event.preventDefault(); showView('view-doc-airgap');var v=document.getElementById('view-doc-airgap');if(v)v.scrollTop=0;"><span class="btq-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></span>No installation</a>
-            <span class="trust-sep" aria-hidden="true">·</span>
-            <a class="trust-item" href="#air-gapped" onclick="event.preventDefault(); showView('view-doc-airgap');var v=document.getElementById('view-doc-airgap');if(v)v.scrollTop=0;"><span class="btq-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20" /><path d="M8.5 16.5a5 5 0 0 1 7 0" /><path d="M2 8.82a15 15 0 0 1 4.17-2.65" /><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76" /><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68" /><path d="M5 13a10 10 0 0 1 5.24-2.76" /><line x1="12" y1="20" x2="12.01" y2="20" /></svg></span>Works offline</a>
-          </p>
-
-          <p class="mobile-preview-caption btq-preview-kicker">THE WALLET // IN ACTION</p>
-
-          <figure class="mobile-preview-card" id="mobile-preview-card" aria-label="BitQoin wallet interface demo preview">
-            <div class="mobile-preview-stage">
-              <img
-                id="mobile-preview-gif"
-                class="mobile-preview-media mobile-preview-media--animated"
-                alt="BitQoin post-quantum wallet demo preview"
-                width="780"
-                height="468"
-                decoding="async"
-                loading="lazy"
-              />
-              <img
-                id="mobile-preview-static"
-                class="mobile-preview-media mobile-preview-media--static"
-                alt="BitQoin post-quantum wallet static preview"
-                width="780"
-                height="468"
-                decoding="async"
-                loading="lazy"
-              />
-            </div>
-          </figure>
-
-          <div class="home-proof-section" aria-label="Proof of Quantum Resistance">
+<div class="home-proof-section" aria-label="Proof of Quantum Resistance">
             <div class="hero-lower-showcase">
               <div class="hero-features-col" aria-label="Web and Mobile in One Place">
                 <div class="hero-features-eyebrow">WEB &amp; MOBILE IN ONE PLACE</div>
@@ -8652,6 +8691,7 @@
       (function initMobilePreviewMedia() {
         var gifEl = document.getElementById("mobile-preview-gif");
         var staticEl = document.getElementById("mobile-preview-static");
+        if (!gifEl && !staticEl) return;
         if (!gifEl || !staticEl) return;
 
         var mobileMq = window.matchMedia("(max-width: 767px)");
@@ -10325,5 +10365,402 @@
       })();
     </script>
 
+
+<div class="btq-coachmarks" id="btq-coachmarks" aria-hidden="true"><div class="btq-coachmark-item btq-coachmark-item--hi"><span class="btq-coachmark-label">Wallet</span><svg class="btq-coachmark-arrow" viewBox="0 0 28 68" fill="none"><defs><linearGradient id="btqShaftGrad" x1="14" y1="0" x2="14" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#22f3ff" stop-opacity="0"/><stop offset="45%" stop-color="#22f3ff" stop-opacity="0.55"/><stop offset="100%" stop-color="#67f8ff" stop-opacity="1"/></linearGradient></defs><path d="M14 2V61" stroke="url(#btqShaftGrad)" stroke-width="2.4" stroke-linecap="round"/><path d="M6.5 52.5L14 62.5L21.5 52.5" stroke="#67f8ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="btq-coachmark-item btq-coachmark-item--lo"><span class="btq-coachmark-label">Explorer</span><svg class="btq-coachmark-arrow" viewBox="0 0 28 68" fill="none"><path d="M14 2V61" stroke="url(#btqShaftGrad)" stroke-width="2.4" stroke-linecap="round"/><path d="M6.5 52.5L14 62.5L21.5 52.5" stroke="#67f8ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="btq-coachmark-item btq-coachmark-item--hi"><span class="btq-coachmark-label">Claim</span><svg class="btq-coachmark-arrow" viewBox="0 0 28 68" fill="none"><path d="M14 2V61" stroke="url(#btqShaftGrad)" stroke-width="2.4" stroke-linecap="round"/><path d="M6.5 52.5L14 62.5L21.5 52.5" stroke="#67f8ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="btq-coachmark-item btq-coachmark-item--lo"><span class="btq-coachmark-label">Q&amp;A</span><svg class="btq-coachmark-arrow" viewBox="0 0 28 68" fill="none"><path d="M14 2V61" stroke="url(#btqShaftGrad)" stroke-width="2.4" stroke-linecap="round"/><path d="M6.5 52.5L14 62.5L21.5 52.5" stroke="#67f8ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+
+<style id="btq-coachmarks-fix">
+@media (max-width: 767px) {
+  .btq-coachmarks {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    align-items: end !important;
+    pointer-events: none !important;
+    z-index: 60 !important;
+    padding: 0 2px 6px !important;
+  }
+  .btq-coachmarks.is-hidden { display: none !important; }
+  .btq-coachmark-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .btq-coachmark-item--hi { transform: translateY(-10px); }
+  .btq-coachmark-item--lo { transform: translateY(0px); }
+  .btq-coachmark-label {
+    font-family: "Caveat", "Bradley Hand", "Comic Sans MS", cursive !important;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: #f2fbff;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+    white-space: nowrap;
+  }
+  .btq-coachmark-arrow {
+    width: 28px;
+    height: 66px;
+    overflow: visible;
+    filter: drop-shadow(0 0 7px rgba(0, 240, 255, 0.65));
+    will-change: transform;
+    animation: btqCoachBob 2.5s ease-in-out infinite;
+  }
+  .btq-coachmark-item:nth-child(2) .btq-coachmark-arrow { animation-delay: 0.14s; }
+  .btq-coachmark-item:nth-child(3) .btq-coachmark-arrow { animation-delay: 0.28s; }
+  .btq-coachmark-item:nth-child(4) .btq-coachmark-arrow { animation-delay: 0.42s; }
+}
+@media (min-width: 768px) { .btq-coachmarks { display: none !important; } }
+@keyframes btqCoachBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btq-coachmark-arrow { animation: none !important; will-change: auto; }
+}
+</style>
+
+<section class="btq-refer-card" id="btq-refer-card" aria-label="Share BitQoin" hidden><span class="btq-rc-corner btq-rc-tl" aria-hidden="true"></span><span class="btq-rc-corner btq-rc-tr" aria-hidden="true"></span><span class="btq-rc-corner btq-rc-bl" aria-hidden="true"></span><span class="btq-rc-corner btq-rc-br" aria-hidden="true"></span><div class="btq-refer-kicker">Share The App</div><div class="btq-refer-title">Spread the word</div><p class="btq-refer-desc">Drop the link and get your crew quantum-ready.</p><div class="btq-refer-row"><span class="btq-refer-url" id="btq-refer-url">bitqoin.cc</span><button type="button" class="btq-refer-copy" id="btq-refer-copy">COPY LINK &#8599;</button><button type="button" class="btq-refer-share" id="btq-refer-share">SHARE &#8599;</button></div></section>
+
+<style id="btq-refer-card-fix">
+@media (max-width: 767px) {
+  .btq-refer-card {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    z-index: 9999;
+    background: #000000;
+    border: none;
+    box-shadow: none;
+    border-radius: 4px;
+    padding: 13px 14px 14px;
+    color: #ffffff;
+    font-family: var(--font-sans, system-ui, sans-serif);
+  }
+  .btq-rc-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: #2df6ff;
+    pointer-events: none;
+  }
+  .btq-rc-tl { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+  .btq-rc-tr { top: -1px; right: -1px; border-top: 2px solid; border-right: 2px solid; }
+  .btq-rc-bl { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+  .btq-rc-br { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+  .btq-refer-kicker {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #2df6ff;
+    margin-bottom: 3px;
+  }
+  .btq-refer-title {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+  .btq-refer-desc {
+    font-size: 12px;
+    color: #9fb2c4;
+    margin: 4px 0 11px;
+    line-height: 1.3;
+  }
+  .btq-refer-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .btq-refer-url {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+    color: #b7c6d4;
+    background: rgba(8, 17, 22, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 8px 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .btq-refer-copy {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid #2df6ff;
+    background: #14f1ff;
+    color: #031015;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    box-shadow: 0 0 14px rgba(20, 241, 255, 0.45);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btq-refer-share {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid #2df6ff;
+    background: rgba(0, 240, 255, 0.08);
+    color: #48f6ff;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.28);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 768px) { .btq-refer-card { display: none !important; } }
+  #btq-refer-card .btq-refer-url {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+  }
+  #btq-refer-card .btq-refer-copy,
+  #btq-refer-card .btq-refer-share {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: none !important;
+  }
+  #btq-refer-card .btq-refer-copy:active,
+  #btq-refer-card .btq-refer-share:active {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+</style>
+
+<script id="btq-refer-card-js">
+(function(){
+  var SHARE_URL="https://bitqoin.cc";
+  function run(){
+    var card=document.getElementById("btq-refer-card");
+    var coach=document.getElementById("btq-coachmarks");
+    if(!card||!coach)return;
+    var copyBtn=document.getElementById("btq-refer-copy");
+    var shareBtn=document.getElementById("btq-refer-share");
+    function copyLink(){
+      var done=function(){if(!copyBtn)return;var t=copyBtn.textContent;copyBtn.textContent="COPIED";setTimeout(function(){copyBtn.textContent=t||"COPY LINK";},1400);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SHARE_URL).then(done).catch(done);}else{done();}
+    }
+    if(copyBtn&&!copyBtn._b){copyBtn._b=1;copyBtn.addEventListener("click",copyLink);}
+    if(shareBtn&&!shareBtn._b){shareBtn._b=1;shareBtn.addEventListener("click",function(){if(navigator.share){navigator.share({title:"BitQoin",url:SHARE_URL}).catch(copyLink);}else{copyLink();}});}
+    var isMob=window.matchMedia&&window.matchMedia("(max-width: 767px)").matches;
+    var q="";try{q=new URLSearchParams(location.search).get("qa")||"";}catch(_){}
+    var visits=1;try{visits=Number(localStorage.getItem("btq_visits")||"1");}catch(_){}
+    var tapped=false;try{tapped=localStorage.getItem("btq_dock_tapped")==="1";}catch(_){}
+    var showInvite=isMob&&(q==="invite"||q==="1"||(q===""&&(visits>=2||tapped)));
+    var showArrows=isMob&&!showInvite&&(q==="arrows"||q==="0"||window.BTQ_SHOW_FOOTER_ARROWS!==false);
+    card.hidden=!showInvite;
+    coach.classList.toggle("is-hidden",!showArrows);
+    console.log("BTQ_SLOT",{isMob:isMob,q:q,visits:visits,tapped:tapped,showInvite:showInvite,showArrows:showArrows});
+  }
+  var dock=document.querySelector(".mobile-tab-bar");
+  if(dock&&!dock._b){dock._b=1;dock.addEventListener("click",function(){try{localStorage.setItem("btq_dock_tapped","1");}catch(_){}run();},{passive:true});}
+  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",run);}else{run();}
+  window.addEventListener("resize",run,{passive:true});
+})();
+</script>
+
+
+<style id="btq-slot-zfix">
+@media (max-width: 767px) {
+  #btq-coachmarks { z-index: 9998 !important; }
+  #btq-coachmarks.is-hidden { display: none !important; }
+  #btq-refer-card { z-index: 9999 !important; }
+  #btq-refer-card[hidden] { display: none !important; }
+  #btq-refer-card:not([hidden]) { display: block !important; }
+}
+@media (min-width: 768px) {
+  #btq-coachmarks, #btq-refer-card { display: none !important; }
+}
+</style>
+
+<script id="btq-qa-sync">
+(function(){
+  function sync(){
+    var card=document.getElementById("btq-refer-card");
+    var coach=document.getElementById("btq-coachmarks");
+    if(!card||!coach)return;
+    var q="";try{q=new URLSearchParams(location.search).get("qa")||"";}catch(_){}
+    var isMob=window.innerWidth<=767||(window.matchMedia&&window.matchMedia("(max-width: 767px)").matches);
+    var visits=1;try{visits=Number(localStorage.getItem("btq_visits")||"1");}catch(_){}
+    var tapped=false;try{tapped=localStorage.getItem("btq_dock_tapped")==="1";}catch(_){}
+    var showInvite=isMob&&(q==="invite"||q==="1"||(q===""&&(visits>=2||tapped)));
+    var showArrows=isMob&&!showInvite&&(q==="arrows"||q==="0"||window.BTQ_SHOW_FOOTER_ARROWS!==false);
+    card.hidden=!showInvite;
+    card.style.setProperty("display",showInvite?"block":"none","important");
+    coach.classList.toggle("is-hidden",!showArrows);
+    coach.style.setProperty("display",showArrows?"grid":"none","important");
+  }
+  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",sync);}else{sync();}
+  window.addEventListener("load",sync,{once:true});
+  window.addEventListener("resize",sync,{passive:true});
+})();
+</script>
+
+<style id="btq-mobile-balance">
+@media (max-width: 767px) {
+  #view-home .hero-title,
+  #view-home h1 {
+    font-size: clamp(24px, 6.5vw, 29px) !important;
+    line-height: 1.16 !important;
+    max-width: 16ch !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 18px !important;
+    margin-bottom: 14px !important;
+  }
+  #view-home .hero-subtitle,
+  #view-home .hero-copy,
+  #view-home p {
+    margin-bottom: 22px !important;
+  }
+  #view-home .cta-group,
+  #view-home .hero-actions,
+  #view-home .btn-stack {
+    gap: 14px !important;
+    margin-top: 8px !important;
+  }
+  #btq-coachmarks .btq-coachmark-arrow {
+    height: 92px !important;
+    width: 32px !important;
+  }
+  #btq-coachmarks {
+    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+  }
+  #btq-refer-card {
+    bottom: calc(102px + env(safe-area-inset-bottom)) !important;
+    padding: 18px 16px 19px !important;
+  }
+  #btq-refer-card .btq-refer-desc {
+    margin: 7px 0 15px !important;
+  }
+}
+</style>
+
+
+<style id="btq-hero-slots-2line">
+@media (max-width: 767px) {
+  #view-home .hero-title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2px !important;
+    font-size: clamp(22px, 6.2vw, 28px) !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+  #view-home .hero-line-slot--desktop { display: none !important; }
+  #view-home .hero-line-slot--mobile,
+  #view-home .hero-title > .hero-line-slot:last-of-type {
+    display: block !important;
+    width: auto !important;
+    white-space: normal !important;
+  }
+}
+</style>
+
+<style id="btq-mobile-gif-fix">
+.btq-mobile-gif-wrap, .btq-preview-modal { display: none; }
+@media (max-width: 767px) {
+  .btq-mobile-gif-wrap {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(248px + env(safe-area-inset-bottom));
+    z-index: 9996;
+    display: flex;
+    justify-content: center;
+    pointer-events: auto;
+  }
+  body:has(#btq-refer-card:not([hidden])) .btq-mobile-gif-wrap {
+    display: none !important;
+  }
+  .btq-preview-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #000000;
+    border: 1px solid rgba(45, 246, 255, 0.35);
+    border-radius: 999px;
+    color: #2df6ff;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+  }
+  .btq-preview-trigger svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+  }
+  .btq-preview-modal[data-open="1"] {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.94);
+  }
+  .btq-preview-modal-inner {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 86vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .btq-preview-modal-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 86vh;
+    object-fit: contain;
+  }
+  .btq-preview-close {
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top));
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: #000000;
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10001;
+  }
+}
+</style>
+
+<div class="btq-mobile-gif-wrap" id="btq-mobile-gif-wrap"><button type="button" class="btq-preview-trigger" id="btq-preview-open" aria-haspopup="dialog" aria-controls="btq-preview-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6a2 2 0 1 1 4 0v5"/><path d="M13 10.5a1.8 1.8 0 0 1 3.6 0V12"/><path d="M16.6 11.5a1.8 1.8 0 0 1 3.4.8V16a6 6 0 0 1-6 6h-2.2a6 6 0 0 1-4.5-2l-2.6-3a1.7 1.7 0 0 1 2.5-2.3L9 16"/><circle cx="11" cy="4.2" r="2.2" stroke-dasharray="2 2"/></svg><span>Preview Wallet (15s demo)</span></button></div><div class="btq-preview-modal" id="btq-preview-modal" role="dialog" aria-modal="true" aria-label="BitQoin 15s wallet demo" data-open="0"><button type="button" class="btq-preview-close" id="btq-preview-close" aria-label="Close preview">&times;</button><div class="btq-preview-modal-inner"><img class="btq-preview-modal-img" id="btq-preview-modal-img" alt="BitQoin 15s preview"></div></div><script id="btq-preview-modal-js">(function(){var SRC="./public/bitqoin-preview-15s.gif";var openBtn=document.getElementById("btq-preview-open");var modal=document.getElementById("btq-preview-modal");var closeBtn=document.getElementById("btq-preview-close");var img=document.getElementById("btq-preview-modal-img");var wrap=document.getElementById("btq-mobile-gif-wrap");if(!openBtn||!modal||!closeBtn||!img)return;function syncTrigger(){var card=document.getElementById("btq-refer-card");var isMob=window.innerWidth<=767||(window.matchMedia&&window.matchMedia("(max-width: 767px)").matches);var hidden=!isMob||(card&&!card.hidden);if(wrap)wrap.style.display=hidden?"none":"flex";}function openModal(){img.src=SRC;modal.setAttribute("data-open","1");}function closeModal(){modal.setAttribute("data-open","0");img.removeAttribute("src");}openBtn.addEventListener("click",openModal);closeBtn.addEventListener("click",closeModal);modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.getAttribute("data-open")==="1")closeModal();});var obs=new MutationObserver(syncTrigger);var card=document.getElementById("btq-refer-card");if(card)obs.observe(card,{attributes:true,attributeFilter:["hidden","style","class"]});window.addEventListener("resize",syncTrigger,{passive:true});syncTrigger();})();</script>
 </body>
 </html>
