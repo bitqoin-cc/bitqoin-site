@@ -10773,11 +10773,29 @@
   var wrap=document.getElementById("btq-mobile-gif-wrap");
   var timer=null;
   if(!openBtn||!modal||!closeBtn||!img)return;
+  function positionTrigger(){
+    if(!wrap)return;
+    var cta=document.querySelector("#view-home .hero-cta-row")||document.querySelector(".hero-cta-row");
+    var coach=document.getElementById("btq-coachmarks");
+    var pillH=wrap.offsetHeight||40;
+    var ctaBottom=cta?cta.getBoundingClientRect().bottom:window.innerHeight*0.56;
+    var coachTop=(coach&&getComputedStyle(coach).display!=="none")?coach.getBoundingClientRect().top:(window.innerHeight-180);
+    var minTop=ctaBottom+10;
+    var maxTop=coachTop-pillH-10;
+    var top=(maxTop>=minTop)?((minTop+maxTop)/2):(ctaBottom+12);
+    wrap.style.top=Math.round(top)+"px";
+    wrap.style.bottom="auto";
+    wrap.style.transform="none";
+  }
   function syncTrigger(){
     var card=document.getElementById("btq-refer-card");
     var isMob=window.innerWidth<=767||(window.matchMedia&&window.matchMedia("(max-width: 767px)").matches);
     var hidden=!isMob||(card&&!card.hidden);
-    if(wrap){wrap.style.display=hidden?"none":"flex";wrap.style.visibility=hidden?"hidden":"visible";}
+    if(wrap){
+      wrap.style.display=hidden?"none":"flex";
+      wrap.style.visibility=hidden?"hidden":"visible";
+      if(!hidden)requestAnimationFrame(positionTrigger);
+    }
   }
   function openModal(){
     clearTimeout(timer);
@@ -10808,7 +10826,7 @@
   if(card){
     new MutationObserver(syncTrigger).observe(card,{attributes:true,attributeFilter:["hidden","style","class"]});
   }
-  window.addEventListener("resize",syncTrigger,{passive:true});
+  window.addEventListener("resize",syncTrigger,{passive:true});window.addEventListener("scroll",positionTrigger,{passive:true});
   syncTrigger();
 })();</script>
 
@@ -10819,9 +10837,9 @@
       position: fixed !important;
       left: 16px !important;
       right: 16px !important;
-      bottom: calc(182px + env(safe-area-inset-bottom)) !important;
-      top: auto !important;
-      transform: none !important;
+      top: 52%;
+      bottom: auto !important;
+      transform: translateY(-50%);
       margin: 0 !important;
       display: flex !important;
       justify-content: center !important;
