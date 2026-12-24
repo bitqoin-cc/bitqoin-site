@@ -5871,6 +5871,12 @@
       }
 
       @media (min-width: 768px) and (max-width: 1023px) {
+        #view-home .trust-strip,
+        #view-home .btq-trust-row {
+          margin-top: -10px;
+          margin-bottom: 24px;
+        }
+
         .mobile-product-strip {
           margin-top: 10px;
         }
@@ -5974,10 +5980,15 @@
           display: none;
         }
 
+        .app-shell:has(#view-home.active) .app-header {
+          height: 54px;
+          min-height: 54px;
+        }
+
         #center-stage:has(#view-home.active) {
           overflow: hidden;
           justify-content: flex-start;
-          padding-top: 72px;
+          padding-top: 58px;
           padding-bottom: 66px;
         }
 
@@ -5995,9 +6006,9 @@
           flex-wrap: nowrap;
           justify-content: center;
           column-gap: 0.28em;
-          font-size: clamp(1.5rem, min(3.8vw, 3.2vh), 1.95rem);
-          line-height: 1.1;
-          margin: 0 0 6px;
+          font-size: clamp(2.05rem, min(4.2vw, 4.3vh), 2.65rem);
+          line-height: 1.06;
+          margin: 0 0 9px;
         }
 
         #view-home .trust-strip {
@@ -6007,7 +6018,7 @@
           justify-content: center;
           align-items: center;
           gap: 16px;
-          margin: 2px 0 10px;
+          margin: 4px 0 10px;
         }
 
         #view-home .trust-strip .trust-item {
@@ -6484,8 +6495,8 @@
               <a class="header-menu-item" href="https://wallet.bitqoin.cc/open" onclick="this.closest('details').removeAttribute('open');">Open Wallet</a>
               <a class="header-menu-item" href="https://wallet.bitqoin.cc/verify" onclick="this.closest('details').removeAttribute('open');">Verify Transaction</a>
               <div class="header-menu-divider" role="separator"></div>
-              <div class="header-menu-section-label">ECOSYSTEM</div>
-              <button type="button" class="header-menu-item" onclick="showView('view-token');var v=document.getElementById('view-token');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');">BTQ</button>
+              <div class="header-menu-section-label">INFO</div>
+              <button type="button" class="header-menu-item" onclick="showView('view-token');var v=document.getElementById('view-token');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');">Asset</button>
               <button type="button" class="header-menu-item" onclick="showView('view-docs');var v=document.getElementById('view-docs');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');">Docs</button>
               <button type="button" class="header-menu-item" onclick="showView('view-news');var v=document.getElementById('view-news');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');">News</button>
               <button type="button" class="header-menu-item" onclick="showView('view-about');var v=document.getElementById('view-about');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');">About</button>
@@ -6615,8 +6626,8 @@
                     type="button"
                     id="btn-vault-emblem"
                     class="vault-emblem"
-                    aria-label="Open Documentation"
-                    title="Open Documentation"
+                    aria-label="Open Wallet"
+                    title="Open Wallet"
                   >
                     <div class="vault-glow" aria-hidden="true"></div>
                     <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"><picture class="vault-poster"><source srcset="./vault-poster-mobile.webp?v=2" media="(pointer: coarse)" /><img src="./vault-poster.webp?v=2" alt="" class="vault-poster-img" width="218" height="141" decoding="sync" fetchpriority="high" /></picture></div>
@@ -8818,7 +8829,7 @@
           <div class="btq-ft-panels">
             <div class="btq-ft-panel btq-ft-panel--info">
               <nav class="footer-row footer-row--nav" aria-label="In-Page Navigation">
-                <button type="button" class="desktop-nav-link" data-target="view-token">BTQ</button>
+                <button type="button" class="desktop-nav-link" data-target="view-token">Asset</button>
                 <span class="footer-sep" aria-hidden="true">·</span>
                 <button type="button" class="desktop-nav-link" data-target="view-docs">Docs</button>
                 <span class="footer-sep" aria-hidden="true">·</span>
@@ -8828,9 +8839,9 @@
                 <span class="footer-sep" aria-hidden="true">·</span>
                 <button type="button" class="desktop-nav-link" data-target="view-about">About</button>
                 <span class="footer-sep" aria-hidden="true">·</span>
-                <button type="button" class="desktop-nav-link" data-target="view-contact">Contact</button>
-                <span class="footer-sep" aria-hidden="true">·</span>
                 <button type="button" class="desktop-nav-link" data-target="view-press">Press</button>
+                <span class="footer-sep" aria-hidden="true">·</span>
+                <button type="button" class="desktop-nav-link" data-target="view-contact">Contact</button>
                 <span class="footer-sep" aria-hidden="true">·</span>
                 <button type="button" class="desktop-nav-link" data-target="view-doc-disclosures">Disclaimer</button>
               </nav>
