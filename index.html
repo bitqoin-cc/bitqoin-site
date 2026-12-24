@@ -10775,14 +10775,37 @@
   if(!openBtn||!modal||!closeBtn||!img)return;
   function positionTrigger(){
     if(!wrap)return;
-    var cta=document.querySelector("#view-home .hero-cta-row")||document.querySelector(".hero-cta-row");
-    var coach=document.getElementById("btq-coachmarks");
+    var proofEl=null;
+    var candidates=document.querySelectorAll("#view-home a, #view-home button, .hero-cta-row a, .hero-cta-row button");
+    for(var i=0;i<candidates.length;i++){
+      var el=candidates[i];
+      var r=el.getBoundingClientRect();
+      if(r.width>0&&r.height>0&&/Proof of Quantum Resistance/i.test(el.textContent||"")){
+        proofEl=el;
+        break;
+      }
+    }
+    var proofBottom=proofEl?proofEl.getBoundingClientRect().bottom:(window.innerHeight*0.52);
+
+    var labels=document.querySelectorAll("#btq-coachmarks .btq-coachmark-label");
+    var labelTop=Infinity;
+    for(var j=0;j<labels.length;j++){
+      var lr=labels[j].getBoundingClientRect();
+      if(lr.width>0&&lr.height>0&&lr.top<labelTop){
+        labelTop=lr.top;
+      }
+    }
+    if(!isFinite(labelTop)){
+      var coach=document.getElementById("btq-coachmarks");
+      labelTop=(coach&&getComputedStyle(coach).display!=="none")?coach.getBoundingClientRect().top:(window.innerHeight-210);
+    }
+
     var pillH=wrap.offsetHeight||40;
-    var ctaBottom=cta?cta.getBoundingClientRect().bottom:window.innerHeight*0.56;
-    var coachTop=(coach&&getComputedStyle(coach).display!=="none")?coach.getBoundingClientRect().top:(window.innerHeight-180);
-    var minTop=ctaBottom+10;
-    var maxTop=coachTop-pillH-10;
-    var top=(maxTop>=minTop)?((minTop+maxTop)/2):(ctaBottom+12);
+    var pad=12;
+    var topEdge=proofBottom+pad;
+    var botEdge=labelTop-pad-pillH;
+    var top=(botEdge>=topEdge)?((topEdge+botEdge)/2):Math.max(proofBottom+8, labelTop-pillH-8);
+
     wrap.style.top=Math.round(top)+"px";
     wrap.style.bottom="auto";
     wrap.style.transform="none";
