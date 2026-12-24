@@ -10777,7 +10777,7 @@
     var card=document.getElementById("btq-refer-card");
     var isMob=window.innerWidth<=767||(window.matchMedia&&window.matchMedia("(max-width: 767px)").matches);
     var hidden=!isMob||(card&&!card.hidden);
-    if(wrap)wrap.style.display=hidden?"none":"flex";
+    if(wrap){wrap.style.display=hidden?"none":"flex";wrap.style.visibility=hidden?"hidden":"visible";}
   }
   function openModal(){
     clearTimeout(timer);
@@ -10816,12 +10816,21 @@
   @media (max-width: 767px) {
     #btq-mobile-gif-wrap,
     .btq-mobile-gif-wrap {
-      position: static !important;
-      inset: auto !important;
+      position: fixed !important;
+      left: 16px !important;
+      right: 16px !important;
+      bottom: calc(182px + env(safe-area-inset-bottom)) !important;
+      top: auto !important;
       transform: none !important;
-      margin: 14px auto 18px !important;
-      clear: both;
-      z-index: 2;
+      margin: 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+      z-index: 9996 !important;
+      pointer-events: auto !important;
+    }
+    body:has(#btq-refer-card:not([hidden])) #btq-mobile-gif-wrap,
+    body:has(#btq-refer-card:not([hidden])) .btq-mobile-gif-wrap {
+      display: none !important;
     }
     .btq-rc-tl, .btq-rc-tr, .btq-rc-bl, .btq-rc-br,
     [class*="btq-rc-"] {
