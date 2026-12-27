@@ -371,9 +371,18 @@
     var eoConfirmed = false;
     var eoWrap = document.getElementById('eo-airdrop-wrap');
 
+    var ALLOWED_PARENTS = { 'https://bitqoin.cc': true, 'https://www.bitqoin.cc': true };
+    var parentOrigin = 'https://bitqoin.cc';
+    try {
+      if (document.referrer) {
+        var refOrigin = new URL(document.referrer).origin;
+        if (ALLOWED_PARENTS[refOrigin]) parentOrigin = refOrigin;
+      }
+    } catch (_) {}
+
     function postToParent(payload) {
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage(payload, '*');
+        window.parent.postMessage(payload, parentOrigin);
       }
     }
 
@@ -465,7 +474,8 @@
     }
 
     window.addEventListener('message', function (e) {
-      if (!e.data || e.data.type !== 'btq-set-address') return;
+      if (!ALLOWED_PARENTS[e.origin] || !e.data || e.data.type !== 'btq-set-address') return;
+      parentOrigin = e.origin;
       var val = typeof e.data.address === 'string' ? e.data.address.trim() : '';
       if (ADDR_RE.test(val)) {
         currentAddress = val;

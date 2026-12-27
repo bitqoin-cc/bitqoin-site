@@ -8941,7 +8941,7 @@
               <p class="airdrop-step-title">Confirm &amp; Claim</p>
 
               <div id="eo-airdrop-wrap" style="width: 100%;">
-                <iframe id="eo-airdrop-frame" src="/airdrop-form" title="Bitqoin Airdrop Registration" sandbox="allow-scripts allow-forms" style="width: 100%; min-height: 280px; border: 0; background: transparent; display: block;"></iframe>
+                <iframe id="eo-airdrop-frame" src="https://forms.bitqoin.cc/airdrop-form" title="Bitqoin Airdrop Registration" sandbox="allow-scripts allow-forms allow-same-origin" style="width: 100%; min-height: 280px; border: 0; background: transparent; display: block;"></iframe>
               </div>
 
               <p style="font-size: 11px; color: var(--text-subtle); text-align: center; margin: 6px 0 10px;">This site is protected by reCAPTCHA.</p>
@@ -10396,7 +10396,7 @@
       if (!eoFrame || !eoFrame.contentWindow || !step1AddressInput) return;
       var val = step1AddressInput.value.trim();
       if (ADDR_RE.test(val)) {
-        eoFrame.contentWindow.postMessage({ type: 'btq-set-address', address: val }, '*');
+        eoFrame.contentWindow.postMessage({ type: 'btq-set-address', address: val }, 'https://forms.bitqoin.cc');
       }
     }
 
@@ -10432,7 +10432,7 @@
     }
 
     window.addEventListener('message', function (e) {
-      if (!eoFrame || e.source !== eoFrame.contentWindow || !e.data) return;
+      if (!eoFrame || e.origin !== 'https://forms.bitqoin.cc' || e.source !== eoFrame.contentWindow || !e.data) return;
 
       if (e.data.type === 'btq-eo-ready') {
         syncAddressToEo();
