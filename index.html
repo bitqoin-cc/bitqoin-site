@@ -8941,7 +8941,7 @@
               <p class="airdrop-step-title">Confirm &amp; Claim</p>
 
               <div id="eo-airdrop-wrap" style="width: 100%;">
-                <script async src="https://eocampaign1.com/form/4431e944-f98d-11f1-9f5b-259a1ebb7e28.js" data-form="4431e944-f98d-11f1-9f5b-259a1ebb7e28"></script>
+                <iframe id="eo-airdrop-frame" src="/airdrop-form.html" title="Bitqoin Airdrop Registration" sandbox="allow-scripts allow-forms" style="width: 100%; min-height: 280px; border: 0; background: transparent; display: block;"></iframe>
               </div>
 
               <p style="font-size: 11px; color: var(--text-subtle); text-align: center; margin: 6px 0 10px;">This site is protected by reCAPTCHA.</p>
@@ -10390,22 +10390,13 @@
       step1AddressInput.addEventListener('input', clearAirdropError);
     }
 
-    function syncAddressToEo(forceDispatch) {
-      var form = eoWrap.querySelector('form');
-      if (!form) return;
-      var eoAddrInput = findEoAddressInput(form);
-      if (!eoAddrInput) return;
+    var eoFrame = document.getElementById('eo-airdrop-frame');
 
-      var fieldRow = eoAddrInput.closest('.emailoctopus-form-row, .form-group') || eoAddrInput.parentElement;
-      if (fieldRow && fieldRow !== form && !fieldRow.classList.contains('eo-hidden-address')) {
-        fieldRow.classList.add('eo-hidden-address');
-      }
-
-      if (step1AddressInput) {
-        var val = step1AddressInput.value.trim();
-        if (val && (forceDispatch || eoAddrInput.value !== val)) {
-          applyAddress(val, eoAddrInput);
-        }
+    function syncAddressToEo() {
+      if (!eoFrame || !eoFrame.contentWindow || !step1AddressInput) return;
+      var val = step1AddressInput.value.trim();
+      if (ADDR_RE.test(val)) {
+        eoFrame.contentWindow.postMessage({ type: 'btq-set-address', address: val }, '*');
       }
     }
 
@@ -10429,7 +10420,7 @@
 
         if (step1) step1.style.display = 'none';
         if (step2) step2.style.display = 'block';
-        syncAddressToEo(true);
+        syncAddressToEo();
       });
     }
 
@@ -10440,49 +10431,25 @@
       });
     }
 
-    function wireEmailOctopusForm(form) {
-      if (!form) return;
-      syncAddressToEo(false);
+    window.addEventListener('message', function (e) {
+      if (!eoFrame || e.source !== eoFrame.contentWindow || !e.data) return;
 
-      if (form.dataset.btqFormWired) return;
-      form.dataset.btqFormWired = '1';
-
-      form.addEventListener('submit', function (e) {
-        syncAddressToEo(true);
-        var targetInput = findEoAddressInput(form);
-        var val = targetInput ? targetInput.value.trim() : '';
-        if (targetInput) targetInput.value = val;
-
-        if (!targetInput || !ADDR_RE.test(val)) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          if (step2) step2.style.display = 'none';
-          if (step1) step1.style.display = 'block';
-          if (step1AddressInput) {
-            step1AddressInput.classList.add('input-error');
-            step1AddressInput.focus();
-          }
-          if (airdropError) {
-            airdropError.textContent = 'Enter a valid 79-character BTQ address starting with Q.';
-            airdropError.classList.add('visible');
-          }
-          return;
+      if (e.data.type === 'btq-eo-ready') {
+        syncAddressToEo();
+      } else if (e.data.type === 'btq-eo-height' && typeof e.data.height === 'number') {
+        eoFrame.style.height = Math.max(260, Math.min(1200, e.data.height + 16)) + 'px';
+      } else if (e.data.type === 'btq-eo-invalid-address') {
+        if (step2) step2.style.display = 'none';
+        if (step1) step1.style.display = 'block';
+        if (step1AddressInput) {
+          step1AddressInput.classList.add('input-error');
+          step1AddressInput.focus();
         }
-      }, true);
-    }
-
-    function checkSuccess(observer) {
-      if (eoConfirmed) return;
-      var successNodes = eoWrap.querySelectorAll(
-        '.emailoctopus-success-message, [class*="success-message"], .message-success'
-      );
-      for (var i = 0; i < successNodes.length; i++) {
-        var node = successNodes[i];
-        var txt = (node.textContent || '').trim();
-        if (!txt) continue;
-        var style = window.getComputedStyle ? window.getComputedStyle(node) : null;
-        if (style && (style.display === 'none' || style.visibility === 'hidden')) continue;
-
+        if (airdropError) {
+          airdropError.textContent = 'Enter a valid 79-character BTQ address starting with Q.';
+          airdropError.classList.add('visible');
+        }
+      } else if (e.data.type === 'btq-eo-success' && !eoConfirmed) {
         eoConfirmed = true;
         if (airdropFlow) {
           airdropFlow.style.display = 'none';
@@ -10490,30 +10457,8 @@
           eoWrap.style.display = 'none';
         }
         if (airdropConfirmation) airdropConfirmation.classList.add('visible');
-        if (observer) observer.disconnect();
-        return;
       }
-    }
-
-    function scanEoWrap(observer) {
-      var form = eoWrap.querySelector('form');
-      if (form) {
-        wireEmailOctopusForm(form);
-      }
-      checkSuccess(observer);
-    }
-
-    var observer = new MutationObserver(function () {
-      scanEoWrap(observer);
     });
-    observer.observe(eoWrap, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-      attributes: true
-    });
-
-    scanEoWrap(observer);
   });
 })();
 </script>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitqoin Airdrop Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --text-primary: #ffffff;
+      --text-muted: #b4bece;
+      --text-subtle: #909bad;
+      --accent-cyan: #00f0ff;
+      --accent-emerald: #10b981;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --dock-bg: rgba(8, 12, 18, 0.92);
+      --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+      /* EmailOctopus Embed Dark Theme Overrides (#eo-airdrop-wrap) */
+      #eo-airdrop-wrap {
+        width: 100%;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+        background: transparent !important;
+      }
+
+      #eo-airdrop-wrap .inline-container,
+      #eo-airdrop-wrap .emailoctopus-form-wrapper,
+      #eo-airdrop-wrap .emailoctopus-form-centered,
+      #eo-airdrop-wrap .main-form,
+      #eo-airdrop-wrap .emailoctopus-form,
+      #eo-airdrop-wrap form {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        color: var(--text-primary) !important;
+        font-family: var(--font-sans) !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-heading,
+      #eo-airdrop-wrap h1,
+      #eo-airdrop-wrap h2,
+      #eo-airdrop-wrap h3 {
+        color: var(--text-primary) !important;
+        font-family: var(--font-sans) !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-form-row,
+      #eo-airdrop-wrap .form-group {
+        width: 100% !important;
+        margin: 0 0 10px !important;
+        padding: 0 !important;
+        text-align: left !important;
+        background: transparent !important;
+        border: none !important;
+      }
+
+      #eo-airdrop-wrap label {
+        display: block !important;
+        margin: 0 0 7px !important;
+        color: var(--text-muted) !important;
+        font-family: var(--font-sans) !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        line-height: 1.4 !important;
+        text-align: left !important;
+      }
+
+      #eo-airdrop-wrap input[type="email"],
+      #eo-airdrop-wrap input[type="text"] {
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 46px !important;
+        height: auto !important;
+        padding: 11px 14px !important;
+        margin: 0 !important;
+        background: rgba(255, 255, 255, 0.04) !important;
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        border-radius: 10px !important;
+        color: #ffffff !important;
+        font-family: var(--font-sans) !important;
+        font-size: 16px !important;
+        line-height: 1.4 !important;
+        outline: none !important;
+        box-shadow: none !important;
+        transition:
+          border-color 180ms var(--ease-out),
+          box-shadow 180ms var(--ease-out) !important;
+      }
+
+      #eo-airdrop-wrap input[type="text"],
+      #eo-airdrop-wrap input[name*="BTQ" i],
+      #eo-airdrop-wrap input[id*="BTQ" i] {
+        font-family: var(--font-mono) !important;
+      }
+
+      #eo-airdrop-wrap input[type="email"]::placeholder,
+      #eo-airdrop-wrap input[type="text"]::placeholder {
+        color: rgba(255, 255, 255, 0.38) !important;
+        opacity: 1 !important;
+      }
+
+      #eo-airdrop-wrap input[type="email"]:focus,
+      #eo-airdrop-wrap input[type="text"]:focus {
+        border-color: #00f0ff !important;
+        box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.18) !important;
+        outline: none !important;
+      }
+
+      #eo-airdrop-wrap input.input-error {
+        border-color: #ff5c7c !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-form-row-consent,
+      #eo-airdrop-wrap .consent-checkbox,
+      #eo-airdrop-wrap .form-group:has(input[type="checkbox"]) {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        margin: 8px 0 12px !important;
+        text-align: left !important;
+      }
+
+      #eo-airdrop-wrap input[type="checkbox"] {
+        width: 16px !important;
+        height: 16px !important;
+        min-width: 16px !important;
+        margin: 2px 0 0 !important;
+        flex-shrink: 0 !important;
+        accent-color: #00f0ff !important;
+        cursor: pointer !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-form-row-consent label,
+      #eo-airdrop-wrap .consent-checkbox label,
+      #eo-airdrop-wrap input[type="checkbox"] + label {
+        display: inline !important;
+        margin: 0 !important;
+        color: var(--text-muted) !important;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 1.5 !important;
+        text-align: left !important;
+        cursor: pointer !important;
+      }
+
+      #eo-airdrop-wrap label:has(input[type="checkbox"]) {
+        display: inline-flex !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        margin: 0 !important;
+        color: var(--text-muted) !important;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 1.5 !important;
+        text-align: left !important;
+        cursor: pointer !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-form-row-subscribe {
+        margin: 6px 0 0 !important;
+        text-align: center !important;
+      }
+
+      #eo-airdrop-wrap button[type="submit"],
+      #eo-airdrop-wrap input[type="submit"] {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        min-height: 48px !important;
+        height: auto !important;
+        padding: 13px 26px !important;
+        margin: 0 !important;
+        border: 1px solid #ffffff !important;
+        border-radius: 10px !important;
+        background: #00f0ff !important;
+        background-color: #00f0ff !important;
+        color: #000000 !important;
+        font-family: var(--font-sans) !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.01em !important;
+        line-height: 1.25 !important;
+        text-align: center !important;
+        cursor: pointer !important;
+        box-shadow: 0 0 26px rgba(0, 240, 255, 0.42) !important;
+        transition:
+          background-color 180ms var(--ease-out),
+          box-shadow 180ms var(--ease-out),
+          transform 120ms var(--ease-out) !important;
+      }
+
+      #eo-airdrop-wrap button[type="submit"]:hover,
+      #eo-airdrop-wrap input[type="submit"]:hover {
+        background: #33f3ff !important;
+        background-color: #33f3ff !important;
+        color: #000000 !important;
+        border-color: #ffffff !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 0 38px rgba(0, 240, 255, 0.68) !important;
+      }
+
+      #eo-airdrop-wrap button[type="submit"]:active,
+      #eo-airdrop-wrap input[type="submit"]:active {
+        transform: translateY(1px) !important;
+        box-shadow: 0 0 18px rgba(0, 240, 255, 0.45) !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-error-message {
+        color: #ff6b81 !important;
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+        text-align: left !important;
+        margin: 6px 0 10px !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-success-message {
+        color: var(--text-primary) !important;
+        font-size: 14.5px !important;
+        line-height: 1.6 !important;
+        padding: 14px 16px !important;
+        border: 1px solid rgba(0, 240, 255, 0.35) !important;
+        border-radius: 10px !important;
+        background: rgba(0, 240, 255, 0.06) !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-success-message:empty,
+      #eo-airdrop-wrap .emailoctopus-error-message:empty,
+      #eo-airdrop-wrap [class*="success"]:empty,
+      #eo-airdrop-wrap [class*="message"]:empty {
+        display: none !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-referral,
+      #eo-airdrop-wrap .powered-by {
+        display: block !important;
+        visibility: visible !important;
+        margin: 8px 0 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        color: var(--text-subtle) !important;
+        font-size: 11.5px !important;
+        line-height: 1.4 !important;
+        text-align: center !important;
+        opacity: 0.78 !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-referral p,
+      #eo-airdrop-wrap .emailoctopus-referral span,
+      #eo-airdrop-wrap .emailoctopus-referral a,
+      #eo-airdrop-wrap .powered-by a {
+        color: var(--text-subtle) !important;
+        font-size: 11.5px !important;
+        text-decoration: none !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-referral a:hover,
+      #eo-airdrop-wrap .powered-by a:hover {
+        color: var(--text-muted) !important;
+        text-decoration: underline !important;
+      }
+
+      #eo-airdrop-wrap .emailoctopus-success-message:empty,
+      #eo-airdrop-wrap .emailoctopus-error-message:empty,
+      #eo-airdrop-wrap [class*="message"]:empty {
+        display: none !important;
+        padding: 0 !important;
+        border: 0 !important;
+        margin: 0 !important;
+      }
+
+      #eo-airdrop-wrap .eo-hidden-address {
+        display: none !important;
+      }
+
+
+    @media (max-width: 767px) {
+        #eo-airdrop-wrap .emailoctopus-form-row,
+        #eo-airdrop-wrap .form-group {
+          margin: 0 0 8px !important;
+        }
+
+        #eo-airdrop-wrap label {
+          margin: 0 0 4px !important;
+          font-size: 12.5px !important;
+          line-height: 1.3 !important;
+        }
+
+        #eo-airdrop-wrap input[type="email"],
+        #eo-airdrop-wrap input[type="text"] {
+          min-height: 42px !important;
+          padding: 8px 12px !important;
+        }
+
+        #eo-airdrop-wrap .emailoctopus-form-row-consent,
+        #eo-airdrop-wrap .consent-checkbox,
+        #eo-airdrop-wrap .form-group:has(input[type="checkbox"]) {
+          gap: 8px !important;
+          margin: 6px 0 8px !important;
+        }
+
+        #eo-airdrop-wrap .emailoctopus-form-row-consent label,
+        #eo-airdrop-wrap .consent-checkbox label,
+        #eo-airdrop-wrap input[type="checkbox"] + label,
+        #eo-airdrop-wrap label:has(input[type="checkbox"]) {
+          font-size: 12px !important;
+          line-height: 1.35 !important;
+        }
+
+        #eo-airdrop-wrap .emailoctopus-form-row-subscribe {
+          margin: 4px 0 0 !important;
+        }
+
+        #eo-airdrop-wrap button[type="submit"],
+        #eo-airdrop-wrap input[type="submit"] {
+          min-height: 44px !important;
+          padding: 10px 20px !important;
+          font-size: 14.5px !important;
+        }
+
+        #eo-airdrop-wrap .emailoctopus-error-message {
+          font-size: 12px !important;
+          line-height: 1.35 !important;
+          margin: 4px 0 6px !important;
+        }
+
+        #eo-airdrop-wrap .emailoctopus-referral,
+        #eo-airdrop-wrap .powered-by {
+          margin: 6px 0 0 !important;
+          font-size: 11px !important;
+          line-height: 1.3 !important;
+        }
+
+    }
+  </style>
+</head>
+<body>
+  <div id="eo-airdrop-wrap" style="width: 100%;">
+    <script async src="https://eocampaign1.com/form/4431e944-f98d-11f1-9f5b-259a1ebb7e28.js" data-form="4431e944-f98d-11f1-9f5b-259a1ebb7e28"></script>
+  </div>
+
+  <script>
+  (function () {
+    var ADDR_RE = /^Q[0-9a-fA-F]{78}$/;
+    var currentAddress = '';
+    var eoConfirmed = false;
+    var eoWrap = document.getElementById('eo-airdrop-wrap');
+
+    function postToParent(payload) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(payload, '*');
+      }
+    }
+
+    function reportHeight() {
+      var h = Math.max(document.documentElement.scrollHeight || 0, document.body.scrollHeight || 0);
+      if (h > 0) postToParent({ type: 'btq-eo-height', height: h });
+    }
+
+    function isHoneypotInput(input) {
+      if (!input) return true;
+      var name = input.getAttribute('name') || '';
+      if (/^hpc/i.test(name) || name === 'bot-field') return true;
+      if (input.tabIndex === -1 || input.getAttribute('aria-hidden') === 'true') return true;
+      if (input.closest && input.closest('.emailoctopus-form-row-hp, .airdrop-honeypot, [aria-hidden="true"]')) return true;
+      return false;
+    }
+
+    function findEoAddressInput(form) {
+      if (!form) return null;
+      var candidates = form.querySelectorAll('input');
+      var firstTextInput = null;
+      for (var i = 0; i < candidates.length; i++) {
+        var input = candidates[i];
+        var type = (input.getAttribute('type') || 'text').toLowerCase();
+        if (type !== 'text' || isHoneypotInput(input)) continue;
+        if (!firstTextInput) firstTextInput = input;
+        var haystack = [
+          input.getAttribute('name') || '',
+          input.getAttribute('id') || '',
+          input.getAttribute('placeholder') || ''
+        ].join(' ');
+        if (/btq|address|qrl|wallet/i.test(haystack)) return input;
+        if (input.id) {
+          var lbl = form.querySelector('label[for="' + input.id.replace(/"/g, '\\"') + '"]');
+          if (lbl && /btq|address|qrl|wallet/i.test(lbl.textContent || '')) return input;
+        }
+      }
+      return firstTextInput;
+    }
+
+    function syncAddress(forceDispatch) {
+      var form = eoWrap.querySelector('form');
+      if (!form) return;
+      var eoAddrInput = findEoAddressInput(form);
+      if (!eoAddrInput) return;
+
+      var fieldRow = eoAddrInput.closest('.emailoctopus-form-row, .form-group') || eoAddrInput.parentElement;
+      if (fieldRow && fieldRow !== form && !fieldRow.classList.contains('eo-hidden-address')) {
+        fieldRow.classList.add('eo-hidden-address');
+      }
+
+      if (currentAddress && (forceDispatch || eoAddrInput.value !== currentAddress)) {
+        eoAddrInput.value = currentAddress;
+        eoAddrInput.dispatchEvent(new Event('input', { bubbles: true }));
+        eoAddrInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    function wireForm(form) {
+      if (!form) return;
+      syncAddress(false);
+      if (form.dataset.btqFormWired) return;
+      form.dataset.btqFormWired = '1';
+      form.addEventListener('submit', function (e) {
+        syncAddress(true);
+        var targetInput = findEoAddressInput(form);
+        var val = targetInput ? targetInput.value.trim() : '';
+        if (!targetInput || !ADDR_RE.test(val)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          postToParent({ type: 'btq-eo-invalid-address' });
+        }
+      }, true);
+    }
+
+    function checkSuccess(observer) {
+      if (eoConfirmed) return;
+      var nodes = eoWrap.querySelectorAll('.emailoctopus-success-message, [class*="success-message"], .message-success');
+      for (var i = 0; i < nodes.length; i++) {
+        var txt = (nodes[i].textContent || '').trim();
+        if (!txt) continue;
+        var style = window.getComputedStyle ? window.getComputedStyle(nodes[i]) : null;
+        if (style && (style.display === 'none' || style.visibility === 'hidden')) continue;
+        eoConfirmed = true;
+        postToParent({ type: 'btq-eo-success' });
+        if (observer) observer.disconnect();
+        return;
+      }
+    }
+
+    window.addEventListener('message', function (e) {
+      if (!e.data || e.data.type !== 'btq-set-address') return;
+      var val = typeof e.data.address === 'string' ? e.data.address.trim() : '';
+      if (ADDR_RE.test(val)) {
+        currentAddress = val;
+        syncAddress(true);
+        reportHeight();
+      }
+    });
+
+    var observer = new MutationObserver(function () {
+      var form = eoWrap.querySelector('form');
+      if (form) wireForm(form);
+      checkSuccess(observer);
+      reportHeight();
+    });
+    observer.observe(eoWrap, { childList: true, subtree: true, characterData: true, attributes: true });
+
+    window.addEventListener('load', reportHeight);
+    window.addEventListener('resize', reportHeight);
+    postToParent({ type: 'btq-eo-ready' });
+  })();
+  </script>
+</body>
+</html>
