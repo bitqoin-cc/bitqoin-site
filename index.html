@@ -11164,127 +11164,29 @@
       pointer-events: none;
     }
 
-    .btq-mob-onboard-topbar {
-      flex-shrink: 0;
-      width: 100%;
-      min-height: calc(60px + env(safe-area-inset-top));
-      padding: calc(env(safe-area-inset-top) + 10px)
-        max(14px, env(safe-area-inset-right)) 10px
-        max(14px, env(safe-area-inset-left));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      box-sizing: border-box;
-    }
-
-    .btq-mob-onboard-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-
-    .btq-mob-onboard-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-      color: var(--text-primary, #f5f5f7);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      user-select: none;
-    }
-
-    .btq-mob-onboard-brand img {
-      display: block;
-      height: 26px;
-      width: auto;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .btq-mob-onboard-brand .brand-wordmark {
-      font-size: 16px;
-      line-height: 1;
-    }
-
     .btq-mob-onboard-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
-      padding: 4px 7px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 229, 255, 0.22);
-      background: rgba(0, 229, 255, 0.06);
+      padding: 0;
+      border: 0;
+      background: transparent;
       font-family: var(--font-mono);
-      font-size: clamp(7.5px, 2.05vw, 9px);
+      font-size: 10px;
       font-weight: 500;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
       line-height: 1;
       text-transform: uppercase;
       color: rgba(215, 244, 255, 0.88);
       white-space: nowrap;
-      flex-shrink: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      flex-shrink: 0;
     }
 
     .btq-mob-onboard-badge .live-dot {
-      width: 5.5px;
-      height: 5.5px;
+      width: 6px;
+      height: 6px;
       flex-shrink: 0;
-    }
-
-    .btq-mob-onboard-open-btn {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 30px;
-      padding: 6px 12px;
-      margin: 0;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 229, 255, 0.34);
-      background: rgba(0, 229, 255, 0.07);
-      color: rgba(208, 248, 255, 0.92);
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 1.2;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition:
-        border-color 180ms ease,
-        background-color 180ms ease,
-        color 180ms ease,
-        transform 120ms ease;
-    }
-
-    .btq-mob-onboard-open-btn:hover,
-    .btq-mob-onboard-open-btn:focus-visible {
-      border-color: rgba(0, 229, 255, 0.65);
-      background: rgba(0, 229, 255, 0.14);
-      color: #ffffff;
-      outline: none;
-    }
-
-    .btq-mob-onboard-open-btn:active {
-      border-color: rgba(0, 229, 255, 0.82);
-      background: rgba(0, 229, 255, 0.2);
-      color: #ffffff;
-      transform: scale(0.98);
     }
 
     .btq-mob-onboard-stage {
@@ -11295,7 +11197,8 @@
       flex-direction: column;
       align-items: stretch;
       justify-content: center;
-      padding: clamp(4px, 1.2dvh, 12px) 0 clamp(2px, 0.8dvh, 8px);
+      padding: calc(env(safe-area-inset-top) + clamp(8px, 1.6dvh, 16px)) 0
+        clamp(2px, 0.8dvh, 8px);
       overflow: hidden;
       box-sizing: border-box;
     }
@@ -11353,7 +11256,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: clamp(14px, 3.4dvh, 32px);
+      gap: clamp(14px, 2.6dvh, 24px);
     }
 
     .btq-mob-slide1-visual {
@@ -11361,8 +11264,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: clamp(120px, min(44vw, 24dvh), 216px);
-      height: clamp(120px, min(44vw, 24dvh), 216px);
+      width: clamp(122px, min(42vw, 23dvh), 202px);
+      height: clamp(122px, min(42vw, 23dvh), 202px);
       flex-shrink: 0;
     }
 
@@ -11386,23 +11289,12 @@
       animation: btqMobEmblemPulse 2.2s ease-in-out infinite;
     }
 
-    .btq-mob-slide1-ring {
-      position: absolute;
-      inset: 10%;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 229, 255, 0.22);
-      box-shadow:
-        inset 0 0 24px rgba(0, 229, 255, 0.1),
-        0 0 28px rgba(0, 229, 255, 0.14);
-      pointer-events: none;
-    }
-
     .btq-mob-slide1-logo {
       position: relative;
       z-index: 2;
       display: block;
-      width: clamp(82px, min(31vw, 17dvh), 148px);
-      height: clamp(82px, min(31vw, 17dvh), 148px);
+      width: clamp(86px, min(30vw, 16.5dvh), 142px);
+      height: clamp(86px, min(30vw, 16.5dvh), 142px);
       object-fit: contain;
       filter:
         drop-shadow(0 0 20px rgba(0, 229, 255, 0.5))
@@ -11412,49 +11304,51 @@
     }
 
     .btq-mob-slide1-copy {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(8px, 1.5dvh, 12px);
-      padding: 0 4px;
+      gap: clamp(8px, 1.4dvh, 12px);
     }
 
-    .btq-mob-slide1-title {
+    .btq-mob-slide1-wordmark {
       margin: 0;
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
       align-items: center;
-      gap: 2px;
+      justify-content: center;
       font-family: var(--font-sans);
-      font-size: clamp(1.32rem, min(6.1vw, 3.2dvh), 1.88rem);
+      font-size: clamp(2rem, min(9vw, 4.4dvh), 2.25rem);
       font-weight: 700;
-      line-height: 1.16;
       letter-spacing: -0.025em;
+      line-height: 1.05;
       color: #ffffff;
+      user-select: none;
     }
 
-    .btq-mob-slide1-title-line {
-      display: block;
-      white-space: nowrap;
+    .btq-mob-slide1-wordmark .brand-wordmark {
+      font-size: inherit;
+      line-height: 1.05;
+    }
+
+    .btq-mob-slide1-subtitle {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(0.9375rem, min(4vw, 2.2dvh), 1rem);
+      font-weight: 500;
+      line-height: 1.38;
+      letter-spacing: -0.005em;
+      color: rgba(255, 255, 255, 0.75);
     }
 
     .btq-mob-slide1-pillars {
-      margin: 2px 0 0;
+      margin: clamp(2px, 0.5dvh, 4px) 0 0;
       font-family: var(--font-mono, ui-monospace, monospace);
-      font-size: clamp(0.82rem, min(3.5vw, 1.95dvh), 0.96rem);
+      font-size: clamp(0.8125rem, min(3.5vw, 1.95dvh), 0.875rem);
       font-weight: 500;
       letter-spacing: 0.04em;
       line-height: 1.3;
       color: rgba(132, 240, 255, 0.92);
-    }
-
-    .btq-mob-slide1-subtext {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: clamp(0.88rem, min(3.9vw, 2.2dvh), 1.04rem);
-      font-weight: 400;
-      line-height: 1.42;
-      color: rgba(196, 212, 226, 0.78);
     }
 
     @keyframes btqMobEmblemPulse {
@@ -11484,7 +11378,16 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: clamp(18px, 3.2dvh, 28px);
+      gap: clamp(12px, 2.3dvh, 22px);
+    }
+
+    .btq-mob-slide2-lead {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(0.9rem, min(4vw, 2.2dvh), 1.05rem);
+      font-weight: 500;
+      line-height: 1.35;
+      color: rgba(132, 240, 255, 0.92);
     }
 
     .btq-mob-slide2-headline {
@@ -11492,9 +11395,9 @@
       display: inline-flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: clamp(14px, 2.6dvh, 22px);
+      gap: clamp(11px, 2.2dvh, 19px);
       font-family: var(--font-sans);
-      font-size: clamp(1.24rem, min(5.8vw, 3.1dvh), 1.64rem);
+      font-size: clamp(1.22rem, min(5.6vw, 3dvh), 1.6rem);
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.02em;
@@ -11585,7 +11488,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: clamp(18px, 3.2dvh, 28px);
+      gap: clamp(16px, 2.8dvh, 26px);
     }
 
     .btq-mob-slide3-list {
@@ -11667,17 +11570,105 @@
       font-family: var(--font-sans);
       font-size: clamp(0.84rem, min(3.6vw, 2.05dvh), 0.98rem);
       font-weight: 400;
-      line-height: 1.45;
+      line-height: 1.42;
       color: rgba(196, 212, 226, 0.78);
     }
 
     .btq-mob-carousel-dots {
+      position: relative;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       padding: 10px 16px 4px;
+    }
+
+    .btq-mob-swipe-hint {
+      position: absolute;
+      left: calc(50% + 60px);
+      top: calc(50% + 3px);
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #7dd3fc;
+      opacity: 0;
+      pointer-events: none;
+      user-select: none;
+      will-change: opacity;
+    }
+
+    .btq-mob-swipe-hint svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+      will-change: transform;
+    }
+
+    .btq-mob-swipe-hint.is-playing {
+      animation: btqMobSwipeHintFade 3.2s ease forwards;
+    }
+
+    .btq-mob-swipe-hint.is-playing svg {
+      animation: btqMobSwipeHintNudge 3.2s ease-in-out forwards;
+    }
+
+    .btq-mob-swipe-hint.is-dismissed {
+      opacity: 0 !important;
+      visibility: hidden;
+      animation: none !important;
+    }
+
+    .btq-mob-swipe-hint.is-dismissed svg {
+      animation: none !important;
+    }
+
+    @keyframes btqMobSwipeHintFade {
+      0% {
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.55;
+      }
+      84% {
+        opacity: 0.55;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes btqMobSwipeHintNudge {
+      0%,
+      10% {
+        transform: translateX(0);
+      }
+      22% {
+        transform: translateX(-11px);
+      }
+      34% {
+        transform: translateX(0);
+      }
+      46% {
+        transform: translateX(-11px);
+      }
+      58% {
+        transform: translateX(0);
+      }
+      70% {
+        transform: translateX(-11px);
+      }
+      84%,
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btq-mob-swipe-hint.is-playing svg {
+        animation: none;
+      }
     }
 
     .btq-mob-dot {
@@ -11729,9 +11720,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
       padding: 12px max(20px, env(safe-area-inset-right))
-        calc(20px + env(safe-area-inset-bottom))
+        calc(14px + env(safe-area-inset-bottom))
         max(20px, env(safe-area-inset-left));
       background: linear-gradient(
         180deg,
@@ -11796,15 +11787,53 @@
       transform: translateX(3px);
     }
 
-    .btq-mob-onboard-secondary-cta {
+    .btq-mob-onboard-import-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 6px 12px;
+      min-height: 44px;
+      padding: 0 20px;
       margin: 0;
       border: 0;
-      border-radius: 999px;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      line-height: 1.2;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        color 160ms ease,
+        opacity 160ms ease,
+        transform 120ms ease;
+    }
+
+    .btq-mob-onboard-import-cta:hover,
+    .btq-mob-onboard-import-cta:focus-visible {
+      color: #ffffff;
+      outline: none;
+    }
+
+    .btq-mob-onboard-import-cta:active {
+      opacity: 0.78;
+      transform: scale(0.98);
+    }
+
+    .btq-mob-onboard-secondary-cta {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 6px 14px;
+      margin: clamp(8px, 1.4dvh, 12px) 0 0;
+      border: 0;
+      border-radius: 14px;
       background: transparent;
       color: #2df6ff;
       font-family: var(--font-mono, ui-monospace, monospace);
@@ -11822,10 +11851,11 @@
     }
 
     .btq-mob-onboard-secondary-cta svg {
-      width: 18px;
-      height: 18px;
+      width: clamp(32px, 5.2dvh, 40px);
+      height: clamp(32px, 5.2dvh, 40px);
       flex: 0 0 auto;
       display: block;
+      filter: drop-shadow(0 0 10px rgba(45, 246, 255, 0.35));
     }
 
     .btq-mob-onboard-secondary-cta:hover,
@@ -11839,34 +11869,17 @@
       transform: scale(0.98);
     }
 
-    @media (max-width: 380px) {
-      .btq-mob-onboard-topbar {
-        gap: 6px;
-        padding-left: max(12px, env(safe-area-inset-left));
-        padding-right: max(12px, env(safe-area-inset-right));
-      }
-      .btq-mob-onboard-left {
-        gap: 6px;
-      }
-      .btq-mob-onboard-open-btn {
-        padding: 5px 10px;
-        font-size: 11.5px;
-      }
-    }
-
     @media (max-height: 680px) {
-      .btq-mob-onboard-topbar {
-        min-height: calc(52px + env(safe-area-inset-top));
-        padding-top: calc(env(safe-area-inset-top) + 8px);
-        padding-bottom: 8px;
-      }
       .btq-mob-carousel-dots {
         padding: 4px 16px 2px;
       }
+      .btq-mob-swipe-hint {
+        top: calc(50% + 1px);
+      }
       .btq-mob-onboard-cta {
-        gap: 8px;
+        gap: 4px;
         padding-top: 8px;
-        padding-bottom: calc(14px + env(safe-area-inset-bottom));
+        padding-bottom: calc(10px + env(safe-area-inset-bottom));
       }
       .btq-mob-onboard-primary-cta {
         min-height: 46px;
@@ -11885,27 +11898,6 @@
   aria-label="BitQoin Onboarding"
   hidden
 >
-  <header class="btq-mob-onboard-topbar">
-    <div class="btq-mob-onboard-left">
-      <div class="btq-mob-onboard-brand" aria-label="BitQoin">
-        <img src="./logo.png" alt="BitQoin" decoding="async" />
-        <span class="brand-wordmark">Bit<svg class="brand-q-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 13.24 18.11 A 7.4 7.4 0 1 1 18.31 13.04" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="butt" /><line x1="12.4" y1="12.2" x2="20.6" y2="20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="butt" /></svg>oin</span>
-      </div>
-      <div class="btq-mob-onboard-badge">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>LIVE ON MAINNET</span>
-      </div>
-    </div>
-    <a
-      href="https://wallet.bitqoin.cc"
-      id="btq-mob-onboard-open-wallet"
-      class="btq-mob-onboard-open-btn"
-      style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;"
-    >
-      Open Wallet
-    </a>
-  </header>
-
   <main
     id="btq-mobile-onboarding-content"
     class="btq-mob-onboard-stage"
@@ -11927,7 +11919,6 @@
         <div class="btq-mob-slide1">
           <div class="btq-mob-slide1-visual" aria-hidden="true">
             <div class="btq-mob-slide1-glow"></div>
-            <div class="btq-mob-slide1-ring"></div>
             <img
               src="./logo.png"
               alt="BitQoin"
@@ -11936,12 +11927,11 @@
             />
           </div>
           <div class="btq-mob-slide1-copy">
-            <h1 class="btq-mob-slide1-title">
-              <span class="btq-mob-slide1-title-line">All-in-One</span>
-              <span class="btq-mob-slide1-title-line">Quantum Resistant App</span>
+            <h1 class="btq-mob-slide1-wordmark" aria-label="BitQoin">
+              <span class="brand-wordmark">Bit<svg class="brand-q-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 13.24 18.11 A 7.4 7.4 0 1 1 18.31 13.04" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="butt" /><line x1="12.4" y1="12.2" x2="20.6" y2="20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="butt" /></svg>oin</span>
             </h1>
-            <p class="btq-mob-slide1-pillars">Wallet, Asset, Explorer</p>
-            <p class="btq-mob-slide1-subtext">Post-quantum crypto, made simple.</p>
+            <p class="btq-mob-slide1-subtitle">All-in-One Quantum Resistant App</p>
+            <p class="btq-mob-slide1-pillars">Wallet · Asset · Explorer</p>
           </div>
         </div>
       </div>
@@ -11953,6 +11943,13 @@
         aria-label="Slide 2 of 3"
       >
         <div class="btq-mob-slide2">
+          <div class="btq-mob-onboard-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>LIVE ON MAINNET</span>
+          </div>
+
+          <p class="btq-mob-slide2-lead">Post-quantum crypto, made simple.</p>
+
           <h2 class="btq-mob-slide2-headline">
             <span class="btq-mob-slide2-line">
               <span class="btq-mob-slide2-line-icon" aria-hidden="true">
@@ -11991,7 +11988,7 @@
           </h2>
 
           <p class="btq-mob-slide2-subtext">
-            Free, MIT open-source wallet built on the U.S. government's quantum-resistant standard.
+            BitQoin is a free, MIT open-source wallet built on the U.S. government's quantum-resistant standard.
           </p>
 
           <button
@@ -12029,19 +12026,6 @@
             <div class="btq-mob-slide3-item">
               <span class="btq-mob-slide3-item-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <line x1="16.65" y1="16.65" x2="21" y2="21" />
-                </svg>
-              </span>
-              <div class="btq-mob-slide3-item-copy">
-                <span class="btq-mob-slide3-item-title">Explorer</span>
-                <span class="btq-mob-slide3-item-desc">Mainnet inspector</span>
-              </div>
-            </div>
-
-            <div class="btq-mob-slide3-item">
-              <span class="btq-mob-slide3-item-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9.25" />
                   <line x1="12" y1="8.25" x2="12" y2="15.75" />
                   <line x1="8.25" y1="12" x2="15.75" y2="12" />
@@ -12052,6 +12036,19 @@
                 <span class="btq-mob-slide3-item-desc">Manage digital assets</span>
               </div>
             </div>
+
+            <div class="btq-mob-slide3-item">
+              <span class="btq-mob-slide3-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="16.65" y1="16.65" x2="21" y2="21" />
+                </svg>
+              </span>
+              <div class="btq-mob-slide3-item-copy">
+                <span class="btq-mob-slide3-item-title">Explorer</span>
+                <span class="btq-mob-slide3-item-desc">Mainnet inspector</span>
+              </div>
+            </div>
           </div>
 
           <div class="btq-mob-slide3-copy">
@@ -12059,6 +12056,27 @@
             <p class="btq-mob-slide3-subtext">
               Manage your wallet, create assets, and inspect the mainnet explorer.
             </p>
+            <button
+              type="button"
+              id="btq-mob-onboard-preview"
+              class="btq-mob-onboard-secondary-cta"
+              aria-haspopup="dialog"
+              aria-controls="btq-preview-modal"
+            >
+              <span>Preview Wallet (15s demo)</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9.25" />
+                <polygon points="10 8.5 16.25 12 10 15.5 10 8.5" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -12094,6 +12112,26 @@
         aria-label="Go to slide 3"
         data-slide-index="2"
       ></button>
+      <span
+        id="btq-mob-swipe-hint"
+        class="btq-mob-swipe-hint"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6.2 4.8 4 7l2.2 2.2" />
+          <line x1="4.4" y1="7" x2="7.8" y2="7" />
+          <path d="M10.5 14V5.5a1.5 1.5 0 0 1 3 0V11" />
+          <path d="M13.5 10.5a1.5 1.5 0 0 1 3 0V12" />
+          <path d="M16.5 11.5a1.5 1.5 0 0 1 3 0v3a5.5 5.5 0 0 1-5.5 5.5h-1.8a5.5 5.5 0 0 1-4.4-2.2l-2-2.7a1.35 1.35 0 0 1 2-1.8l2.7 2.2" />
+        </svg>
+      </span>
     </div>
   </main>
 
@@ -12107,27 +12145,13 @@
       <span class="btq-mob-cta-arrow" aria-hidden="true">→</span>
     </a>
 
-    <button
-      type="button"
-      id="btq-mob-onboard-preview"
-      class="btq-mob-onboard-secondary-cta"
-      aria-haspopup="dialog"
-      aria-controls="btq-preview-modal"
+    <a
+      id="btq-mob-onboard-open-wallet"
+      class="btq-mob-onboard-import-cta"
+      href="https://wallet.bitqoin.cc"
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="9.25" />
-        <polygon points="10 8.5 16.25 12 10 15.5 10 8.5" fill="currentColor" stroke="none" />
-      </svg>
-      <span>Preview Wallet (15s demo)</span>
-    </button>
+      Import Wallet
+    </a>
   </footer>
 </section>
 
@@ -12140,6 +12164,8 @@
     var previewBtn = document.getElementById("btq-mob-onboard-preview");
     var previewModal = document.getElementById("btq-preview-modal");
     var track = document.getElementById("btq-mob-carousel-track");
+    var dotsContainer = document.getElementById("btq-mob-carousel-dots");
+    var swipeHint = document.getElementById("btq-mob-swipe-hint");
     var dots = wrapper ? wrapper.querySelectorAll(".btq-mob-dot") : [];
     var activeSlide = 0;
     var scrollRaf = null;
@@ -12148,7 +12174,47 @@
     var programmaticTimer = null;
     var isSyncingResize = false;
     var openedPreviewFromOnboarding = false;
+    var swipeHintPlayed = false;
+    var swipeHintDismissed = false;
+    var swipeHintStartTimer = null;
+    var swipeHintEndTimer = null;
     if (!wrapper) return;
+
+    function hideSwipeHint() {
+      swipeHintDismissed = true;
+      swipeHintPlayed = true;
+      if (swipeHintStartTimer !== null) {
+        window.clearTimeout(swipeHintStartTimer);
+        swipeHintStartTimer = null;
+      }
+      if (swipeHintEndTimer !== null) {
+        window.clearTimeout(swipeHintEndTimer);
+        swipeHintEndTimer = null;
+      }
+      if (swipeHint) {
+        swipeHint.classList.remove("is-playing");
+        swipeHint.classList.add("is-dismissed");
+      }
+    }
+
+    function startSwipeHintOnce() {
+      if (!swipeHint || swipeHintPlayed || swipeHintDismissed || activeSlide !== 0) {
+        return;
+      }
+      swipeHintPlayed = true;
+      swipeHintStartTimer = window.setTimeout(function () {
+        swipeHintStartTimer = null;
+        if (swipeHintDismissed || activeSlide !== 0 || wrapper.hidden) {
+          hideSwipeHint();
+          return;
+        }
+        swipeHint.classList.add("is-playing");
+        swipeHintEndTimer = window.setTimeout(function () {
+          swipeHintEndTimer = null;
+          hideSwipeHint();
+        }, 3250);
+      }, 250);
+    }
 
     function readStorageFlag() {
       try {
@@ -12204,6 +12270,9 @@
     function setActiveDot(idx) {
       var clamped = Math.max(0, Math.min(dots.length - 1, idx));
       activeSlide = clamped;
+      if (clamped !== 0 && !swipeHintDismissed) {
+        hideSwipeHint();
+      }
       for (var i = 0; i < dots.length; i++) {
         var isCurrent = i === clamped;
         dots[i].classList.toggle("is-active", isCurrent);
@@ -12384,6 +12453,28 @@
       })(d);
     }
 
+    if (track && swipeHint) {
+      track.addEventListener("touchstart", hideSwipeHint, { passive: true, once: true });
+      track.addEventListener("pointerdown", hideSwipeHint, { passive: true, once: true });
+      track.addEventListener("wheel", hideSwipeHint, { passive: true, once: true });
+      track.addEventListener("keydown", hideSwipeHint, { passive: true, once: true });
+      track.addEventListener(
+        "scroll",
+        function () {
+          if (!swipeHintDismissed && track.scrollLeft > 2) {
+            hideSwipeHint();
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    if (dotsContainer && swipeHint) {
+      dotsContainer.addEventListener("touchstart", hideSwipeHint, { passive: true, once: true });
+      dotsContainer.addEventListener("pointerdown", hideSwipeHint, { passive: true, once: true });
+      dotsContainer.addEventListener("click", hideSwipeHint, { passive: true, once: true });
+    }
+
     function applyOnboardingState(active) {
       if (active) {
         wrapper.classList.remove("is-dismissing");
@@ -12394,6 +12485,7 @@
         window.requestAnimationFrame(function () {
           goToSlide(activeSlide, false);
           isSyncingResize = false;
+          startSwipeHintOnce();
         });
       } else {
         wrapper.hidden = true;
