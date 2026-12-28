@@ -1,0 +1,4 @@
+Contact: mailto:security@bitqoin.cc
+Expires: 2027-12-28T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://bitqoin.cc/.well-known/security.txt
