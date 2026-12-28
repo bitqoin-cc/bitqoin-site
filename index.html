@@ -84,16 +84,39 @@
     <script>
       (function () {
         var h = window.location.hash ? window.location.hash.toLowerCase() : "";
-        if (/^#(btq|token|onboarding|airdrop|docs|faq|news|about|contact|disclaimer)$/.test(h)) {
+        var isSubHash = /^#(btq|token|onboarding|airdrop|docs|faq|news|about|contact|disclaimer)$/.test(h);
+        if (isSubHash) {
           document.documentElement.classList.add("btq-hash-boot");
           window.setTimeout(function () {
             document.documentElement.classList.remove("btq-hash-boot");
           }, 2500);
+        } else if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
+          var dismissed = false;
+          try { dismissed = window.localStorage.getItem("btq_mobile_onboarding_dismissed") === "1"; } catch (e) {}
+          if (!dismissed) {
+            document.documentElement.setAttribute("data-btq-mobile-onboarding", "1");
+          }
         }
       })();
     </script>
     <style>
       html.btq-hash-boot #view-home { display: none !important; }
+      @media (max-width: 767px) {
+        html[data-btq-mobile-onboarding="1"] #view-home,
+        html[data-btq-mobile-onboarding="1"] .mobile-tab-bar,
+        html[data-btq-mobile-onboarding="1"] .app-header,
+        html[data-btq-mobile-onboarding="1"] #btq-mobile-gif-wrap {
+          display: none !important;
+          visibility: hidden !important;
+        }
+      }
+      /* Permanently hide legacy floating Preview Wallet pill (carousel button still triggers #btq-preview-open) */
+      #btq-mobile-gif-wrap,
+      .btq-mobile-gif-wrap {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
       /* ==========================================================================
          Bitqoin (bitqoin.cc) — Foundational App Shell Styles
          Ultra-minimal, mobile-first native-app feel on solid pitch-black (#000000)
@@ -11873,13 +11896,14 @@
         <span>LIVE ON MAINNET</span>
       </div>
     </div>
-    <button
-      type="button"
+    <a
+      href="https://wallet.bitqoin.cc"
       id="btq-mob-onboard-open-wallet"
       class="btq-mob-onboard-open-btn"
+      style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;"
     >
       Open Wallet
-    </button>
+    </a>
   </header>
 
   <main
@@ -12396,9 +12420,7 @@
       }, 180);
     }
 
-    if (openWalletBtn) {
-      openWalletBtn.addEventListener("click", dismissOnboarding);
-    }
+    /* openWalletBtn now links directly to https://wallet.bitqoin.cc */
 
     if (previewBtn) {
       previewBtn.addEventListener("click", function () {
