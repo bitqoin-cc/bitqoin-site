@@ -449,305 +449,7 @@
         outline-offset: 2px;
       }
 
-      .mobile-only-inline,
-      .mobile-proof-cta {
-        display: none;
-      }
 
-      @keyframes vaultMobileFloat {
-        0%,
-        100% {
-          transform: translate3d(0, 0, 0);
-        }
-        50% {
-          transform: translate3d(0, -6px, 0);
-        }
-      }
-
-      /* Mobile (< 768px): Scroll-less native-app homepage (tight thumb-zone rhythm, no 3D vault/poster) */
-      @media (max-width: 767px) {
-        .mobile-only-inline {
-          display: inline;
-        }
-
-        #center-stage:has(#view-home.active) {
-          padding: calc(64px + env(safe-area-inset-top) + 6px) 20px
-            calc(72px + env(safe-area-inset-bottom) + 16px);
-          overflow: hidden;
-        }
-
-        #center-stage > #view-home.active {
-          flex: 1 0 auto;
-          min-height: 100%;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: flex-start;
-          margin: 0;
-          padding: 0 0 8px;
-        }
-
-        #view-home .live-status {
-          order: 1;
-          padding: 5px 12px;
-          border-radius: 999px;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          background: rgba(255, 255, 255, 0.03);
-          font-size: 9.5px;
-          letter-spacing: 0.1em;
-          margin: 0 0 11px;
-        }
-
-        .home-proof-section,
-        .proof-vault-center .vault-3d-mount,
-        .vault-poster {
-          display: none;
-        }
-
-        #view-home .hero-title {
-          order: 2;
-          flex-direction: row;
-          flex-wrap: nowrap;
-          justify-content: center;
-          column-gap: 0.26em;
-          font-size: clamp(0.95rem, 4.75vw, 1.48rem);
-          line-height: 1.15;
-          letter-spacing: -0.035em;
-          white-space: nowrap;
-          margin: 0 0 8px;
-        }
-
-        #view-home .hero-line-slot--desktop {
-          display: none;
-        }
-
-        #view-home .hero-line-slot--mobile {
-          display: inline-block;
-        }
-
-        #view-home .hero-subtitle {
-          order: 3;
-          font-size: 0.94rem;
-          line-height: 1.48;
-          margin: 0 0 16px;
-          padding-bottom: 0;
-          max-width: 34ch;
-        }
-
-        #view-home #btn-get-wallet {
-          order: 4;
-          width: 100%;
-          max-width: 360px;
-          min-height: 48px;
-          padding: 13px 24px;
-          border-width: 1.5px;
-          border-radius: 999px;
-          margin: 0 0 9px;
-        }
-
-        .mobile-proof-cta {
-          order: 5;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 100%;
-          max-width: 360px;
-          min-height: 46px;
-          padding: 11px 22px;
-          margin: 0 0 12px;
-          border-radius: 999px;
-          border: 1.5px solid #ffffff;
-          background: rgba(255, 255, 255, 0.03);
-          color: rgba(255, 255, 255, 0.92);
-          font-family: var(--font-sans);
-          font-size: 15px;
-          font-weight: 600;
-          letter-spacing: -0.01em;
-          line-height: 1.25;
-          text-transform: none;
-          cursor: pointer;
-          -webkit-tap-highlight-color: transparent;
-          transition:
-            color 160ms var(--ease-out),
-            border-color 160ms var(--ease-out),
-            background-color 160ms var(--ease-out),
-            transform 120ms var(--ease-out);
-        }
-
-        .mobile-proof-cta:hover,
-        .mobile-proof-cta:focus-visible {
-          background: #ffffff;
-          color: #000000;
-          border-color: #ffffff;
-          outline: none;
-        }
-
-        .mobile-proof-cta:active {
-          background: #ffffff;
-          color: #000000;
-          border-color: #ffffff;
-          transform: scale(0.98);
-        }
-
-        #view-home .trust-strip,
-        #view-home .btq-trust-row {
-          order: 6;
-          margin: 0;
-          max-width: 100%;
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          align-items: center;
-          gap: 8px 14px;
-          font-size: clamp(10px, 2.95vw, 12.5px);
-          letter-spacing: 0;
-        }
-
-        #view-home .btq-trust-row .trust-item {
-          display: inline-flex;
-          align-items: center;
-          line-height: 1.25;
-        }
-
-        #view-home .btq-trust-row .trust-sep {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          line-height: 1;
-        }
-
-        #view-home .btq-trust-row .btq-trust-icon {
-          margin-right: clamp(3px, 1vw, 5px);
-          vertical-align: 0;
-        }
-
-        #view-home .btq-trust-row .btq-trust-icon svg {
-          width: clamp(11.5px, 3.3vw, 13.5px);
-          height: clamp(11.5px, 3.3vw, 13.5px);
-        }
-
-        #view-home .mobile-home-footer {
-          display: none;
-        }
-
-        #view-home .mobile-preview-card {
-          position: relative;
-          isolation: isolate;
-          order: 9;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          width: 100%;
-          max-width: 360px;
-          margin: 0 0 10px;
-          padding: 0;
-          border-radius: 14px;
-          border: none;
-          background: transparent;
-          box-shadow: none;
-          box-sizing: border-box;
-        }
-
-        #view-home .mobile-preview-card::before {
-          content: "";
-          position: absolute;
-          inset: -10px -8px -12px;
-          z-index: -1;
-          pointer-events: none;
-          border-radius: 24px;
-          background: radial-gradient(
-            ellipse 72% 62% at 50% 48%,
-            rgba(0, 240, 255, 0.14) 0%,
-            rgba(0, 240, 255, 0.05) 48%,
-            transparent 76%
-          );
-          filter: blur(18px);
-        }
-
-        #view-home .mobile-preview-stage {
-          width: 100%;
-          aspect-ratio: 780 / 468;
-          height: auto;
-          max-height: clamp(120px, calc(100dvh - 468px), 305px);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          overflow: hidden;
-          border-radius: 14px;
-          border: 1px solid rgba(0, 240, 255, 0.14);
-          background: #000000;
-          box-shadow:
-            0 0 28px rgba(0, 240, 255, 0.09),
-            0 8px 24px rgba(0, 0, 0, 0.55);
-        }
-
-        #view-home .mobile-preview-media {
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
-          object-position: center;
-          transform: scale(1.025);
-          display: block;
-          pointer-events: none;
-          user-select: none;
-        }
-
-        #view-home .mobile-preview-media--static {
-          display: none;
-        }
-
-        #view-home .mobile-preview-caption,
-        #view-home .btq-preview-kicker {
-          order: 8;
-          display: block;
-          margin: 14px 0 10px;
-          padding: 0;
-          font-family: var(--font-mono);
-          font-size: 9px;
-          font-weight: 500;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          line-height: 1.2;
-          color: rgba(180, 190, 206, 0.64);
-          text-align: center;
-          white-space: nowrap;
-        }
-
-        #view-home .btq-eco-nav {
-          order: 1;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          gap: 14px;
-          margin: 8px 0 12px;
-          font-size: 11px;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          max-width: 100%;
-          white-space: nowrap;
-        }
-
-        #view-home .btq-eco-nav .btq-eco-nav-active {
-          color: #00f0ff;
-          font-weight: 600;
-          text-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
-        }
-      }
-
-      .mobile-preview-card,
-      .mobile-preview-caption {
-        display: none;
-      }
-
-      @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-        #view-home .mobile-preview-media--animated {
-          display: none;
-        }
-
-        #view-home .mobile-preview-media--static {
-          display: block;
-        }
-      }
 
       .vault-emblem:active {
         transform: scale(0.985);
@@ -6532,7 +6234,199 @@
 }
 </style>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap">
-</head>
+    <style id="btq-mob-returning-home-css">
+      .btq-mob-returning-home {
+        display: none;
+      }
+      @media (max-width: 767px) {
+        html:not([data-btq-mobile-onboarding="1"]) body:has(#view-home.active) .app-header,
+        html:not([data-btq-mobile-onboarding="1"]) body:has(#view-home.active) .mobile-tab-bar {
+          display: none !important;
+        }
+        html:not([data-btq-mobile-onboarding="1"]) #center-stage:has(#view-home.active) {
+          padding: 0 !important;
+          margin: 0 !important;
+          overflow-x: hidden;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+        html:not([data-btq-mobile-onboarding="1"]) #view-home.active {
+          padding: 0 !important;
+          margin: 0 !important;
+          background: #000000 !important;
+          min-height: 100vh;
+          min-height: 100svh;
+          min-height: 100dvh;
+          display: flex !important;
+          flex-direction: column;
+        }
+        html:not([data-btq-mobile-onboarding="1"]) #view-home.active > *:not(.btq-mob-returning-home) {
+          display: none !important;
+        }
+        html:not([data-btq-mobile-onboarding="1"]) #view-home.active > .btq-mob-returning-home {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 100%;
+          min-height: 100vh;
+          min-height: 100svh;
+          min-height: 100dvh;
+          padding-bottom: max(20px, env(safe-area-inset-bottom));
+          box-sizing: border-box;
+          background: #000000;
+          text-align: center;
+        }
+        .btq-mob-ret-header {
+          flex: 1 1 0;
+          min-height: 96px;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+          padding: max(20px, env(safe-area-inset-top)) 24px 20px;
+          box-sizing: border-box;
+        }
+        .btq-mob-returning-home::after {
+          content: "";
+          display: block;
+          flex: 1 1 0;
+          width: 100%;
+        }
+        .btq-mob-ret-logo-row {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+        }
+        .btq-mob-ret-logo {
+          width: 32px;
+          height: 32px;
+          object-fit: contain;
+          display: block;
+          flex-shrink: 0;
+        }
+        .btq-mob-ret-header .brand-wordmark {
+          font-size: 1.5rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          color: #ffffff;
+          line-height: 1;
+        }
+        .btq-mob-ret-tagline {
+          margin: 0;
+          font-size: 0.78rem;
+          font-weight: 400;
+          letter-spacing: 0.02em;
+          line-height: 1.35;
+          color: rgba(255, 255, 255, 0.5);
+          text-wrap: balance;
+        }
+        .btq-mob-ret-main {
+          flex: 0 0 auto;
+          width: 100%;
+          max-width: 360px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 0 24px;
+          box-sizing: border-box;
+        }
+        .btq-mob-ret-welcome {
+          margin: 0 0 clamp(24px, 4.5svh, 40px);
+          font-size: 1.02rem;
+          font-weight: 400;
+          letter-spacing: 0.01em;
+          line-height: 1.4;
+          color: rgba(255, 255, 255, 0.72);
+        }
+        .btq-mob-ret-links {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: clamp(18px, 3svh, 28px);
+        }
+        .btq-mob-ret-item {
+          appearance: none;
+          -webkit-appearance: none;
+          background: transparent;
+          border: none;
+          border-radius: 12px;
+          color: inherit;
+          font: inherit;
+          outline: none;
+          text-decoration: none;
+          width: 100%;
+          max-width: 320px;
+          min-height: 56px;
+          padding: 12px 16px;
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+          transition: opacity 0.16s ease, transform 0.16s ease;
+        }
+        .btq-mob-ret-item:focus-visible {
+          outline: 1.5px solid rgba(0, 229, 255, 0.65);
+          outline-offset: 2px;
+        }
+        .btq-mob-ret-item:active {
+          opacity: 0.72;
+          transform: scale(0.985);
+        }
+        .btq-mob-ret-item:active .btq-mob-ret-arrow {
+          transform: translateX(2px);
+        }
+        .btq-mob-ret-title-row {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          font-size: 1.15rem;
+          font-weight: 600;
+          letter-spacing: -0.015em;
+          color: #ffffff;
+          line-height: 1.2;
+        }
+        .btq-mob-ret-icon {
+          width: 18px;
+          height: 18px;
+          color: #00e5ff;
+          flex-shrink: 0;
+          display: block;
+        }
+        .btq-mob-ret-arrow {
+          color: rgba(255, 255, 255, 0.78);
+          font-weight: 400;
+          line-height: 1;
+          transition: transform 0.16s ease;
+        }
+        .btq-mob-ret-desc {
+          font-size: 0.84rem;
+          font-weight: 400;
+          color: rgba(255, 255, 255, 0.5);
+          line-height: 1.4;
+          text-wrap: balance;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .btq-mob-ret-item,
+          .btq-mob-ret-arrow {
+            transition: none;
+          }
+          .btq-mob-ret-item:active,
+          .btq-mob-ret-item:active .btq-mob-ret-arrow {
+            transform: none;
+          }
+        }
+      }
+    </style>
+  </head>
   <body>
     <div class="app-shell">
       <!-- Persistent Top Header -->
@@ -6670,6 +6564,48 @@
       <main id="center-stage" aria-live="polite">
         <!-- Default Home View (Visible on Page Load) -->
         <section id="view-home" class="view active" aria-label="Bitqoin Wallet Home">
+          <div id="btq-mob-returning-home" class="btq-mob-returning-home" aria-label="Bitqoin Quick Launcher">
+            <header class="btq-mob-ret-header">
+              <div class="btq-mob-ret-logo-row">
+                <img src="./logo.png" alt="Bitqoin" decoding="async" class="btq-mob-ret-logo" />
+                <span class="brand-wordmark">Bit<svg class="brand-q-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 13.24 18.11 A 7.4 7.4 0 1 1 18.31 13.04" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="butt" /><line x1="12.4" y1="12.2" x2="20.6" y2="20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="butt" /></svg>oin</span>
+              </div>
+              <p class="btq-mob-ret-tagline">All-in-One Quantum Resistant App</p>
+            </header>
+
+            <div class="btq-mob-ret-main">
+              <p class="btq-mob-ret-welcome">Welcome back.</p>
+
+              <nav class="btq-mob-ret-links" aria-label="Quick Actions">
+                <a class="btq-mob-ret-item" href="https://wallet.bitqoin.cc">
+                  <span class="btq-mob-ret-title-row">
+                    <svg class="btq-mob-ret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2.5"/><rect x="15" y="9.5" width="6" height="5" rx="1.25"/><circle cx="17.75" cy="12" r="0.75" fill="currentColor" stroke="none"/></svg>
+                    <span>Wallet</span>
+                    <span class="btq-mob-ret-arrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="btq-mob-ret-desc">Generate &amp; sign quantum keys locally</span>
+                </a>
+
+                <button type="button" class="btq-mob-ret-item" onclick="showView('view-airdrop');var v=document.getElementById('view-airdrop');if(v)v.scrollTop=0;">
+                  <span class="btq-mob-ret-title-row">
+                    <svg class="btq-mob-ret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><line x1="12" y1="8.25" x2="12" y2="15.75"/><line x1="8.25" y1="12" x2="15.75" y2="12"/></svg>
+                    <span>Asset</span>
+                    <span class="btq-mob-ret-arrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="btq-mob-ret-desc">Send, receive &amp; hold coins</span>
+                </button>
+
+                <a class="btq-mob-ret-item" href="https://explorer.bitqoin.cc">
+                  <span class="btq-mob-ret-title-row">
+                    <svg class="btq-mob-ret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.65" y1="16.65" x2="21" y2="21"/></svg>
+                    <span>Explorer</span>
+                    <span class="btq-mob-ret-arrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="btq-mob-ret-desc">Inspect blocks, txs &amp; ledger state</span>
+                </a>
+              </nav>
+            </div>
+          </div>
         
 
                     <p class="trust-strip btq-trust-row">
@@ -6689,10 +6625,6 @@
               <span class="hero-line-sizer" aria-hidden="true">Post-quantum wallet,</span>
               <span class="hero-line-live" data-final="Post-quantum wallet,">Post-quantum wallet,</span>
             </span>
-            <span class="hero-line-slot hero-line-slot--mobile">
-              <span class="hero-line-sizer" aria-hidden="true">Post-quantum crypto,</span>
-              <span class="hero-line-live" data-final="Post-quantum crypto,">Post-quantum crypto,</span>
-            </span>
             <span class="hero-line-slot">
               <span class="hero-line-sizer" aria-hidden="true">made simple.</span>
               <span class="hero-line-live" data-final="made simple.">made simple.</span>
@@ -6700,7 +6632,7 @@
           </h1>
 
           <p class="hero-subtitle">
-            Free, <span class="mobile-only-inline">non-custodial, </span>MIT open-source wallet
+            Free, MIT open-source wallet
             built on the U.S. government’s quantum-resistant standard.
           </p>
 
@@ -6723,13 +6655,6 @@
             </button>
           </div>
 
-          <button
-            type="button"
-            class="mobile-proof-cta"
-            onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;"
-          >
-            Proof of Quantum Resistance
-          </button>
 
 <div class="home-proof-section" aria-label="Proof of Quantum Resistance">
             <div class="hero-lower-showcase">
@@ -10774,63 +10699,6 @@
         });
       })();
     </script>
-
-
-
-<style id="btq-mobile-balance">
-@media (max-width: 767px) {
-  #view-home p.trust-strip,
-  #view-home p.btq-trust-row {
-    margin-top: 4px !important;
-    margin-bottom: 0 !important;
-  }
-  #view-home .hero-title,
-  #view-home h1 {
-    font-size: clamp(25px, 6.8vw, 31px) !important;
-    line-height: 1.15 !important;
-    max-width: 18ch !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    margin-top: 20px !important;
-    margin-bottom: 20px !important;
-  }
-  #view-home .hero-subtitle,
-  #view-home .hero-copy {
-    margin-top: 0 !important;
-    margin-bottom: 22px !important;
-  }
-  #view-home .cta-group,
-  #view-home .hero-actions,
-  #view-home .btn-stack {
-    gap: 14px !important;
-    margin-top: 8px !important;
-  }
-}
-</style>
-
-
-<style id="btq-hero-slots-2line">
-@media (max-width: 767px) {
-  #view-home .hero-title {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 2px !important;
-    font-size: clamp(25px, 6.8vw, 31px) !important;
-    line-height: 1.15 !important;
-    white-space: normal !important;
-    text-align: center !important;
-  }
-  #view-home .hero-line-slot--desktop { display: none !important; }
-  #view-home .hero-line-slot--mobile,
-  #view-home .hero-title > .hero-line-slot:last-of-type {
-    display: block !important;
-    width: auto !important;
-    white-space: normal !important;
-  }
-}
-</style>
-
 <style id="btq-mobile-gif-fix">
 .btq-mobile-gif-wrap, .btq-preview-modal { display: none; }
 @media (max-width: 767px) {
@@ -12267,6 +12135,9 @@
       if (clamped !== 0 && !swipeHintDismissed) {
         hideSwipeHint();
       }
+      if (dots.length > 0 && clamped === dots.length - 1) {
+        writeStorageFlag();
+      }
       for (var i = 0; i < dots.length; i++) {
         var isCurrent = i === clamped;
         dots[i].classList.toggle("is-active", isCurrent);
@@ -12507,6 +12378,12 @@
     }
 
     /* openWalletBtn now links directly to https://wallet.bitqoin.cc */
+    wrapper.addEventListener("click", function (e) {
+      var cta = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (cta) {
+        writeStorageFlag();
+      }
+    });
 
     if (previewBtn) {
       previewBtn.addEventListener("click", function () {
