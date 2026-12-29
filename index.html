@@ -5755,10 +5755,9 @@
           order: 4;
           position: relative;
           z-index: 3;
-          display: inline-grid;
-          grid-template-columns: repeat(2, 1fr);
-          align-items: stretch;
-          gap: 14px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           margin-bottom: 0;
         }
 
@@ -5767,22 +5766,25 @@
           align-items: center;
           justify-content: center;
           order: 1;
-          width: 100%;
+          width: auto;
+          min-width: 210px;
           max-width: none;
-          min-height: 30px;
-          padding: 6px 16px;
+          min-height: 34px;
+          padding: 7px 24px;
           margin: 0;
           border-radius: 999px;
-          border: 1px solid #00e5ff;
-          background: #00e5ff;
-          color: #041016;
+          border: 1px solid rgba(0, 229, 255, 0.65);
+          background: rgba(0, 229, 255, 0.14);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          color: #eafcff;
           font-family: var(--font-sans);
           font-size: 12.5px;
           font-weight: 600;
           line-height: 1.25;
           letter-spacing: 0.01em;
           white-space: nowrap;
-          box-shadow: 0 0 18px rgba(0, 229, 255, 0.24);
+          box-shadow: 0 0 14px rgba(0, 229, 255, 0.12);
         }
 
         #view-home .hero-cta-row #btn-get-wallet::before {
@@ -5791,19 +5793,19 @@
 
         #view-home .hero-cta-row #btn-get-wallet:hover,
         #view-home .hero-cta-row #btn-get-wallet:focus-visible {
-          background: #2eeeff;
-          border-color: #2eeeff;
-          color: #020a0e;
-          box-shadow: 0 0 24px rgba(0, 229, 255, 0.42);
+          background: rgba(0, 229, 255, 0.24);
+          border-color: #00e5ff;
+          color: #ffffff;
+          box-shadow: 0 0 18px rgba(0, 229, 255, 0.26);
           transform: translateY(-1px);
           outline: none;
         }
 
         #view-home .hero-cta-row #btn-get-wallet:active {
-          background: #00d4ec;
-          border-color: #00d4ec;
-          color: #020a0e;
-          box-shadow: 0 0 14px rgba(0, 229, 255, 0.3);
+          background: rgba(0, 229, 255, 0.3);
+          border-color: #00e5ff;
+          color: #ffffff;
+          box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
           transform: translateY(0);
         }
 
@@ -6645,14 +6647,6 @@
               <span>Get My First Wallet</span>
               <span class="cta-arrow" aria-hidden="true">→</span>
             </a>
-
-            <button
-              type="button"
-              class="hero-proof-cta"
-              onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;"
-            >
-              Proof of Quantum Resistance
-            </button>
           </div>
 
 
@@ -6741,6 +6735,101 @@
                       />
                     </div>
                   </button>
+                </div>
+
+                <!-- Desktop Right Column: Live Hold-for-Proof -->
+                <div id="btq-desktop-proof-panel" class="btq-desktop-proof-panel" aria-label="Proof of Quantum Resistance">
+                  <h2 class="btq-desk-proof-title">Proof of Quantum Resistance</h2>
+                  <p class="btq-desk-proof-sub">Runs a real RFC 8391 WOTS+ sign &amp; verify on your device—even with Wi-Fi off.</p>
+
+                  <div class="btq-hr-wrap btq-desk-hr-wrap">
+                    <button
+                      type="button"
+                      id="btq-desk-verify-ring"
+                      class="btq-hr-btn"
+                      aria-label="Hold to run live post-quantum signing proof"
+                    >
+                      <svg class="btq-hr-svg btq-hr-svg--hex" viewBox="0 0 108 108" aria-hidden="true">
+                        <polygon class="btq-hr-fill" points="54,6 95.57,30 95.57,78 54,102 12.43,78 12.43,30"></polygon>
+                        <polygon class="btq-hr-track" points="54,6 95.57,30 95.57,78 54,102 12.43,78 12.43,30"></polygon>
+                        <polygon class="btq-hr-progress" points="54,6 95.57,30 95.57,78 54,102 12.43,78 12.43,30"></polygon>
+                      </svg>
+                      <span class="btq-hr-inner">
+                        <span class="btq-hr-label">Click for Proof</span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <button type="button" id="btq-desk-airplane-tip" class="btq-lp-airplane-tip btq-desk-reverify-btn" hidden>
+                    Turn off Wi-Fi &amp; click to re-verify ↻
+                  </button>
+
+                  <div id="btq-desk-proof-result" class="btq-desk-proof-result" hidden>
+                    <svg id="btq-desk-hex-fp" class="btq-desk-hex-fp" width="148" height="102" viewBox="0 0 148 102" aria-hidden="true"></svg>
+                    <p class="btq-desk-hex-cap">Drawn from your hash. Each run looks different.</p>
+                    <div id="btq-desk-badge" class="btq-desk-status"></div>
+
+                    <div class="btq-desk-chain">
+                      <div class="btq-desk-step">
+                        <span class="btq-desk-step-hex" aria-hidden="true">
+                          <svg viewBox="0 0 28 28"><polygon points="14,1.5 25,7.75 25,20.25 14,26.5 3,20.25 3,7.75"/></svg>
+                          <span>1</span>
+                        </span>
+                        <div class="btq-desk-step-body">
+                          <div class="btq-desk-step-title">Payload created <span class="btq-lp-jargon">(WOTS+ Input)</span></div>
+                          <code id="btq-desk-input" class="btq-desk-step-val"></code>
+                        </div>
+                      </div>
+
+                      <div class="btq-desk-step">
+                        <span class="btq-desk-step-hex" aria-hidden="true">
+                          <svg viewBox="0 0 28 28"><polygon points="14,1.5 25,7.75 25,20.25 14,26.5 3,20.25 3,7.75"/></svg>
+                          <span>2</span>
+                        </span>
+                        <div class="btq-desk-step-body">
+                          <div class="btq-desk-step-title">Hashed with SHA-256</div>
+                          <code id="btq-desk-hash" class="btq-desk-step-val"></code>
+                        </div>
+                      </div>
+
+                      <div class="btq-desk-step">
+                        <span class="btq-desk-step-hex" aria-hidden="true">
+                          <svg viewBox="0 0 28 28"><polygon points="14,1.5 25,7.75 25,20.25 14,26.5 3,20.25 3,7.75"/></svg>
+                          <span>3</span>
+                        </span>
+                        <div class="btq-desk-step-body">
+                          <div class="btq-desk-step-title is-ok">✓ Signature verified</div>
+                          <div id="btq-desk-device" class="btq-desk-step-val"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <pre id="btq-desk-live-code" class="btq-live-code" hidden></pre>
+
+                    <div class="btq-s2-actions btq-desk-actions">
+                      <button type="button" id="btq-desk-back-btn" class="btq-s2-back-link">
+                        ← Reset
+                      </button>
+                      <button type="button" id="btq-desk-copy-all" class="btq-lp-copy">
+                        Copy all
+                      </button>
+                      <button
+                        type="button"
+                        class="btq-code-toggle"
+                        data-code-target="btq-desk-live-code"
+                        aria-expanded="false"
+                      >
+                        View Code
+                      </button>
+                      <button
+                        type="button"
+                        class="btq-s2-docs-link"
+                        onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;"
+                      >
+                        Standards →
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -7509,7 +7598,7 @@
                 <div class="btq-lp-field">
                   <div class="btq-lp-field-head">
                     <span class="btq-lp-field-label">
-                      Your quantum-signed payload verified ✓
+                      ✓ Your quantum-signed payload verified
                       <span class="btq-lp-jargon">(WOTS+ Input)</span>
                     </span>
                     <button type="button" class="btq-lp-copy" data-copy-target="btq-lp-input">Copy</button>
@@ -7520,7 +7609,7 @@
                 <div class="btq-lp-field">
                   <div class="btq-lp-field-head">
                     <span class="btq-lp-field-label">
-                      Your quantum-safe hash verified ✓
+                      ✓ Your quantum-safe hash verified
                       <span class="btq-lp-jargon">(SHA-256)</span>
                     </span>
                     <button type="button" class="btq-lp-copy" data-copy-target="btq-lp-hash">Copy</button>
@@ -11969,7 +12058,7 @@
               <div class="btq-lp-field btq-s2-field">
                 <div class="btq-lp-field-head">
                   <span class="btq-lp-field-label">
-                    Your quantum-signed payload verified ✓
+                    ✓ Your quantum-signed payload verified
                     <span class="btq-lp-jargon">(WOTS+ Input)</span>
                   </span>
                   <button type="button" class="btq-lp-copy" data-copy-target="btq-s2-input">Copy</button>
@@ -11980,7 +12069,7 @@
               <div class="btq-lp-field btq-s2-field">
                 <div class="btq-lp-field-head">
                   <span class="btq-lp-field-label">
-                    Your quantum-safe hash verified ✓
+                    ✓ Your quantum-safe hash verified
                     <span class="btq-lp-jargon">(SHA-256)</span>
                   </span>
                   <button type="button" class="btq-lp-copy" data-copy-target="btq-s2-hash">Copy</button>
@@ -12989,6 +13078,242 @@
     cursor: pointer;
   }
 
+  .btq-desktop-proof-panel {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    #view-home .proof-orbit {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    #view-home .proof-vault-center {
+      width: auto;
+      flex: 0 0 auto;
+    }
+
+    #view-home .proof-vault-center .vault-emblem,
+    #view-home .vault-desktop-gif-frame {
+      width: auto;
+      max-width: none;
+    }
+
+    .btq-desktop-proof-panel {
+      position: relative;
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 0 1 360px;
+      width: 360px;
+      padding-bottom: 56px;
+      text-align: center;
+    }
+
+    .btq-desk-proof-title {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #00e5ff;
+    }
+
+    .btq-desk-proof-sub {
+      margin: 0 0 18px;
+      max-width: 300px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .btq-desk-hr-wrap {
+      margin: 4px 0;
+    }
+
+    #btq-desk-verify-ring {
+      --btq-hr-size: 172px;
+    }
+
+    #btq-desk-verify-ring .btq-hr-label {
+      font-size: 14px;
+    }
+
+    #btq-desk-verify-ring:hover:not(.is-holding) {
+      transform: scale(1.04);
+    }
+
+    #btq-desk-verify-ring:hover .btq-hr-fill {
+      fill: rgba(0, 229, 255, 0.16);
+      transition: fill 180ms ease;
+    }
+
+    #btq-desk-verify-ring:hover .btq-hr-track {
+      stroke: #00e5ff;
+      transition: stroke 180ms ease;
+    }
+
+    #btq-desk-verify-ring:hover .btq-hr-svg--hex {
+      filter: drop-shadow(0 0 16px rgba(0, 229, 255, 0.75));
+    }
+
+    .btq-desktop-proof-panel.is-proof-open .btq-desk-proof-sub,
+    .btq-desktop-proof-panel.is-proof-open .btq-desk-hr-wrap {
+      display: none;
+    }
+
+    .btq-desk-proof-result {
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .btq-desk-hex-fp {
+      display: block;
+      margin: 2px auto 6px;
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.18));
+    }
+
+    .btq-desk-hex-cap {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.54);
+    }
+
+    .btq-desk-status {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #2ee59d;
+      margin: 0 0 14px;
+    }
+
+    .btq-desk-chain {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+
+    .btq-desk-step {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 11px;
+      align-items: start;
+      position: relative;
+    }
+
+    .btq-desk-step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 13.5px;
+      top: 28px;
+      bottom: -11px;
+      width: 1px;
+      background: rgba(46, 229, 157, 0.32);
+    }
+
+    .btq-desk-step-hex {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #2ee59d;
+    }
+
+    .btq-desk-step-hex svg {
+      position: absolute;
+      inset: 0;
+      width: 28px;
+      height: 28px;
+    }
+
+    .btq-desk-step-hex polygon {
+      fill: rgba(46, 229, 157, 0.08);
+      stroke: rgba(46, 229, 157, 0.65);
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+    }
+
+    .btq-desk-step-hex span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btq-desk-step-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .btq-desk-step-title.is-ok {
+      color: #2ee59d;
+    }
+
+    .btq-desk-step-val {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.66);
+      word-break: break-all;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .btq-desk-actions {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btq-desk-actions button {
+      font-size: 12.5px;
+    }
+
+    .btq-desk-reverify-btn {
+      background: transparent;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin: 2px 0 8px;
+      font-size: 12px;
+      color: #9ae4f0;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .btq-desk-reverify-btn:hover {
+      background: rgba(0, 229, 255, 0.12);
+      border-color: #00e5ff;
+      color: #ffffff;
+    }
+
+    .btq-desk-proof-result.is-code-open .btq-desk-chain {
+      display: none;
+    }
+
+    .btq-desk-proof-result.is-code-open .btq-live-code {
+      max-height: 165px;
+      text-align: left;
+      margin: 0 0 10px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .btq-hr-btn,
     .btq-hr-btn.is-holding,
@@ -13392,8 +13717,8 @@
         badgeEl.appendChild(
           document.createTextNode(
             res.isOffline
-              ? "Verified Offline ✓ · Your quantum-safe signature"
-              : "Your quantum-safe signature verified ✓"
+              ? "✓ Verified Offline · Your quantum-safe signature"
+              : "✓ Your quantum-safe signature verified"
           )
         );
         var jargonEl = document.createElement("span");
@@ -13477,6 +13802,130 @@
         });
       }
 
+      var deskRing = document.getElementById("btq-desk-verify-ring");
+      var deskWrap = document.getElementById("btq-desktop-proof-panel");
+      var deskBack = document.getElementById("btq-desk-back-btn");
+      var deskCopyAll = document.getElementById("btq-desk-copy-all");
+      var lastDeskProof = null;
+
+      function renderDeskHexFingerprint(svgEl, hashHex) {
+        if (!svgEl || !hashHex) return;
+        var cols = 7, rows = 5, r = 9.2;
+        var dx = r * 1.85, dy = r * 1.62;
+        var offsetX = r + 5, offsetY = r + 4;
+        var out = "";
+        var idx = 0;
+        for (var row = 0; row < rows; row++) {
+          for (var col = 0; col < cols; col++) {
+            var cx = offsetX + col * dx + (row % 2 ? dx / 2 : 0);
+            var cy = offsetY + row * dy;
+            var nibble = parseInt(hashHex[idx % hashHex.length], 16) || 0;
+            idx++;
+            var norm = nibble / 15;
+            var isEmerald = nibble >= 13;
+            var fill = isEmerald
+              ? "rgba(46, 229, 157, " + (0.45 + norm * 0.5).toFixed(2) + ")"
+              : "rgba(0, 229, 255, " + (0.12 + norm * 0.78).toFixed(2) + ")";
+            var pts = [];
+            for (var k = 0; k < 6; k++) {
+              var ang = (Math.PI / 180) * (60 * k - 30);
+              pts.push((cx + r * Math.cos(ang)).toFixed(1) + "," + (cy + r * Math.sin(ang)).toFixed(1));
+            }
+            out += '<polygon points="' + pts.join(" ") + '" fill="' + fill + '" />';
+          }
+        }
+        svgEl.innerHTML = out;
+      }
+
+      function renderDeskProof(res) {
+        var r = document.getElementById("btq-desk-proof-result");
+        var badgeEl = document.getElementById("btq-desk-badge");
+        var metaEl = document.getElementById("btq-desk-device");
+        var tipEl = document.getElementById("btq-desk-airplane-tip");
+        var hashEl = document.getElementById("btq-desk-hash");
+        var inputEl = document.getElementById("btq-desk-input");
+        var svgEl = document.getElementById("btq-desk-hex-fp");
+        if (!r || !badgeEl || !metaEl || !hashEl || !inputEl) return;
+
+        lastDeskProof = res;
+        if (res.unsupported) {
+          badgeEl.textContent = "Web Crypto unavailable in this browser";
+          r.hidden = false;
+          return;
+        }
+        renderDeskHexFingerprint(svgEl, res.msgHashHex);
+        badgeEl.textContent =
+          (res.isOffline ? "✓ Verified Offline · " : "✓ Signature verified · ") +
+          res.elapsedMs.toFixed(1) +
+          " ms · 0 bytes sent";
+        if (tipEl) tipEl.hidden = res.isOffline;
+        var hwPart = res.cores ? res.cores + " cores · " : "";
+        metaEl.textContent = "RFC 8391 WOTS+ · " + hwPart + res.localTime + " · 0 bytes sent";
+        inputEl.textContent = res.inputStr;
+        hashEl.textContent = res.msgHashHex;
+        r.hidden = false;
+      }
+
+      var deskReverify = document.getElementById("btq-desk-airplane-tip");
+      if (deskReverify) {
+        deskReverify.addEventListener("click", async function () {
+          var res = await computeWotsProof();
+          renderDeskProof(res);
+        });
+      }
+
+      if (deskCopyAll) {
+        deskCopyAll.addEventListener("click", function () {
+          if (!lastDeskProof) return;
+          var txt = [
+            "Payload: " + lastDeskProof.inputStr,
+            "SHA-256: " + lastDeskProof.msgHashHex,
+            "Verified: RFC 8391 WOTS+ (" + lastDeskProof.elapsedMs.toFixed(1) + " ms, 0 bytes sent)",
+          ].join("\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              var orig = deskCopyAll.textContent;
+              deskCopyAll.textContent = "Copied ✓";
+              setTimeout(function () { deskCopyAll.textContent = orig; }, 1400);
+            });
+          }
+        });
+      }
+
+      if (deskBack && deskWrap) {
+        deskBack.addEventListener("click", function () {
+          deskWrap.classList.remove("is-proof-open");
+          var r = document.getElementById("btq-desk-proof-result");
+          var t = document.getElementById("btq-desk-airplane-tip");
+          var c = document.getElementById("btq-desk-live-code");
+          if (r) {
+            r.hidden = true;
+            r.classList.remove("is-code-open");
+          }
+          if (t) t.hidden = true;
+          if (c) c.hidden = true;
+          var cb = document.querySelector('[data-code-target="btq-desk-live-code"]');
+          if (cb) {
+            cb.textContent = "View Code";
+            cb.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      if (deskRing) {
+        attach(deskRing, {
+          mode: "hybrid",
+          duration: 950,
+          tapThreshold: 240,
+          sweepDuration: 620,
+          onComplete: async function () {
+            var res = await computeWotsProof();
+            if (deskWrap) deskWrap.classList.add("is-proof-open");
+            renderDeskProof(res);
+          },
+        });
+      }
+
       document.querySelectorAll(".btq-lp-copy").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var targetId = btn.getAttribute("data-copy-target");
@@ -13505,6 +13954,10 @@
           }
           var opening = pre.hidden;
           pre.hidden = !opening;
+          if (targetId === "btq-desk-live-code") {
+            var deskRes = document.getElementById("btq-desk-proof-result");
+            if (deskRes) deskRes.classList.toggle("is-code-open", opening);
+          }
           btn.textContent = opening ? "Hide Code" : "View Code";
           btn.setAttribute("aria-expanded", opening ? "true" : "false");
         });
