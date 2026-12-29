@@ -7508,18 +7508,24 @@
 
                 <div class="btq-lp-field">
                   <div class="btq-lp-field-head">
-                    <span class="btq-lp-field-label">Your quantum-safe hash verified ✓ (SHA-256)</span>
-                    <button type="button" class="btq-lp-copy" data-copy-target="btq-lp-hash">Copy</button>
+                    <span class="btq-lp-field-label">
+                      Your quantum-signed payload verified ✓
+                      <span class="btq-lp-jargon">(WOTS+ Input)</span>
+                    </span>
+                    <button type="button" class="btq-lp-copy" data-copy-target="btq-lp-input">Copy</button>
                   </div>
-                  <code id="btq-lp-hash" class="btq-lp-code"></code>
+                  <code id="btq-lp-input" class="btq-lp-code"></code>
                 </div>
 
                 <div class="btq-lp-field">
                   <div class="btq-lp-field-head">
-                    <span class="btq-lp-field-label">Your quantum-signed payload verified ✓ (WOTS+ Input)</span>
-                    <button type="button" class="btq-lp-copy" data-copy-target="btq-lp-input">Copy</button>
+                    <span class="btq-lp-field-label">
+                      Your quantum-safe hash verified ✓
+                      <span class="btq-lp-jargon">(SHA-256)</span>
+                    </span>
+                    <button type="button" class="btq-lp-copy" data-copy-target="btq-lp-hash">Copy</button>
                   </div>
-                  <code id="btq-lp-input" class="btq-lp-code"></code>
+                  <code id="btq-lp-hash" class="btq-lp-code"></code>
                 </div>
 
                 <div class="btq-lp-actions">
@@ -11962,18 +11968,24 @@
 
               <div class="btq-lp-field btq-s2-field">
                 <div class="btq-lp-field-head">
-                  <span class="btq-lp-field-label">Your quantum-safe hash verified ✓ (SHA-256)</span>
-                  <button type="button" class="btq-lp-copy" data-copy-target="btq-s2-hash">Copy</button>
+                  <span class="btq-lp-field-label">
+                    Your quantum-signed payload verified ✓
+                    <span class="btq-lp-jargon">(WOTS+ Input)</span>
+                  </span>
+                  <button type="button" class="btq-lp-copy" data-copy-target="btq-s2-input">Copy</button>
                 </div>
-                <code id="btq-s2-hash" class="btq-lp-code"></code>
+                <code id="btq-s2-input" class="btq-lp-code"></code>
               </div>
 
               <div class="btq-lp-field btq-s2-field">
                 <div class="btq-lp-field-head">
-                  <span class="btq-lp-field-label">Your quantum-signed payload verified ✓ (WOTS+ Input)</span>
-                  <button type="button" class="btq-lp-copy" data-copy-target="btq-s2-input">Copy</button>
+                  <span class="btq-lp-field-label">
+                    Your quantum-safe hash verified ✓
+                    <span class="btq-lp-jargon">(SHA-256)</span>
+                  </span>
+                  <button type="button" class="btq-lp-copy" data-copy-target="btq-s2-hash">Copy</button>
                 </div>
-                <code id="btq-s2-input" class="btq-lp-code"></code>
+                <code id="btq-s2-hash" class="btq-lp-code"></code>
               </div>
 
               <div class="btq-s2-actions">
@@ -12931,14 +12943,34 @@
     width: 100%;
   }
 
-  .btq-slide2-proof-result {
+  .btq-slide2-proof-result,
+  .btq-local-proof-result {
     width: 100%;
-    max-width: 330px;
+    box-sizing: border-box;
     text-align: left;
     line-height: 1.4;
-    margin-top: 4px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .btq-slide2-proof-result {
+    max-width: 336px;
+  }
+
+  .btq-lp-jargon {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.56);
+    line-height: 1.3;
+  }
+
+  .btq-lp-field-head {
+    align-items: flex-start;
   }
 
   .btq-s2-field {
@@ -12947,7 +12979,7 @@
 
   .btq-s2-docs-link {
     display: inline-block;
-    margin-top: 10px;
+    margin-top: 0;
     background: transparent;
     border: none;
     padding: 0;
@@ -13355,11 +13387,22 @@
         return;
       }
 
-      badgeEl.textContent = res.allValid
-        ? (res.isOffline
-            ? "Verified Offline ✓ · Your quantum-safe signature (RFC 8391 WOTS+)"
-            : "Your quantum-safe signature verified ✓ (RFC 8391 WOTS+)")
-        : "Verification failed";
+      badgeEl.textContent = "";
+      if (res.allValid) {
+        badgeEl.appendChild(
+          document.createTextNode(
+            res.isOffline
+              ? "Verified Offline ✓ · Your quantum-safe signature"
+              : "Your quantum-safe signature verified ✓"
+          )
+        );
+        var jargonEl = document.createElement("span");
+        jargonEl.className = "btq-lp-jargon";
+        jargonEl.textContent = "(RFC 8391 WOTS+)";
+        badgeEl.appendChild(jargonEl);
+      } else {
+        badgeEl.textContent = "Verification failed";
+      }
       if (tipEl) tipEl.hidden = res.isOffline;
 
       var hwPart = res.cores ? res.cores + " cores · " : "";
