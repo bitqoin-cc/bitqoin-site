@@ -6436,7 +6436,7 @@
         <button
           type="button"
           class="brand-trigger"
-          onclick="showView('view-home')"
+          onclick="if(window.btqExitDeskFocus)window.btqExitDeskFocus();showView('view-home')"
           aria-label="Bitqoin Home"
         >
           <img
@@ -6746,8 +6746,7 @@
                   </div>
                   <p class="btq-desk-proof-sub">Runs a real RFC 8391 WOTS+ sign &amp; verify on your device—even with Wi-Fi off.</p>
                   <p class="btq-desk-hero-intro">Your device just created and verified a real quantum-safe signature.</p>
-                  <p id="btq-desk-airplane-tip" class="btq-desk-reverify-note" hidden>Optional: turn off Wi-Fi &amp; click to regenerate</p>
-                  <p class="btq-desk-scope-note">Live browser-side RFC 8391 WOTS+ signing &amp; verification · 0 bytes sent</p>
+                  <p id="btq-desk-airplane-tip" class="btq-desk-reverify-note" hidden>Optional: turn off Wi-Fi and regenerate</p>
 
                   <div class="btq-hr-wrap btq-desk-hr-wrap">
                     <button
@@ -13993,7 +13992,7 @@
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: rgba(255, 255, 255, 0.52);
+    color: #ffffff;
     cursor: pointer;
     transition: color 150ms ease;
   }
@@ -14426,8 +14425,7 @@
     margin-bottom: 2px;
   }
 
-  .btq-desk-hex-fp,
-  .btq-desk-hex-fp * {
+  .btq-desk-hex-fp polygon {
     cursor: crosshair;
   }
 
@@ -14440,8 +14438,8 @@
   }
 
   #btq-desk-airplane-tip {
-    color: #ffffff;
-    margin: 2px 0;
+    color: rgba(255, 255, 255, 0.56);
+    margin: 2px 0 6px;
   }
 
   #btq-desktop-proof-panel.is-proof-open.is-audit-tab #btq-desk-airplane-tip {
@@ -14635,16 +14633,16 @@
   }
 
   .btq-desk-act-btn--audit {
-    --brk: #2ee59d !important;
+    --brk: #00e5ff !important;
     border: none !important;
     color: #ffffff !important;
   }
 
   .btq-desk-act-btn--audit:hover,
   .btq-desk-act-btn--audit:focus-visible {
-    --brk-bg: rgba(46, 229, 157, 0.1) !important;
+    --brk-bg: rgba(0, 229, 255, 0.09) !important;
     color: #ffffff !important;
-    filter: drop-shadow(0 0 6px rgba(46, 229, 157, 0.28));
+    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.25));
   }
 
   .btq-desk-act-btn--qr {
@@ -14682,7 +14680,7 @@
     border-radius: 0;
     background: transparent;
     border: none;
-    border-bottom: 1px solid rgba(0, 229, 255, 0.16);
+    border-bottom: none;
     box-shadow: none;
   }
 
