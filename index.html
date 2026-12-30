@@ -6773,18 +6773,10 @@
                             </span>
                             <div class="btq-desk-step-body">
                               <div class="btq-desk-step-head">
-                                <div class="btq-desk-step-title">Your quantum-signed payload <button type="button" class="btq-lp-jargon btq-jargon-link" onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;">(WOTS+ Input)</button></div>
-                                <div class="btq-desk-step-actions">
-                                  <button type="button" id="btq-desk-custom-btn" class="btq-lp-copy btq-desk-inline-copy">Custom</button>
-                                  <button type="button" id="btq-desk-tamper-btn" class="btq-lp-copy btq-desk-inline-copy">Tamper</button>
-                                  <button type="button" class="btq-lp-copy btq-desk-inline-copy" data-copy-target="btq-desk-input">Copy</button>
-                                </div>
+                                <div class="btq-desk-step-title"><span class="btq-desk-step-name">Your quantum-signed payload</span> <button type="button" class="btq-lp-jargon btq-jargon-link" onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;">(WOTS+ Input)</button></div>
+                                <button type="button" class="btq-lp-copy btq-desk-inline-copy btq-icon-copy-btn" data-copy-target="btq-desk-input" aria-label="Copy payload" title="Copy payload"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                               </div>
                               <code id="btq-desk-input" class="btq-desk-step-val"></code>
-                              <form id="btq-desk-custom-form" class="btq-desk-custom-form" hidden>
-                                <input type="text" id="btq-desk-custom-input" class="btq-desk-custom-input" maxlength="120" placeholder="Type any message to sign..." autocomplete="off" />
-                                <button type="submit" class="btq-desk-custom-submit">Sign</button>
-                              </form>
                             </div>
                           </div>
 
@@ -6796,7 +6788,7 @@
                             <div class="btq-desk-step-body">
                               <div class="btq-desk-step-head">
                                 <div class="btq-desk-step-title">Your quantum-safe hash <button type="button" class="btq-lp-jargon btq-jargon-link" onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;">(SHA-256 · Message digest)</button></div>
-                                <button type="button" class="btq-lp-copy btq-desk-inline-copy" data-copy-target="btq-desk-hash">Copy</button>
+                                <button type="button" class="btq-lp-copy btq-desk-inline-copy btq-icon-copy-btn" data-copy-target="btq-desk-hash" aria-label="Copy SHA-256 hash" title="Copy SHA-256 hash"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                               </div>
                               <code id="btq-desk-hash" class="btq-desk-step-val"></code>
                             </div>
@@ -6812,7 +6804,7 @@
                               <div id="btq-desk-badge" class="btq-desk-step-val btq-desk-step-verified"></div>
                               <div id="btq-desk-device" class="btq-desk-step-val"></div>
                               <details class="btq-desk-raw-details">
-                                <summary class="btq-desk-raw-summary">+ Inspect public key &amp; signature (2,144 B)</summary>
+                                <summary class="btq-desk-raw-summary"><svg class="btq-ico btq-eye-open" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="btq-ico btq-eye-closed" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg><span>Inspect public key &amp; signature (2,144 B)</span></summary>
                                 <div class="btq-desk-raw-box">
                                   <div class="btq-desk-raw-label">Public key fingerprint (SHA-256)</div>
                                   <code id="btq-desk-pk" class="btq-desk-step-val"></code>
@@ -6831,12 +6823,20 @@
                           <svg id="btq-desk-hex-fp" class="btq-desk-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-hidden="true"></svg>
                         </div>
                         <p class="btq-desk-hex-cap">Drawn from your hash.<br />Each proof looks different.</p>
+                        <div class="btq-desk-fp-actions">
+                          <button type="button" id="btq-desk-custom-btn" class="btq-desk-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span class="btq-act-label">Custom</span></button>
+                          <button type="button" id="btq-desk-tamper-btn" class="btq-desk-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span class="btq-act-label">Tamper</span></button>
+                        </div>
+                        <form id="btq-desk-custom-form" class="btq-desk-custom-form btq-desk-custom-form--fp" hidden>
+                          <input type="text" id="btq-desk-custom-input" class="btq-desk-custom-input" maxlength="120" placeholder="Type any message to sign..." autocomplete="off" />
+                          <button type="submit" class="btq-desk-custom-submit">Sign</button>
+                        </form>
                       </div>
 
                       <div class="btq-desk-sec btq-desk-sec--code">
                         <div class="btq-desk-sec-label btq-desk-sec-label--row">
                           <span>PROOF 3: EXECUTABLE CODE</span>
-                          <button type="button" class="btq-lp-copy btq-desk-inline-copy" data-copy-target="btq-desk-live-code">Copy code</button>
+                          <button type="button" class="btq-lp-copy btq-desk-inline-copy btq-icon-copy-btn" data-copy-target="btq-desk-live-code" aria-label="Copy code" title="Copy code"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                         </div>
                         <div class="btq-desk-code-frame">
                           <pre id="btq-desk-live-code" class="btq-live-code btq-desk-live-code"></pre>
@@ -6874,7 +6874,7 @@
                       </div>
 
                       <div class="btq-desk-bottom-right">
-                        <button type="button" id="btq-desk-copy-all" class="btq-lp-copy">Copy</button>
+                        <button type="button" id="btq-desk-copy-all" class="btq-lp-copy btq-icon-copy-btn" aria-label="Copy full proof" title="Copy full proof"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                         <button type="button" id="btq-desk-save-json" class="btq-lp-copy">Save</button>
                         <button type="button" id="btq-desk-share-link" class="btq-lp-copy">Share</button>
                         <a href="https://wallet.bitqoin.cc" target="_blank" rel="noopener noreferrer" class="btq-desk-wallet-cta">Open Wallet →</a>
@@ -6933,12 +6933,11 @@
               >359d31…bf7640</a>
               <button
                 type="button"
-                class="btq-copy-btn footer-token-copy"
+                class="btq-copy-btn footer-token-copy btq-icon-copy-btn"
                 data-copy-value="359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640"
                 aria-label="Copy full Bitqoin Token ID"
-              >
-                Copy
-              </button>
+                title="Copy full Bitqoin Token ID"
+              ><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
             </div>
 
             <p class="footer-notice">
@@ -7492,11 +7491,11 @@
               >359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640</a>
               <button
                 type="button"
-                class="btq-copy-btn"
+                class="btq-copy-btn btq-icon-copy-btn"
                 data-copy-value="359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640"
-              >
-                Copy
-              </button>
+                aria-label="Copy full Bitqoin Token ID"
+                title="Copy full Bitqoin Token ID"
+              ><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
             </div>
           </div>
 
@@ -7652,7 +7651,7 @@
                       ✓ Your quantum-signed payload verified
                       <span class="btq-lp-jargon">(WOTS+ Input)</span>
                     </span>
-                    <button type="button" class="btq-lp-copy" data-copy-target="btq-lp-input">Copy</button>
+                    <button type="button" class="btq-lp-copy btq-icon-copy-btn" data-copy-target="btq-lp-input" aria-label="Copy payload" title="Copy payload"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                   </div>
                   <code id="btq-lp-input" class="btq-lp-code"></code>
                 </div>
@@ -7663,7 +7662,7 @@
                       ✓ Your quantum-safe hash verified
                       <span class="btq-lp-jargon">(SHA-256)</span>
                     </span>
-                    <button type="button" class="btq-lp-copy" data-copy-target="btq-lp-hash">Copy</button>
+                    <button type="button" class="btq-lp-copy btq-icon-copy-btn" data-copy-target="btq-lp-hash" aria-label="Copy SHA-256 hash" title="Copy SHA-256 hash"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                   </div>
                   <code id="btq-lp-hash" class="btq-lp-code"></code>
                 </div>
@@ -9352,11 +9351,12 @@
               <div class="footer-token-row" aria-label="Official Bitqoin Token ID">
                 <span class="footer-token-label">Asset ID</span>
                 <a class="footer-token-id" href="https://explorer.bitqoin.cc" title="View BTQ Token on Bitqoin Explorer">359d31…bf7640</a>
-                <button type="button" class="btq-copy-btn footer-token-copy" data-copy-value="359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640" aria-label="Copy full Bitqoin Token ID">Copy</button>
+                <button type="button" class="btq-copy-btn footer-token-copy btq-icon-copy-btn" data-copy-value="359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640" aria-label="Copy full Bitqoin Token ID" title="Copy full Bitqoin Token ID"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                <span class="footer-sep" aria-hidden="true">·</span>
+                <button type="button" class="btq-ft-verifier-link" onclick="var c=document.getElementById('btq-ft-none');if(c)c.checked=true;showView('view-verify');">Standalone verifier →</button>
               </div>
 
               <p class="footer-notice">Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid addresses start with <code>Q</code>).</p>
-              <button type="button" class="btq-ft-verifier-link" onclick="var c=document.getElementById('btq-ft-none');if(c)c.checked=true;showView('view-verify');">Open standalone verifier →</button>
             </div>
           </div>
 
@@ -12225,7 +12225,7 @@
                     ✓ Your quantum-signed payload verified
                     <span class="btq-lp-jargon">(WOTS+ Input)</span>
                   </span>
-                  <button type="button" class="btq-lp-copy" data-copy-target="btq-s2-input">Copy</button>
+                  <button type="button" class="btq-lp-copy btq-icon-copy-btn" data-copy-target="btq-s2-input" aria-label="Copy payload" title="Copy payload"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                 </div>
                 <code id="btq-s2-input" class="btq-lp-code"></code>
               </div>
@@ -12236,7 +12236,7 @@
                     ✓ Your quantum-safe hash verified
                     <span class="btq-lp-jargon">(SHA-256)</span>
                   </span>
-                  <button type="button" class="btq-lp-copy" data-copy-target="btq-s2-hash">Copy</button>
+                  <button type="button" class="btq-lp-copy btq-icon-copy-btn" data-copy-target="btq-s2-hash" aria-label="Copy SHA-256 hash" title="Copy SHA-256 hash"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                 </div>
                 <code id="btq-s2-hash" class="btq-lp-code"></code>
               </div>
@@ -14235,19 +14235,185 @@
     text-decoration: underline;
   }
 
+  /* Footer open drawer opaque backdrop so underlying page text cannot bleed through */
+  .btq-ft-panel {
+    background: #000000;
+    z-index: 2;
+  }
+
+  /* Icon-only Copy buttons */
+  .btq-icon-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    border-radius: 5px;
+    color: #00e5ff;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+
+  .btq-icon-copy-btn:hover,
+  .btq-icon-copy-btn:focus-visible {
+    color: #ffffff;
+    background: rgba(0, 229, 255, 0.1);
+    border-color: rgba(0, 229, 255, 0.25);
+  }
+
+  .btq-icon-copy-btn .btq-ico-check {
+    display: none;
+    color: #2ee59d;
+  }
+
+  .btq-icon-copy-btn.is-copied .btq-ico-copy,
+  .btq-icon-copy-btn.copied .btq-ico-copy {
+    display: none;
+  }
+
+  .btq-icon-copy-btn.is-copied .btq-ico-check,
+  .btq-icon-copy-btn.copied .btq-ico-check {
+    display: block;
+  }
+
+  .btq-copy-btn.btq-icon-copy-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+  }
+
+  .btq-copy-btn.footer-token-copy.btq-icon-copy-btn,
+  .btq-ft-panel--token .btq-copy-btn.footer-token-copy.btq-icon-copy-btn {
+    width: 22px;
+    height: 20px;
+    min-width: 22px;
+    min-height: 20px;
+    padding: 0;
+    color: #b4bece;
+    border-color: rgba(180, 190, 206, 0.28);
+    background: rgba(180, 190, 206, 0.06);
+  }
+
+  .btq-copy-btn.footer-token-copy.btq-icon-copy-btn:hover,
+  .btq-ft-panel--token .btq-copy-btn.footer-token-copy.btq-icon-copy-btn:hover,
+  .btq-copy-btn.footer-token-copy.btq-icon-copy-btn.copied,
+  .btq-ft-panel--token .btq-copy-btn.footer-token-copy.btq-icon-copy-btn.copied {
+    color: #00f0ff;
+    border-color: rgba(0, 240, 255, 0.5);
+    background: rgba(0, 240, 255, 0.08);
+  }
+
+  /* Proof 1 Step 1 single-line title & clean icon alignment */
+  .btq-desk-step-head {
+    align-items: flex-start;
+  }
+
+  .btq-desk-step-name {
+    white-space: nowrap;
+  }
+
+  /* Proof 3 Source on GitHub single-line link */
+  .btq-desk-src-link {
+    white-space: nowrap;
+  }
+
+  /* Eye / Eye-off icon for Inspect public key & signature */
+  .btq-desk-raw-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btq-desk-raw-details .btq-eye-closed {
+    display: none;
+  }
+
+  .btq-desk-raw-details[open] .btq-eye-open {
+    display: none;
+  }
+
+  .btq-desk-raw-details[open] .btq-eye-closed {
+    display: block;
+  }
+
+  /* Proof 2 relocated Custom & Tamper buttons with icons */
+  .btq-desk-fp-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .btq-desk-act-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 229, 255, 0.28);
+    background: rgba(0, 229, 255, 0.06);
+    color: #00e5ff;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .btq-desk-act-btn:hover,
+  .btq-desk-act-btn:focus-visible {
+    background: rgba(0, 229, 255, 0.14);
+    border-color: rgba(0, 229, 255, 0.55);
+    color: #ffffff;
+  }
+
+  .btq-desk-act-btn.is-active {
+    color: #ff6b81;
+    border-color: rgba(255, 77, 109, 0.45);
+    background: rgba(255, 77, 109, 0.1);
+  }
+
+  .btq-desk-custom-form--fp {
+    max-width: 260px;
+    margin: 10px auto 0;
+  }
+
+  /* Extra bottom clearance in Focus Mode so footer drawer never covers tip */
+  .btq-desktop-proof-panel.is-proof-open {
+    padding-bottom: 64px;
+  }
+
   .btq-ft-panel--token .btq-ft-verifier-link {
     background: transparent;
     border: none;
-    padding: 2px 0 0;
+    padding: 0;
+    font-family: var(--font-mono);
     font-size: 11.5px;
-    font-weight: 600;
-    color: #00e5ff;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: #00f0ff;
     cursor: pointer;
-    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition:
+      color 160ms var(--ease-out),
+      text-shadow 160ms var(--ease-out);
   }
 
-  .btq-ft-panel--token .btq-ft-verifier-link:hover {
-    text-decoration: underline;
+  .btq-ft-panel--token .btq-ft-verifier-link:hover,
+  .btq-ft-panel--token .btq-ft-verifier-link:focus-visible {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+    text-decoration: none;
   }
 
   @media (max-width: 640px) {
@@ -14821,9 +14987,16 @@
         var customForm = document.getElementById("btq-desk-custom-form");
         var customBtn = document.getElementById("btq-desk-custom-btn");
         if (customForm) customForm.hidden = true;
-        if (customBtn) customBtn.textContent = "Custom";
+        if (customBtn) {
+          var cLbl = customBtn.querySelector(".btq-act-label");
+          if (cLbl) cLbl.textContent = "Custom"; else customBtn.textContent = "Custom";
+        }
         r.classList.remove("is-tampered");
-        if (tamperBtn) tamperBtn.textContent = "Tamper";
+        if (tamperBtn) {
+          var tLbl = tamperBtn.querySelector(".btq-act-label");
+          if (tLbl) tLbl.textContent = "Tamper"; else tamperBtn.textContent = "Tamper";
+          tamperBtn.classList.remove("is-active");
+        }
         if (verifyIcon) verifyIcon.textContent = "✓";
 
         renderDeskHexFingerprint(svgEl, res.msgHashHex, false);
@@ -14859,7 +15032,8 @@
         deskCustomBtn.addEventListener("click", function () {
           var opening = deskCustomForm.hidden;
           deskCustomForm.hidden = !opening;
-          deskCustomBtn.textContent = opening ? "Cancel" : "Custom";
+          var cLbl2 = deskCustomBtn.querySelector(".btq-act-label");
+          if (cLbl2) cLbl2.textContent = opening ? "Cancel" : "Custom"; else deskCustomBtn.textContent = opening ? "Cancel" : "Custom";
           if (opening) {
             deskCustomInput.value = "";
             deskCustomInput.focus();
@@ -14922,7 +15096,9 @@
           }
           if (verifyIcon) verifyIcon.textContent = "✗";
           renderDeskHexFingerprint(svgEl, toHex(tamperedHash), true);
-          deskTamperBtn.textContent = "Restore";
+          var tLbl2 = deskTamperBtn.querySelector(".btq-act-label");
+          if (tLbl2) tLbl2.textContent = "Restore"; else deskTamperBtn.textContent = "Restore";
+          deskTamperBtn.classList.add("is-active");
           r.classList.add("is-tampered");
         });
       }
@@ -14954,9 +15130,14 @@
           ].join("\n");
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt).then(function () {
-              var orig = deskCopyAll.textContent;
-              deskCopyAll.textContent = "Copied ✓";
-              setTimeout(function () { deskCopyAll.textContent = orig; }, 1400);
+              if (deskCopyAll.classList.contains("btq-icon-copy-btn")) {
+                deskCopyAll.classList.add("is-copied");
+                setTimeout(function () { deskCopyAll.classList.remove("is-copied"); }, 1400);
+              } else {
+                var orig = deskCopyAll.textContent;
+                deskCopyAll.textContent = "Copied ✓";
+                setTimeout(function () { deskCopyAll.textContent = orig; }, 1400);
+              }
             });
           }
         });
@@ -15048,6 +15229,24 @@
         });
       }
 
+      document.querySelectorAll(".btq-copy-btn[data-copy-value]").forEach(function (btn) {
+        if (btn.dataset.copyBound) return;
+        btn.dataset.copyBound = "1";
+        btn.addEventListener("click", function () {
+          var val = btn.getAttribute("data-copy-value") || "";
+          if (!val) return;
+          var done = function () {
+            btn.classList.add("copied", "is-copied");
+            setTimeout(function () { btn.classList.remove("copied", "is-copied"); }, 1400);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(done).catch(done);
+          } else {
+            done();
+          }
+        });
+      });
+
       document.querySelectorAll(".btq-lp-copy").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var targetId = btn.getAttribute("data-copy-target");
@@ -15056,11 +15255,18 @@
           if (!text) return;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function () {
-              var orig = btn.textContent;
-              btn.textContent = "Copied ✓";
-              setTimeout(function () {
-                btn.textContent = orig;
-              }, 1400);
+              if (btn.classList.contains("btq-icon-copy-btn")) {
+                btn.classList.add("is-copied");
+                setTimeout(function () {
+                  btn.classList.remove("is-copied");
+                }, 1400);
+              } else {
+                var orig = btn.textContent;
+                btn.textContent = "Copied ✓";
+                setTimeout(function () {
+                  btn.textContent = orig;
+                }, 1400);
+              }
             });
           }
         });
