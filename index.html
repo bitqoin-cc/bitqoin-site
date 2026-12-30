@@ -6741,8 +6741,8 @@
                 <div id="btq-desktop-proof-panel" class="btq-desktop-proof-panel" aria-label="Proof of Quantum Resistance">
                   <h2 class="btq-desk-proof-title">Proof of Quantum Resistance</h2>
                   <div class="btq-desk-main-tabs" role="tablist" aria-label="Quantum proof and audit">
-                    <button type="button" class="btq-desk-main-tab is-active" role="tab" aria-selected="true" data-main-tab="proof">Proof of Quantum Resistance</button>
-                    <button type="button" class="btq-desk-main-tab" role="tab" aria-selected="false" data-main-tab="audit">Quantum Audit</button>
+                    <button type="button" class="btq-desk-main-tab is-active" role="tab" aria-selected="true" data-main-tab="proof"><svg class="btq-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7"></polygon></svg><span>Proof of Quantum Resistance</span></button>
+                    <button type="button" class="btq-desk-main-tab" role="tab" aria-selected="false" data-main-tab="audit"><svg class="btq-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg><span>Quantum Audit</span></button>
                   </div>
                   <p class="btq-desk-proof-sub">Runs a real RFC 8391 WOTS+ sign &amp; verify on your device—even with Wi-Fi off.</p>
                   <p class="btq-desk-scope-note">Live browser-side RFC 8391 WOTS+ signing &amp; verification · 0 bytes sent</p>
@@ -14365,12 +14365,18 @@
 
   .btq-desk-code-frame {
     position: relative;
+    padding: 36px 14px 14px 18px;
+  }
+
+  .btq-desk-code-frame .btq-desk-live-code {
+    height: 250px;
+    max-height: 250px;
   }
 
   .btq-desk-code-copy {
     position: absolute;
-    top: 10px;
-    right: 28px;
+    top: 7px;
+    right: 10px;
     z-index: 2;
     background: rgba(4, 10, 14, 0.86);
     border-color: rgba(46, 229, 157, 0.28);
@@ -14482,6 +14488,9 @@
 
   .btq-desk-main-tab {
     appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     border: 1px solid transparent;
     background: transparent;
     color: rgba(255, 255, 255, 0.62);
@@ -14493,6 +14502,59 @@
     cursor: pointer;
     white-space: nowrap;
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .btq-desk-main-tab.is-active .btq-ico {
+    color: #2ee59d;
+  }
+
+  @media (min-width: 1024px) {
+    #center-stage:has(#view-home.active.is-proof-focus) {
+      justify-content: flex-start;
+      overflow-y: auto;
+      padding-top: 82px;
+      padding-bottom: 100px;
+    }
+
+    #center-stage > #view-home.active.is-proof-focus {
+      max-width: 1160px;
+      margin-top: 0;
+      margin-bottom: 0;
+      justify-content: flex-start;
+      flex-shrink: 0;
+    }
+
+    #view-home.is-proof-focus .hero-lower-showcase.is-proof-focus,
+    #view-home .proof-orbit.is-proof-focus {
+      max-width: 1140px;
+    }
+
+    #view-home .proof-orbit.is-proof-focus {
+      align-items: flex-start;
+      padding-top: 2px;
+      padding-bottom: 12px;
+    }
+
+    #view-home .proof-orbit.is-proof-focus .btq-desktop-proof-panel.is-proof-open {
+      justify-content: flex-start;
+      padding-bottom: 20px;
+    }
+
+    #btq-desktop-proof-panel.is-proof-open .btq-desk-scope-note {
+      margin: 2px 0 12px;
+    }
+
+    .btq-desktop-proof-panel.is-proof-open .btq-desk-proof-result {
+      margin-top: 14px;
+    }
+
+    .btq-desktop-proof-panel.is-proof-open .btq-desk-proof-grid {
+      margin-bottom: 26px;
+    }
+
+    .btq-desktop-proof-panel.is-proof-open .btq-desk-chain {
+      gap: 18px;
+    }
   }
 
   .btq-desk-main-tab:hover {
