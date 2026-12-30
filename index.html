@@ -6764,7 +6764,7 @@
                   <div id="btq-desk-proof-result" class="btq-desk-proof-result" hidden>
                     <div class="btq-desk-proof-grid">
                       <div class="btq-desk-sec btq-desk-sec--data">
-                        <div class="btq-desk-sec-label">PROOF 1: CRYPTOGRAPHIC DATA</div>
+                        <div class="btq-desk-sec-label">PROOF 1: <span class="btq-desk-sec-title">CRYPTOGRAPHIC DATA</span></div>
                         <div class="btq-desk-chain">
                           <div class="btq-desk-step">
                             <span class="btq-desk-step-hex" aria-hidden="true">
@@ -6803,26 +6803,24 @@
                               <div class="btq-desk-step-title">Your quantum-safe signature verified <button type="button" class="btq-lp-jargon btq-jargon-link" onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;">(RFC 8391)</button></div>
                               <div id="btq-desk-badge" class="btq-desk-step-val btq-desk-step-verified"></div>
                               <div id="btq-desk-device" class="btq-desk-step-val"></div>
-                              <details class="btq-desk-raw-details">
-                                <summary class="btq-desk-raw-summary"><svg class="btq-ico btq-eye-open" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="btq-ico btq-eye-closed" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg><span>Inspect public key &amp; signature (2,144 B)</span></summary>
-                                <div class="btq-desk-raw-box">
-                                  <div class="btq-desk-raw-label">Public key fingerprint (SHA-256)</div>
-                                  <code id="btq-desk-pk" class="btq-desk-step-val"></code>
-                                  <div class="btq-desk-raw-label">WOTS+ signature (67 chains · 2,144 B)</div>
-                                  <code id="btq-desk-sig" class="btq-desk-step-val"></code>
-                                </div>
-                              </details>
+                              <div class="btq-desk-raw-box btq-desk-raw-box--open">
+                                <div class="btq-desk-raw-label">Public key fingerprint (SHA-256)</div>
+                                <code id="btq-desk-pk" class="btq-desk-step-val"></code>
+                                <div class="btq-desk-raw-label">WOTS+ signature (67 chains · 2,144 B)</div>
+                                <code id="btq-desk-sig" class="btq-desk-step-val"></code>
+                              </div>
                             </div>
                           </div>
                         </div>
                       </div>
 
                       <div class="btq-desk-sec btq-desk-sec--visual">
-                        <div class="btq-desk-sec-label">PROOF 2: VISUAL HASH FINGERPRINT</div>
+                        <div class="btq-desk-sec-label">PROOF 2: <span class="btq-desk-sec-title">VISUAL HASH FINGERPRINT</span></div>
                         <div class="btq-desk-fp-frame">
                           <svg id="btq-desk-hex-fp" class="btq-desk-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-hidden="true"></svg>
                         </div>
-                        <p class="btq-desk-hex-cap">Drawn from your hash.<br />Each proof looks different.</p>
+                        <p class="btq-desk-hex-cap">Drawn from your hash.<br />Each proof looks different.<br /><span class="btq-desk-hex-hint">Hover or click any tile to pinpoint its hash digit.</span></p>
+                        <div id="btq-desk-hex-readout" class="btq-desk-hex-readout" aria-live="polite"></div>
                         <div class="btq-desk-fp-actions">
                           <button type="button" id="btq-desk-custom-btn" class="btq-desk-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span class="btq-act-label">Custom</span></button>
                           <button type="button" id="btq-desk-tamper-btn" class="btq-desk-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span class="btq-act-label">Tamper</span></button>
@@ -6835,7 +6833,7 @@
 
                       <div class="btq-desk-sec btq-desk-sec--code">
                         <div class="btq-desk-sec-label btq-desk-sec-label--row">
-                          <span>PROOF 3: EXECUTABLE CODE</span>
+                          <span>PROOF 3: <span class="btq-desk-sec-title">EXECUTABLE CODE</span></span>
                           <button type="button" class="btq-lp-copy btq-desk-inline-copy btq-icon-copy-btn" data-copy-target="btq-desk-live-code" aria-label="Copy code" title="Copy code"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                         </div>
                         <div class="btq-desk-code-frame">
@@ -13613,6 +13611,10 @@
       border-radius: 3px;
     }
 
+    .btq-desk-live-code::-webkit-scrollbar-thumb:hover {
+      background: rgba(46, 229, 157, 0.65);
+    }
+
     .btq-desk-live-code::-webkit-scrollbar-track {
       background: transparent;
     }
@@ -14325,23 +14327,57 @@
     white-space: nowrap;
   }
 
-  /* Eye / Eye-off icon for Inspect public key & signature */
-  .btq-desk-raw-summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+  /* Two-tone Proof headers (PROOF X: green, title white) */
+  .btq-desk-sec-title {
+    color: #ffffff;
   }
 
-  .btq-desk-raw-details .btq-eye-closed {
-    display: none;
+  /* Compact always-visible public key & signature box in Step 3 */
+  .btq-desk-raw-box--open {
+    margin-top: 8px;
+    padding: 7px 10px;
   }
 
-  .btq-desk-raw-details[open] .btq-eye-open {
-    display: none;
+  .btq-desk-raw-box--open .btq-desk-step-val {
+    font-size: 11.5px;
+    line-height: 1.4;
   }
 
-  .btq-desk-raw-details[open] .btq-eye-closed {
-    display: block;
+  /* Proof 2 hover/click hint, selected tile & Proof 1 hash digit highlight */
+  .btq-desk-hex-hint {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: rgba(0, 229, 255, 0.82);
+  }
+
+  .btq-desk-hex-readout {
+    min-height: 16px;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #00e5ff;
+    letter-spacing: 0.02em;
+  }
+
+  .btq-desk-hex-fp polygon.is-selected {
+    stroke: #ffffff;
+    stroke-width: 1.8;
+    filter: brightness(1.45);
+  }
+
+  .btq-hash-hl {
+    background: rgba(0, 229, 255, 0.26);
+    color: #ffffff;
+    border-radius: 3px;
+    padding: 0 2px;
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+    font-weight: 700;
+  }
+
+  .btq-desk-proof-result.is-tampered .btq-hash-hl {
+    background: rgba(255, 77, 109, 0.34);
+    box-shadow: 0 0 8px rgba(255, 77, 109, 0.65);
   }
 
   /* Proof 2 relocated Custom & Tamper buttons with icons */
@@ -14959,11 +14995,47 @@
               var ang = (Math.PI / 180) * (60 * k - 30);
               pts.push((cx + r * Math.cos(ang)).toFixed(1) + "," + (cy + r * Math.sin(ang)).toFixed(1));
             }
-            var hexChar = (hashHex[(idx - 1) % hashHex.length] || "0").toUpperCase();
-            out += '<polygon points="' + pts.join(" ") + '" fill="' + fill + '"><title>Hash nibble #' + idx + ': 0x' + hexChar + '</title></polygon>';
+            var charIdx = (idx - 1) % hashHex.length;
+            var hexChar = (hashHex[charIdx] || "0").toUpperCase();
+            out += '<polygon points="' + pts.join(" ") + '" fill="' + fill + '" data-nibble-idx="' + charIdx + '" data-tile-num="' + idx + '" data-hex-char="' + hexChar + '"><title>Tile #' + idx + ' → Hash digit #' + idx + ': 0x' + hexChar + '</title></polygon>';
           }
         }
         svgEl.innerHTML = out;
+        var readoutEl = document.getElementById("btq-desk-hex-readout");
+        if (readoutEl) readoutEl.textContent = "";
+        if (!svgEl.dataset.tileClickBound) {
+          svgEl.dataset.tileClickBound = "1";
+          svgEl.addEventListener("click", function (ev) {
+            var poly = ev.target && ev.target.closest ? ev.target.closest("polygon[data-nibble-idx]") : null;
+            if (!poly) return;
+            var wasSelected = poly.classList.contains("is-selected");
+            svgEl.querySelectorAll("polygon.is-selected").forEach(function (p) {
+              p.classList.remove("is-selected");
+            });
+            var hashEl = document.getElementById("btq-desk-hash");
+            var rEl = document.getElementById("btq-desk-hex-readout");
+            var fullHash = hashEl ? (hashEl.textContent || "") : "";
+            if (wasSelected) {
+              if (hashEl) hashEl.textContent = fullHash;
+              if (rEl) rEl.textContent = "";
+              return;
+            }
+            poly.classList.add("is-selected");
+            var cIdx = parseInt(poly.getAttribute("data-nibble-idx"), 10);
+            var tNum = poly.getAttribute("data-tile-num") || "";
+            var hChar = poly.getAttribute("data-hex-char") || "";
+            if (hashEl && !isNaN(cIdx) && cIdx >= 0 && cIdx < fullHash.length) {
+              hashEl.textContent = "";
+              hashEl.appendChild(document.createTextNode(fullHash.slice(0, cIdx)));
+              var hl = document.createElement("span");
+              hl.className = "btq-hash-hl";
+              hl.textContent = fullHash.charAt(cIdx);
+              hashEl.appendChild(hl);
+              hashEl.appendChild(document.createTextNode(fullHash.slice(cIdx + 1)));
+            }
+            if (rEl) rEl.textContent = "Tile #" + tNum + " → Hash digit #" + tNum + ": 0x" + hChar;
+          });
+        }
       }
 
       function renderDeskProof(res) {
