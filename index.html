@@ -6828,9 +6828,14 @@
                               <span id="btq-desk-verify-icon">✓</span>
                             </span>
                             <div class="btq-desk-step-body">
-                              <div class="btq-desk-step-title">Your quantum-safe signature verified <button type="button" class="btq-lp-jargon btq-jargon-link" onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;">(RFC 8391)</button></div>
-                              <div id="btq-desk-badge" class="btq-desk-step-val btq-desk-step-verified"></div>
-                              <div id="btq-desk-device" class="btq-desk-step-val"></div>
+                              <div class="btq-desk-step-head">
+                                <div class="btq-desk-step-title">Your quantum-safe signature verified <button type="button" class="btq-lp-jargon btq-jargon-link" onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;">(RFC 8391)</button></div>
+                                <button type="button" class="btq-lp-copy btq-desk-inline-copy btq-icon-copy-btn" data-copy-target="btq-desk-verify-copy-wrap" aria-label="Copy verification details" title="Copy verification details"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                              </div>
+                              <div id="btq-desk-verify-copy-wrap">
+                                <div id="btq-desk-badge" class="btq-desk-step-val btq-desk-step-verified"></div>
+                                <div id="btq-desk-device" class="btq-desk-step-val"></div>
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -13396,7 +13401,7 @@
     }
 
     .btq-desk-step-verified {
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.72);
       margin-bottom: 3px;
     }
 
@@ -13555,8 +13560,8 @@
     .btq-desk-step-val {
       display: block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.48;
       color: rgba(255, 255, 255, 0.72);
       word-break: break-all;
       user-select: text;
@@ -14698,7 +14703,7 @@
     gap: 7px;
     border: none;
     background: transparent;
-    color: rgba(190, 206, 218, 0.62);
+    color: #ffffff;
     font-size: 14.5px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -14775,7 +14780,7 @@
   }
 
   .btq-desk-main-tab.is-active {
-    color: #ffffff;
+    color: #00e5ff;
     font-weight: 700;
     background: linear-gradient(180deg, rgba(0, 229, 255, 0) 58%, rgba(0, 229, 255, 0.13) 100%);
     border-color: transparent;
@@ -14815,7 +14820,8 @@
     padding: 4px 0 36px;
   }
 
-  .btq-desk-audit-host .btq-ver-title {
+  .btq-desk-audit-host .btq-ver-title,
+  .btq-desk-audit-host #btq-ver-back-btn {
     display: none;
   }
 
