@@ -6816,10 +6816,11 @@
 
                       <div class="btq-desk-sec btq-desk-sec--visual">
                         <div class="btq-desk-sec-label">PROOF 2: <span class="btq-desk-sec-title">VISUAL HASH FINGERPRINT</span></div>
+                        <p class="btq-desk-hex-hint">Click any tile to pinpoint its hash digit</p>
                         <div class="btq-desk-fp-frame">
                           <svg id="btq-desk-hex-fp" class="btq-desk-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-hidden="true"></svg>
                         </div>
-                        <p class="btq-desk-hex-cap">Drawn from your hash.<br />Each proof looks different.<br /><span class="btq-desk-hex-hint">Hover or click any tile to pinpoint its hash digit.</span></p>
+                        <p class="btq-desk-hex-cap">Drawn from your hash.<br />Each proof looks different.</p>
                         <div id="btq-desk-hex-readout" class="btq-desk-hex-readout" aria-live="polite"></div>
                         <div class="btq-desk-fp-actions">
                           <button type="button" id="btq-desk-custom-btn" class="btq-desk-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span class="btq-act-label">Custom</span></button>
@@ -6832,11 +6833,9 @@
                       </div>
 
                       <div class="btq-desk-sec btq-desk-sec--code">
-                        <div class="btq-desk-sec-label btq-desk-sec-label--row">
-                          <span>PROOF 3: <span class="btq-desk-sec-title">EXECUTABLE CODE</span></span>
-                          <button type="button" class="btq-lp-copy btq-desk-inline-copy btq-icon-copy-btn" data-copy-target="btq-desk-live-code" aria-label="Copy code" title="Copy code"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
-                        </div>
+                        <div class="btq-desk-sec-label">PROOF 3: <span class="btq-desk-sec-title">EXECUTABLE CODE</span></div>
                         <div class="btq-desk-code-frame">
+                          <button type="button" class="btq-lp-copy btq-desk-code-copy btq-icon-copy-btn" data-copy-target="btq-desk-live-code" aria-label="Copy code" title="Copy code"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                           <pre id="btq-desk-live-code" class="btq-live-code btq-desk-live-code"></pre>
                         </div>
                         <p class="btq-desk-hex-cap">Live function executed in your browser · <a href="https://github.com/bitqoin-cc/bitqoin-site/blob/main/index.html" target="_blank" rel="noopener noreferrer" class="btq-desk-src-link">Source on GitHub ↗</a></p>
@@ -14345,10 +14344,35 @@
 
   /* Proof 2 hover/click hint, selected tile & Proof 1 hash digit highlight */
   .btq-desk-hex-hint {
-    display: inline-block;
-    margin-top: 4px;
-    font-size: 11.5px;
-    color: rgba(0, 229, 255, 0.82);
+    display: block;
+    margin: -6px 0 6px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.35;
+    color: rgba(0, 229, 255, 0.88);
+  }
+
+  .btq-desk-sec--visual .btq-desk-fp-frame {
+    margin-top: 2px;
+  }
+
+  .btq-desk-code-frame {
+    position: relative;
+  }
+
+  .btq-desk-code-copy {
+    position: absolute;
+    top: 10px;
+    right: 28px;
+    z-index: 2;
+    background: rgba(4, 10, 14, 0.86);
+    border-color: rgba(46, 229, 157, 0.28);
+  }
+
+  .btq-desk-code-copy:hover,
+  .btq-desk-code-copy:focus-visible {
+    background: rgba(0, 229, 255, 0.16);
+    border-color: rgba(0, 229, 255, 0.5);
   }
 
   .btq-desk-hex-readout {
