@@ -6742,7 +6742,7 @@
                   <h2 class="btq-desk-proof-title">Proof of Quantum Resistance</h2>
                   <div class="btq-desk-main-tabs" role="tablist" aria-label="Quantum proof and audit">
                     <button type="button" class="btq-desk-main-tab is-active" role="tab" aria-selected="true" data-main-tab="proof"><svg class="btq-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7"></polygon></svg><span>Proof of Quantum Resistance</span></button>
-                    <button type="button" class="btq-desk-main-tab" role="tab" aria-selected="false" data-main-tab="audit"><svg class="btq-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg><span>Quantum Audit</span></button>
+                    <button type="button" class="btq-desk-main-tab" role="tab" aria-selected="false" data-main-tab="audit"><svg class="btq-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg><span>Quantum Check</span></button>
                   </div>
                   <p class="btq-desk-proof-sub">Runs a real RFC 8391 WOTS+ sign &amp; verify on your device—even with Wi-Fi off.</p>
                   <p class="btq-desk-scope-note">Live browser-side RFC 8391 WOTS+ signing &amp; verification · 0 bytes sent</p>
@@ -6831,7 +6831,7 @@
                           <button type="button" id="btq-desk-tamper-btn" class="btq-desk-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span class="btq-act-label">Tamper</span></button>
                         </div>
                         <div class="btq-desk-fp-audit-row">
-                          <button type="button" id="btq-desk-audit-btn" class="btq-desk-act-btn btq-desk-act-btn--audit" title="Send this proof to Quantum Audit for independent verification"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg><span class="btq-act-label">Quantum Audit</span></button>
+                          <button type="button" id="btq-desk-audit-btn" class="btq-desk-act-btn btq-desk-act-btn--audit" title="Send this proof to Quantum Check for independent verification"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg><span class="btq-act-label">Quantum Check</span></button>
                         </div>
                         <form id="btq-desk-custom-form" class="btq-desk-custom-form btq-desk-custom-form--fp" hidden>
                           <input type="text" id="btq-desk-custom-input" class="btq-desk-custom-input" maxlength="120" placeholder="Type any message to sign..." autocomplete="off" />
@@ -9157,7 +9157,7 @@
           id="view-verify"
           class="view view--doc view--narrow"
           aria-hidden="true"
-          aria-label="Quantum Audit"
+          aria-label="Quantum Check"
         >
           <div class="btq-ver-shell">
             <div class="btq-ver-top">
@@ -9165,7 +9165,7 @@
               <span id="btq-ver-net-state" class="btq-ver-badge-offline">0 bytes sent · local WebCrypto</span>
             </div>
 
-            <h1 class="btq-ver-title">Quantum Audit</h1>
+            <h1 class="btq-ver-title">Quantum Check</h1>
             <p class="btq-ver-sub">
               Independently re-verify a shared WOTS+ proof receipt or link, run deterministic cryptographic test vectors, or inspect mainnet transactions. Everything runs locally in your browser.
             </p>
@@ -9204,7 +9204,7 @@
 
               <div class="btq-ver-actions">
                 <button type="button" id="btq-ver-run-btn" class="btq-ver-btn">Verify Proof</button>
-                <button type="button" id="btq-ver-file-btn" class="btq-ver-btn btq-ver-btn--ghost">Upload .json</button>
+                <button type="button" id="btq-ver-file-btn" class="btq-ver-btn btq-ver-btn--ghost">Load .json</button>
                 <input type="file" id="btq-ver-file-input" accept=".json,application/json" hidden />
                 <button type="button" id="btq-ver-toggle-mode" class="btq-ver-link-btn">Switch to manual fields</button>
               </div>
@@ -9357,7 +9357,7 @@
                 <a class="footer-token-id" href="https://explorer.bitqoin.cc" title="View BTQ Token on Bitqoin Explorer">359d31…bf7640</a>
                 <button type="button" class="btq-copy-btn footer-token-copy btq-icon-copy-btn" data-copy-value="359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640" aria-label="Copy full Bitqoin Token ID" title="Copy full Bitqoin Token ID"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                 <span class="footer-sep" aria-hidden="true">·</span>
-                <button type="button" class="btq-ft-verifier-link" onclick="var c=document.getElementById('btq-ft-none');if(c)c.checked=true;if(window.btqOpenQuantumAudit){window.btqOpenQuantumAudit();}else{showView('view-verify');}">Quantum Audit →</button>
+                <button type="button" class="btq-ft-verifier-link" onclick="var c=document.getElementById('btq-ft-none');if(c)c.checked=true;if(window.btqOpenQuantumAudit){window.btqOpenQuantumAudit();}else{showView('view-verify');}">Quantum Check →</button>
               </div>
 
               <p class="footer-notice">Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid addresses start with <code>Q</code>).</p>
@@ -15989,6 +15989,7 @@
             await executeVerify(parsed, false);
           };
           reader.readAsText(file);
+          fileInput.value = "";
         });
       }
 
