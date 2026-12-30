@@ -13517,7 +13517,7 @@
       color: #2ee59d;
     }
 
-    .btq-desk-step-hex svg {
+    .btq-desk-step-hex > svg {
       position: absolute;
       inset: 0;
       width: 26px;
@@ -13534,6 +13534,10 @@
     .btq-desk-step-hex span {
       position: relative;
       z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
     }
 
     .btq-desk-step-title {
@@ -14584,10 +14588,10 @@
   /* Proof 2 relocated Custom & Tamper buttons with icons */
   .btq-desk-fp-actions {
     display: grid;
-    grid-template-columns: repeat(2, 146px);
+    grid-template-columns: repeat(2, 118px);
     justify-content: center;
-    gap: 8px;
-    margin-top: 8px;
+    gap: 6px;
+    margin-top: 6px;
   }
 
   .btq-desk-act-btn {
@@ -14598,23 +14602,11 @@
     justify-content: center;
     gap: 6px;
     width: 100%;
-    height: 36px;
-    padding: 0 10px;
-    border-radius: 0;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 6px;
     border: none;
-    background-color: var(--brk-bg);
-    background-image:
-      linear-gradient(var(--brk), var(--brk)),
-      linear-gradient(var(--brk), var(--brk)),
-      linear-gradient(var(--brk), var(--brk)),
-      linear-gradient(var(--brk), var(--brk)),
-      linear-gradient(var(--brk), var(--brk)),
-      linear-gradient(var(--brk), var(--brk)),
-      linear-gradient(var(--brk), var(--brk)),
-      linear-gradient(var(--brk), var(--brk));
-    background-size: 9px 1.5px, 1.5px 9px;
-    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
-    background-repeat: no-repeat;
+    background: var(--brk-bg);
     color: #ffffff;
     font-size: 11px;
     font-weight: 700;
@@ -14830,10 +14822,10 @@
   /* Quantum Audit pill below Custom / Tamper under Proof 2 */
   .btq-desk-fp-audit-row {
     display: grid;
-    grid-template-columns: repeat(2, 146px);
+    grid-template-columns: repeat(2, 118px);
     justify-content: center;
-    gap: 8px;
-    margin-top: 6px;
+    gap: 6px;
+    margin-top: 4px;
   }
 
 
@@ -18650,6 +18642,15 @@ var qrcode = function() {
               ? "Offline · 0 bytes sent · local WebCrypto"
               : "0 bytes sent · local WebCrypto";
           }
+        }
+        var verIntro = document.querySelector(".btq-ver-intro");
+        if (verIntro) {
+          var verIntros = {
+            proof: "Double-check any BitQoin proof yourself—100% locally on your device.",
+            kat: "Run built-in math checks to confirm your browser's security engine is accurate.",
+            tx: "Look up any real transaction on the live network to verify it yourself."
+          };
+          verIntro.textContent = verIntros[name] || verIntros.proof;
         }
       }
 
