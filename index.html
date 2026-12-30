@@ -6745,7 +6745,8 @@
                     <button type="button" class="btq-desk-main-tab" role="tab" aria-selected="false" data-main-tab="audit"><svg class="btq-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7"></polygon></svg><span>Quantum Check</span></button>
                   </div>
                   <p class="btq-desk-proof-sub">Runs a real RFC 8391 WOTS+ sign &amp; verify on your device—even with Wi-Fi off.</p>
-                  <p class="btq-desk-hero-intro">Your device just created and verified a real quantum-safe signature—no server needed.</p>
+                  <p class="btq-desk-hero-intro">Your device just created and verified a real quantum-safe signature.</p>
+                  <p id="btq-desk-airplane-tip" class="btq-desk-reverify-note" hidden>Optional: turn off Wi-Fi &amp; click to regenerate</p>
                   <p class="btq-desk-scope-note">Live browser-side RFC 8391 WOTS+ signing &amp; verification · 0 bytes sent</p>
 
                   <div class="btq-hr-wrap btq-desk-hr-wrap">
@@ -6837,7 +6838,7 @@
 
                       <div class="btq-desk-sec btq-desk-sec--visual">
                         <div class="btq-desk-sec-label">PROOF 2: <span class="btq-desk-sec-title">VISUAL HASH FINGERPRINT</span></div>
-                        <p class="btq-desk-hex-hint">Click any tile to pinpoint its hash digit</p>
+                        <p class="btq-desk-hex-hint">Click any tile to pinpoint its hash digit.</p>
                         <div class="btq-desk-fp-frame">
                           <svg id="btq-desk-hex-fp" class="btq-desk-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-hidden="true"></svg>
                         </div>
@@ -6872,38 +6873,21 @@
                               <span class="btq-hr-label btq-desk-reverify-text">Regenerate</span>
                             </span>
                           </button>
-                          <p id="btq-desk-airplane-tip" class="btq-desk-reverify-note" hidden>
-                            Optional: turn off Wi-Fi &amp; click to regenerate
-                          </p>
                         </div>
                       </div>
 
                       <div class="btq-desk-sec btq-desk-sec--code">
                         <div class="btq-desk-sec-label">PROOF 3: <span class="btq-desk-sec-title">EXECUTABLE CODE</span></div>
-                        <p class="btq-desk-col-intro">The exact open-source code your browser just ran—nothing hidden.</p>
+                        <p class="btq-desk-col-intro">The exact open-source code your browser just ran.</p>
                         <div class="btq-desk-code-frame">
                           <button type="button" class="btq-lp-copy btq-desk-code-copy btq-icon-copy-btn" data-copy-target="btq-desk-live-code" aria-label="Copy code" title="Copy code"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                           <pre id="btq-desk-live-code" class="btq-live-code btq-desk-live-code"></pre>
                         </div>
                         <p class="btq-desk-hex-cap">Live function executed in your browser · <a href="https://github.com/bitqoin-cc/bitqoin-site/blob/main/index.html" target="_blank" rel="noopener noreferrer" class="btq-desk-src-link">Source on GitHub ↗</a></p>
+                        <div class="btq-desk-wallet-under-p3"><a href="https://wallet.bitqoin.cc" target="_blank" rel="noopener noreferrer" class="btq-desk-wallet-cta">Open Wallet →</a></div>
                       </div>
                     </div>
 
-                    <div class="btq-desk-bottom-bar">
-                      <div class="btq-desk-bottom-left">
-                        <button type="button" id="btq-desk-back-btn" class="btq-s2-back-link">
-                          ← Back
-                        </button>
-                      </div>
-
-
-
-                      <div class="btq-desk-bottom-right">
-                        <button type="button" id="btq-desk-copy-all" class="btq-lp-copy btq-icon-copy-btn" aria-label="Copy full proof" title="Copy full proof"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
-                        <button type="button" id="btq-desk-save-json" class="btq-lp-copy">Save</button>
-                        <a href="https://wallet.bitqoin.cc" target="_blank" rel="noopener noreferrer" class="btq-desk-wallet-cta">Open Wallet →</a>
-                      </div>
-                    </div>
                   </div>
                   <div id="btq-desk-audit-host" class="btq-desk-audit-host" hidden></div>
                 </div>
@@ -13867,12 +13851,18 @@
       white-space: nowrap;
     }
 
+    .btq-desk-wallet-under-p3 {
+      margin-top: 12px;
+      text-align: right;
+    }
+
     .btq-desk-wallet-cta {
       color: #2ee59d;
       font-weight: 600;
+      font-size: 13px;
       text-decoration: none;
-      padding-left: 10px;
-      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      padding-left: 0;
+      border-left: none;
       transition: color 150ms ease;
     }
 
@@ -14436,8 +14426,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    margin-top: 16px;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  #btq-desktop-proof-panel.is-proof-open.is-audit-tab #btq-desk-airplane-tip {
+    display: none;
   }
 
   .btq-desk-reverify-hex {
@@ -14584,40 +14578,83 @@
 
   /* Proof 2 relocated Custom & Tamper buttons with icons */
   .btq-desk-fp-actions {
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, 146px);
     justify-content: center;
-    gap: 10px;
-    margin-top: 14px;
+    gap: 8px;
+    margin-top: 8px;
   }
 
   .btq-desk-act-btn {
+    --brk: #00e5ff;
+    --brk-bg: transparent;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    border: 1px solid rgba(0, 229, 255, 0.28);
-    background: rgba(0, 229, 255, 0.06);
-    color: #00e5ff;
-    font-size: 11.5px;
-    font-weight: 600;
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 0;
+    border: none;
+    background-color: var(--brk-bg);
+    background-image:
+      linear-gradient(var(--brk), var(--brk)),
+      linear-gradient(var(--brk), var(--brk)),
+      linear-gradient(var(--brk), var(--brk)),
+      linear-gradient(var(--brk), var(--brk)),
+      linear-gradient(var(--brk), var(--brk)),
+      linear-gradient(var(--brk), var(--brk)),
+      linear-gradient(var(--brk), var(--brk)),
+      linear-gradient(var(--brk), var(--brk));
+    background-size: 9px 1.5px, 1.5px 9px;
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    transition: background-color 150ms ease, color 150ms ease, filter 150ms ease;
+  }
+
+  .btq-desk-act-btn .btq-ico {
+    color: var(--brk);
+    flex-shrink: 0;
   }
 
   .btq-desk-act-btn:hover,
   .btq-desk-act-btn:focus-visible {
-    background: rgba(0, 229, 255, 0.14);
-    border-color: rgba(0, 229, 255, 0.55);
+    --brk-bg: rgba(0, 229, 255, 0.09);
     color: #ffffff;
+    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.25));
+  }
+
+  .btq-desk-act-btn--audit {
+    --brk: #2ee59d !important;
+    border: none !important;
+    color: #ffffff !important;
+  }
+
+  .btq-desk-act-btn--audit:hover,
+  .btq-desk-act-btn--audit:focus-visible {
+    --brk-bg: rgba(46, 229, 157, 0.1) !important;
+    color: #ffffff !important;
+    filter: drop-shadow(0 0 6px rgba(46, 229, 157, 0.28));
+  }
+
+  .btq-desk-act-btn--qr {
+    --brk: #00e5ff !important;
+    border: none !important;
+    color: #ffffff !important;
   }
 
   .btq-desk-act-btn.is-active {
-    color: #ff6b81;
-    border-color: rgba(255, 77, 109, 0.45);
-    background: rgba(255, 77, 109, 0.1);
+    --brk: #ff4d6d !important;
+    --brk-bg: rgba(255, 77, 109, 0.12) !important;
+    color: #ff6b81 !important;
   }
 
   .btq-desk-custom-form--fp {
@@ -14633,15 +14670,18 @@
   /* Unified 2-Tab Focus Mode Header (Proof of Quantum Resistance | Quantum Audit) */
   .btq-desk-main-tabs {
     display: none;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
-    gap: 6px;
-    padding: 4px;
-    margin: 0 auto 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.88);
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.08);
+    gap: 0;
+    width: 100%;
+    max-width: 560px;
+    padding: 0;
+    margin: 0 auto 12px;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.16);
+    box-shadow: none;
   }
 
   .btq-desktop-proof-panel.is-proof-open .btq-desk-proof-title {
@@ -14653,33 +14693,35 @@
   }
 
   .btq-desk-main-tab {
+    position: relative;
     appearance: none;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
-    border: 1px solid transparent;
+    border: none;
     background: transparent;
-    color: rgba(255, 255, 255, 0.62);
-    font-size: 13.5px;
+    color: rgba(190, 206, 218, 0.62);
+    font-size: 14.5px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    padding: 8px 18px;
-    border-radius: 999px;
+    padding: 10px 26px 11px;
+    border-radius: 0;
     cursor: pointer;
     white-space: nowrap;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    transition: color 160ms ease, background 160ms ease;
   }
 
-  .btq-desk-main-tab.is-active .btq-ico {
-    color: #2ee59d;
+  .btq-desk-main-tab .btq-ico {
+    display: none;
   }
 
   @media (min-width: 1024px) {
     #center-stage:has(#view-home.active.is-proof-focus) {
       justify-content: flex-start;
       overflow-y: auto;
-      padding-top: 82px;
-      padding-bottom: 100px;
+      padding-top: 70px;
+      padding-bottom: 64px;
     }
 
     #center-stage > #view-home.active.is-proof-focus {
@@ -14737,9 +14779,22 @@
 
   .btq-desk-main-tab.is-active {
     color: #ffffff;
-    background: rgba(46, 229, 157, 0.14);
-    border-color: rgba(46, 229, 157, 0.45);
-    box-shadow: 0 0 14px rgba(46, 229, 157, 0.18);
+    font-weight: 700;
+    background: linear-gradient(180deg, rgba(0, 229, 255, 0) 0%, rgba(0, 229, 255, 0.14) 100%);
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .btq-desk-main-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2.5px;
+    background: #00e5ff;
+    box-shadow: 0 4px 16px 2px rgba(0, 229, 255, 0.55), 0 0 8px rgba(0, 229, 255, 0.85);
+    pointer-events: none;
   }
 
   /* Hide Proof 1 scope note when viewing Quantum Audit tab */
@@ -14769,11 +14824,11 @@
 
   /* Quantum Audit pill below Custom / Tamper under Proof 2 */
   .btq-desk-fp-audit-row {
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, 146px);
     justify-content: center;
-    gap: 10px;
-    margin-top: 8px;
+    gap: 8px;
+    margin-top: 6px;
   }
 
   .btq-desk-act-btn--qr {
@@ -17817,8 +17872,8 @@ var qrcode = function() {
         var seamStroke = "rgba(4, 10, 14, 0.88)";
         var innerPts = verts.map(function (v) { return v[0].toFixed(1) + "," + v[1].toFixed(1); }).join(" ");
         var out =
-          '<polygon points="' + framePts.join(" ") + '" fill="rgba(0, 229, 255, 0.025)" stroke="' + outerStroke + '" stroke-width="1.4" stroke-linejoin="miter" />' +
-          '<polygon points="' + innerPts + '" fill="#040a0e" stroke="' + innerStroke + '" stroke-width="1.2" />';
+          
+          '<polygon points="' + innerPts + '" fill="#040a0e" stroke="none" />';
 
         function lerpPt(v1, v2, a, b) {
           return [
@@ -17859,7 +17914,7 @@ var qrcode = function() {
             }
           }
         }
-        out += '<polygon points="' + innerPts + '" fill="none" stroke="' + outerStroke + '" stroke-width="1.4" pointer-events="none" />';
+        
         svgEl.innerHTML = out;
         var readoutEl = document.getElementById("btq-desk-hex-readout");
         if (readoutEl) readoutEl.textContent = "";
