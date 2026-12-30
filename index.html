@@ -6744,7 +6744,7 @@
                     <button type="button" class="btq-desk-main-tab is-active" role="tab" aria-selected="true" data-main-tab="proof"><svg class="btq-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg><span>Proof of Quantum Resistance</span></button>
                     <button type="button" class="btq-desk-main-tab" role="tab" aria-selected="false" data-main-tab="audit"><svg class="btq-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7"></polygon></svg><span>Quantum Check</span></button>
                   </div>
-                  <p class="btq-desk-proof-sub">Runs a real RFC 8391 WOTS+ sign &amp; verify on your device—even with Wi-Fi off.</p>
+                  <p class="btq-desk-proof-sub">Runs a real WOTS+ hash-chain sign &amp; verify on your device—even with Wi-Fi off.</p>
                   <p class="btq-desk-hero-intro">Your device just created and verified a real quantum-safe signature.</p>
                   <p id="btq-desk-airplane-tip" class="btq-desk-reverify-note" hidden>Optional: turn off Wi-Fi and regenerate.</p>
 
@@ -6828,7 +6828,7 @@
                             </span>
                             <div class="btq-desk-step-body">
                               <div class="btq-desk-step-head">
-                                <div class="btq-desk-step-title">Your quantum-safe signature verified <button type="button" class="btq-lp-jargon btq-jargon-link" onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;">(RFC 8391)</button></div>
+                                <div class="btq-desk-step-title"><span id="btq-desk-verify-title">Your quantum-safe signature verified</span> <button type="button" class="btq-lp-jargon btq-jargon-link" onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;">(WOTS+ demo)</button></div>
                                 <button type="button" class="btq-lp-copy btq-desk-inline-copy btq-icon-copy-btn" data-copy-target="btq-desk-verify-copy-wrap" aria-label="Copy verification details" title="Copy verification details"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                               </div>
                               <div id="btq-desk-verify-copy-wrap">
@@ -7629,7 +7629,7 @@
               <h2 class="btq-lp-page-title">Proof of Quantum Resistance</h2>
               <div class="btq-local-proof-head">
                 <h4 class="btq-local-proof-title">Test Quantum-Safe Signing &amp; Local Keys</h4>
-                <p class="btq-local-proof-sub">Runs a real RFC 8391 WOTS+ sign &amp; verify on your device—even in Airplane Mode.</p>
+                <p class="btq-local-proof-sub">Runs a real WOTS+ hash-chain sign &amp; verify on your device—even in Airplane Mode.</p>
               </div>
 
               <div class="btq-hr-wrap">
@@ -13619,7 +13619,10 @@
       border: none;
       border-radius: 0;
       padding: 0 6px 6px 0;
-      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow-x: hidden;
+      overflow-y: auto;
       scrollbar-width: thin;
       scrollbar-color: rgba(46, 229, 157, 0.35) transparent;
     }
@@ -13719,8 +13722,10 @@
       stroke: rgba(255, 77, 109, 0.72);
     }
 
-    .btq-desk-proof-result.is-tampered #btq-desk-badge {
-      color: #ff4d6d;
+    .btq-desk-proof-result.is-tampered #btq-desk-badge,
+    .btq-desk-proof-result.is-tampered #btq-desk-verify-title,
+    .btq-desk-hero-intro.is-tampered {
+      color: #ff6b81;
     }
 
     .btq-desk-proof-result.is-tampered #btq-desk-tamper-btn {
@@ -14486,8 +14491,8 @@
     content: attr(data-tip);
     position: absolute;
     left: 50%;
-    bottom: calc(100% + 9px);
-    transform: translateX(-50%) translateY(4px);
+    top: calc(100% + 9px);
+    transform: translateX(-50%) translateY(-4px);
     padding: 5px 9px;
     border-radius: 7px;
     background: rgba(6, 12, 18, 0.96);
@@ -14509,10 +14514,10 @@
     content: "";
     position: absolute;
     left: 50%;
-    bottom: calc(100% + 4px);
+    top: calc(100% + 4px);
     transform: translateX(-50%);
     border: 5px solid transparent;
-    border-top-color: rgba(0, 229, 255, 0.45);
+    border-bottom-color: rgba(0, 229, 255, 0.45);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -17750,7 +17755,7 @@ var qrcode = function() {
         );
         var jargonEl = document.createElement("span");
         jargonEl.className = "btq-lp-jargon";
-        jargonEl.textContent = "(RFC 8391 WOTS+)";
+        jargonEl.textContent = "(WOTS+ demo)";
         badgeEl.appendChild(jargonEl);
       } else {
         badgeEl.textContent = "Verification failed";
@@ -17965,6 +17970,13 @@ var qrcode = function() {
           tamperBtn.classList.remove("is-active");
         }
         if (verifyIcon) verifyIcon.textContent = "✓";
+        var verifyTitle = document.getElementById("btq-desk-verify-title");
+        if (verifyTitle) verifyTitle.textContent = "Your quantum-safe signature verified";
+        var heroIntro = document.querySelector(".btq-desk-hero-intro");
+        if (heroIntro) {
+          heroIntro.textContent = "Your device just created and verified a real quantum-safe signature.";
+          heroIntro.classList.remove("is-tampered");
+        }
 
         renderDeskHexFingerprint(svgEl, res.msgHashHex, false);
         badgeEl.textContent =
@@ -18062,6 +18074,13 @@ var qrcode = function() {
               elapsed.toFixed(1) + " ms)";
           }
           if (verifyIcon) verifyIcon.textContent = "✗";
+          var verifyTitle = document.getElementById("btq-desk-verify-title");
+          if (verifyTitle) verifyTitle.textContent = "Signature verification failed";
+          var heroIntro = document.querySelector(".btq-desk-hero-intro");
+          if (heroIntro) {
+            heroIntro.textContent = "Verification failed — you altered 1 character, so the signature was rejected.";
+            heroIntro.classList.add("is-tampered");
+          }
           renderDeskHexFingerprint(svgEl, toHex(tamperedHash), true);
           var tLbl2 = deskTamperBtn.querySelector(".btq-act-label");
           if (tLbl2) tLbl2.textContent = "Restore"; else deskTamperBtn.textContent = "Restore";
@@ -18090,7 +18109,7 @@ var qrcode = function() {
           var txt = [
             "Payload: " + lastDeskProof.inputStr,
             "SHA-256: " + lastDeskProof.msgHashHex,
-            "Parameters: RFC 8391 WOTS+ (w=16, n=32, SHA-256, 67 chains, " + (lastDeskProof.sigBytes || 2144) + " bytes)",
+            "Parameters: Simplified WOTS+ (w=16, n=32, SHA-256, 67 chains, " + (lastDeskProof.sigBytes || 2144) + " bytes)",
             "Public Key Fingerprint (SHA-256): " + (lastDeskProof.pkFingerprint || ""),
             "WOTS+ Signature (hex): " + (lastDeskProof.sigHex || ""),
             "Verified: " + (lastDeskProof.allValid ? "PASS" : "FAIL") + " (" + lastDeskProof.elapsedMs.toFixed(1) + " ms, 0 bytes sent)",
@@ -18116,7 +18135,7 @@ var qrcode = function() {
           if (!lastDeskProof || lastDeskProof.unsupported) return;
           var receipt = {
             schema: "bitqoin-wots-proof-v1",
-            algorithm: "RFC 8391 WOTS+ (w=16, n=32, SHA-256, 67 chains)",
+            algorithm: "Simplified WOTS+ (w=16, n=32, SHA-256, 67 chains)",
             payload: lastDeskProof.inputStr,
             sha256: lastDeskProof.msgHashHex,
             pkFingerprint: lastDeskProof.pkFingerprint,
