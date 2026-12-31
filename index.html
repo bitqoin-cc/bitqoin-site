@@ -6842,7 +6842,7 @@
 
                       <div class="btq-desk-sec btq-desk-sec--visual">
                         <div class="btq-desk-sec-label">PROOF 2: <span class="btq-desk-sec-title">VISUAL HASH FINGERPRINT</span></div>
-                        <p class="btq-desk-hex-hint">Click any tile to pinpoint its hash digit.</p>
+                        <p class="btq-desk-hex-hint">First 54 of 64 hash digits mapped to tiles · click any tile to inspect.</p>
                         <div class="btq-desk-fp-frame">
                           <svg id="btq-desk-hex-fp" class="btq-desk-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-hidden="true"></svg>
                         </div>
@@ -6855,6 +6855,10 @@
                         <div class="btq-desk-fp-audit-row">
                           <button type="button" id="btq-desk-audit-btn" class="btq-desk-act-btn btq-desk-act-btn--audit" data-tip="Independently re-verify this proof"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7"></polygon></svg><span class="btq-act-label">Check</span></button>
                           <button type="button" id="btq-desk-qr-btn" class="btq-desk-act-btn btq-desk-act-btn--qr" data-tip="Scan a local offline receipt QR"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"></path></svg><span class="btq-act-label">QR</span></button>
+                        </div>
+                        <div class="btq-desk-fp-audit-row">
+                          <button type="button" id="btq-desk-save-json" class="btq-desk-act-btn" data-tip="Download signed .json proof receipt"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span class="btq-act-label">Download .json</span></button>
+                          <button type="button" id="btq-desk-share-btn" class="btq-desk-act-btn" data-tip="Copy or share this proof receipt"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span class="btq-act-label">Share</span></button>
                         </div>
                         <form id="btq-desk-custom-form" class="btq-desk-custom-form btq-desk-custom-form--fp" hidden>
                           <input type="text" id="btq-desk-custom-input" class="btq-desk-custom-input" maxlength="120" placeholder="Type any message to sign..." autocomplete="off" />
@@ -9215,6 +9219,7 @@
               <div class="btq-ver-actions">
                 <button type="button" id="btq-ver-run-btn" class="btq-ver-btn">Verify Proof</button>
                 <button type="button" id="btq-ver-file-btn" class="btq-ver-btn btq-ver-btn--ghost">Load .json</button>
+                <button type="button" id="btq-ver-load-local" class="btq-ver-link-btn">Load Local Proof</button>
                 <input type="file" id="btq-ver-file-input" accept=".json,application/json" hidden />
                 <button type="button" id="btq-ver-toggle-mode" class="btq-ver-link-btn">Switch to manual fields</button>
               </div>
@@ -9266,6 +9271,10 @@
                   <a id="btq-ver-tx-ext-link" href="https://explorer.bitqoin.cc" target="_blank" rel="noopener noreferrer" class="btq-ver-tx-link" hidden>Open on Explorer ↗</a>
                 </div>
                 <div id="btq-ver-tx-kv" class="btq-ver-kv"></div>
+                <details id="btq-ver-tx-raw-wrap" class="btq-ver-raw-wrap" hidden>
+                  <summary class="btq-ver-raw-sum">Inspect raw explorer.bitqoin.cc JSON payload</summary>
+                  <pre id="btq-ver-tx-raw" class="btq-ver-raw-pre"></pre>
+                </details>
               </div>
 
               <p class="btq-ver-note">
@@ -14087,6 +14096,32 @@
     box-shadow: none !important;
   }
 
+  .btq-ver-raw-wrap {
+    margin-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 10px;
+  }
+  .btq-ver-raw-sum {
+    cursor: pointer;
+    font-size: 12px;
+    color: rgba(0, 229, 255, 0.88);
+    user-select: none;
+  }
+  .btq-ver-raw-pre {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    max-height: 240px;
+    overflow: auto;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.82);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
   .btq-ver-textarea:focus,
   .btq-ver-input:focus {
     border-color: rgba(0, 229, 255, 0.65);
@@ -17979,6 +18014,7 @@ var qrcode = function() {
         if (!r || !badgeEl || !metaEl || !hashEl || !inputEl) return;
 
         lastDeskProof = res;
+      window.__btqLastProof = res;
         if (res.unsupported) {
           badgeEl.textContent = "Web Crypto unavailable in this browser";
           r.hidden = false;
@@ -18183,9 +18219,39 @@ var qrcode = function() {
           a.click();
           document.body.removeChild(a);
           setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          var orig = deskSaveJson.textContent;
-          deskSaveJson.textContent = "Saved ✓";
-          setTimeout(function () { deskSaveJson.textContent = orig; }, 1400);
+          var lbl = deskSaveJson.querySelector(".btq-act-label") || deskSaveJson;
+          var orig = lbl.textContent;
+          lbl.textContent = "Saved ✓";
+          setTimeout(function () { lbl.textContent = orig; }, 1400);
+        });
+      }
+      var deskShareBtn = document.getElementById("btq-desk-share-btn");
+      if (deskShareBtn) {
+        deskShareBtn.addEventListener("click", async function () {
+          if (!lastDeskProof || lastDeskProof.unsupported) return;
+          var receipt = JSON.stringify({
+            schema: "bitqoin-wots-proof-v1",
+            algorithm: "Simplified WOTS+ (w=16, n=32, SHA-256, 67 chains)",
+            payload: lastDeskProof.inputStr,
+            sha256: lastDeskProof.msgHashHex,
+            pkFingerprint: lastDeskProof.pkFingerprint,
+            signatureHex: lastDeskProof.sigHex,
+            verified: !!lastDeskProof.allValid,
+            elapsedMs: Number(lastDeskProof.elapsedMs.toFixed(2)),
+            localTime: lastDeskProof.localTime
+          }, null, 2);
+          var lbl = deskShareBtn.querySelector(".btq-act-label") || deskShareBtn;
+          var orig = lbl.textContent;
+          try {
+            if (navigator.share) {
+              await navigator.share({ title: "BitQoin WOTS+ Proof Receipt", text: receipt });
+              lbl.textContent = "Shared ✓";
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(receipt);
+              lbl.textContent = "Copied ✓";
+            }
+            setTimeout(function () { lbl.textContent = orig; }, 1400);
+          } catch (_) {}
         });
       }
 
@@ -18584,7 +18650,7 @@ var qrcode = function() {
       results.push({
         name: "WOTS+ Base-16 Checksum Bounds (w=16, len=67)",
         pass: dZeroOk && dFfOk,
-        detail: "0x00→[" + dZero.slice(64).join(",") + "] (exp 3,12,0) · 0xFF→[" + dFf.slice(64).join(",") + "] (exp 0,0,0)"
+        detail: "32B 0x00…00→[" + dZero.slice(64).join(",") + "] (exp 3,12,0) · 32B 0xFF…FF→[" + dFf.slice(64).join(",") + "] (exp 0,0,0)"
       });
 
       // 4. Hash-chain associativity: H^15(x) === H^8(H^7(x))
@@ -18664,6 +18730,24 @@ var qrcode = function() {
       var manSig = document.getElementById("btq-ver-man-sig");
       var runBtn = document.getElementById("btq-ver-run-btn");
       var fileBtn = document.getElementById("btq-ver-file-btn");
+      var loadLocalBtn = document.getElementById("btq-ver-load-local");
+      if (loadLocalBtn) {
+        loadLocalBtn.addEventListener("click", function () {
+          var p = window.__btqLastProof;
+          var bIn = document.getElementById("btq-ver-bundle-input");
+          var rBtn = document.getElementById("btq-ver-run-btn");
+          if (!p || p.unsupported || !bIn) return;
+          bIn.value = JSON.stringify({
+            schema: "bitqoin-wots-proof-v1",
+            algorithm: "Simplified WOTS+ (w=16, n=32, SHA-256, 67 chains)",
+            payload: p.inputStr,
+            sha256: p.msgHashHex,
+            pkFingerprint: p.pkFingerprint,
+            signatureHex: p.sigHex
+          }, null, 2);
+          if (rBtn) rBtn.click();
+        });
+      }
       var fileInput = document.getElementById("btq-ver-file-input");
       var resultBox = document.getElementById("btq-ver-proof-result");
       var statusText = document.getElementById("btq-ver-proof-status-text");
@@ -18703,7 +18787,7 @@ var qrcode = function() {
         if (verIntro) {
           var verIntros = {
             proof: "Double-check any BitQoin proof yourself—100% locally on your device.",
-            kat: "Run built-in math checks to confirm your browser's security engine is accurate.",
+            kat: "Run built-in cryptographic self-tests in your browser.",
             tx: "Look up any real transaction on the live network to verify it yourself."
           };
           verIntro.textContent = verIntros[name] || verIntros.proof;
@@ -19039,6 +19123,13 @@ var qrcode = function() {
           ];
           if (masterAddr) rows.push(["Master Address", masterAddr]);
           renderTxKvRows(rows);
+          var rawWrap = document.getElementById("btq-ver-tx-raw-wrap");
+          var rawPre = document.getElementById("btq-ver-tx-raw");
+          if (rawWrap && rawPre) {
+            rawPre.textContent = JSON.stringify(data, null, 2);
+            rawWrap.open = false;
+            rawWrap.hidden = false;
+          }
         } catch (err) {
           txResultBox.hidden = false;
           txResultBox.classList.remove("is-pass");
@@ -19052,6 +19143,8 @@ var qrcode = function() {
             : ((err && err.message) ? err.message : "Could not reach explorer.bitqoin.cc/api/qrl.");
           txStatusText.textContent = "✗ " + errMsg;
           txKvBox.textContent = "";
+          var rawWrapErr = document.getElementById("btq-ver-tx-raw-wrap");
+          if (rawWrapErr) rawWrapErr.hidden = true;
         } finally {
           if (timer) clearTimeout(timer);
           if (txRunBtn) {
