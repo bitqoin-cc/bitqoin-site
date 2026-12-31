@@ -6699,7 +6699,7 @@
 
 /* 2. Desktop-matched borderless 3-tab bar with glowing cyan underline */
 .btq-mob-3tabs{gap:0!important;padding:0!important;border-radius:0!important;background:transparent!important;border:none!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
-.btq-mob-3tab{position:relative;min-height:38px;padding:8px 6px 10px;border-radius:0!important;background:transparent!important;color:rgba(255,255,255,.72)!important;font-size:12px!important;font-weight:600;letter-spacing:.06em;box-shadow:none!important;transition:color 160ms ease}
+.btq-mob-3tab{position:relative;min-height:38px;padding:8px 6px 10px;border-radius:0!important;background:transparent!important;color:#ffffff!important;font-size:12px!important;font-weight:600;letter-spacing:.06em;box-shadow:none!important;transition:color 160ms ease}
 .btq-mob-3tab.is-active{color:#00e5ff!important;font-weight:700;background:transparent!important;box-shadow:none!important}
 .btq-mob-3tab.is-active::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2.5px;background:#00e5ff;box-shadow:0 3px 12px 1px rgba(0,229,255,.45),0 0 5px rgba(0,229,255,.75);pointer-events:none}
 
@@ -6736,6 +6736,11 @@
 /* Keep CODE copy button cleanly inside the green border */
 .btq-mob-code-box .btq-mob-live-code{margin-top:0!important}
 .btq-mob-code-copy{top:10px!important;right:10px!important}
+.btq-mob-code-box{border:1px solid rgba(46,229,157,.42);border-radius:8px;overflow:hidden;background:rgba(255,255,255,.03)}
+.btq-mob-code-hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 8px 5px 10px;border-bottom:1px solid rgba(46,229,157,.2);background:rgba(6,13,18,.75);flex-shrink:0}
+.btq-mob-code-lang{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.65);text-transform:uppercase}
+.btq-mob-code-hdr .btq-mob-code-copy{position:static!important;top:auto!important;right:auto!important;background:transparent!important}
+.btq-mob-code-box .btq-mob-live-code{border:none!important;border-radius:0!important;background:transparent!important;padding:10px!important;flex:1;min-height:0}
 
 .btq-mob-code-box{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .btq-mob-code-copy{position:absolute;top:8px;right:8px;z-index:2;background:rgba(6,13,18,.88)!important}
@@ -9589,7 +9594,10 @@
               <div id="btq-mob-panel-p3" class="btq-mob-panel btq-mob-panel--scroll" role="tabpanel" hidden>
                 <p class="btq-mob-tab-lead">The exact open-source code your browser ran.</p>
                 <div class="btq-mob-code-box">
-                  <button type="button" class="btq-mob-copy-ico btq-mob-code-copy" data-mob-copy="btq-mob-live-code" aria-label="Copy source code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                  <div class="btq-mob-code-hdr">
+                    <span class="btq-mob-code-lang">WOTS+ · Web Crypto</span>
+                    <button type="button" class="btq-mob-copy-ico btq-mob-code-copy" data-mob-copy="btq-mob-live-code" aria-label="Copy source code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                  </div>
                   <pre id="btq-mob-live-code" class="btq-live-code btq-mob-live-code"></pre>
                 </div>
                 <p class="btq-mob-code-foot">Live function executed in your browser<br><a href="https://github.com/bitqoin-cc/bitqoin-site/blob/main/verify-wots.mjs" target="_blank" rel="noopener noreferrer" style="white-space:nowrap;">Offline Verifier on GitHub ↗</a></p>
