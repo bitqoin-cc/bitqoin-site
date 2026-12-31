@@ -6588,7 +6588,7 @@
 <style id="btq-mob-verify-polish-css">
   .btq-ver-lbl-mob { display: none; }
   .btq-ver-mob-meta { display: contents; }
-  .btq-ver-info-btn, .btq-ver-info-pop { display: none; }
+  .btq-ver-info-btn, .btq-ver-info-pop, .btq-ver-btn-ico { display: none; }
   @media (max-width: 767px) {
     .btq-ver-lbl-full { display: none; }
     .btq-ver-lbl-mob { display: inline; }
@@ -6741,26 +6741,59 @@
     #view-verify .btq-ver-panel {
       order: 4;
     }
+    #view-verify .btq-ver-btn-ico {
+      display: inline-block;
+      flex: 0 0 auto;
+      color: #ffffff !important;
+    }
     #view-verify .btq-ver-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
-    #view-verify #btq-ver-run-btn {
+    #view-verify .btq-ver-btn,
+    #view-verify .btq-ver-btn--ghost,
+    #view-verify .btq-ver-link-btn {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px !important;
+      padding: 6px 10px !important;
+      border: none !important;
+      border-radius: 8px !important;
+      background: transparent !important;
+      color: #ffffff !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none !important;
+      transition: background-color 150ms ease, filter 150ms ease;
+    }
+    #view-verify .btq-ver-btn:active,
+    #view-verify .btq-ver-btn:focus-visible,
+    #view-verify .btq-ver-link-btn:active,
+    #view-verify .btq-ver-link-btn:focus-visible {
+      background: rgba(0, 229, 255, 0.14) !important;
+      filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.28));
+    }
+    #view-verify #btq-ver-run-btn,
+    #view-verify #btq-ver-kat-run,
+    #view-verify #btq-ver-tx-run {
       flex: 1 1 100%;
-      min-height: 44px;
-      justify-content: center;
+      min-height: 40px !important;
+      background: rgba(0, 229, 255, 0.09) !important;
+      color: #ffffff !important;
     }
-    #view-verify #btq-ver-file-btn {
+    #view-verify #btq-ver-file-btn,
+    #view-verify #btq-ver-load-local {
       flex: 1 1 45%;
-      min-height: 40px;
-      justify-content: center;
     }
-    #view-verify #btq-ver-load-local,
-    #view-verify #btq-ver-toggle-mode {
-      padding: 8px 4px;
-      font-size: 12.5px;
+    #view-verify #btq-ver-toggle-mode,
+    #view-verify #btq-ver-tx-sample {
+      flex: 1 1 100%;
     }
     #view-verify #btq-ver-tx-raw {
       max-width: 100%;
@@ -9780,17 +9813,17 @@
               </div>
 
               <div class="btq-ver-actions">
-                <button type="button" id="btq-ver-run-btn" class="btq-ver-btn">Verify Proof</button>
-                <button type="button" id="btq-ver-file-btn" class="btq-ver-btn btq-ver-btn--ghost">Load .json</button>
-                <button type="button" id="btq-ver-load-local" class="btq-ver-link-btn">Load Local Proof</button>
+                <button type="button" id="btq-ver-run-btn" class="btq-ver-btn"><svg class="btq-ico btq-ver-btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg><span class="btq-ver-btn-lbl">Verify Proof</span></button>
+                <button type="button" id="btq-ver-file-btn" class="btq-ver-btn btq-ver-btn--ghost"><svg class="btq-ico btq-ver-btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span class="btq-ver-btn-lbl">Load .json</span></button>
+                <button type="button" id="btq-ver-load-local" class="btq-ver-link-btn"><svg class="btq-ico btq-ver-btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line></svg><span class="btq-ver-btn-lbl">Load Local Proof</span></button>
                 <input type="file" id="btq-ver-file-input" accept=".json,application/json" hidden />
-                <button type="button" id="btq-ver-toggle-mode" class="btq-ver-link-btn">Switch to manual fields</button>
+                <button type="button" id="btq-ver-toggle-mode" class="btq-ver-link-btn"><svg class="btq-ico btq-ver-btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg><span class="btq-ver-btn-lbl">Switch to manual fields</span></button>
               </div>
 
               <div id="btq-ver-proof-result" class="btq-ver-result" hidden>
                 <div class="btq-ver-status">
                   <span id="btq-ver-proof-status-text"></span>
-                  <button type="button" id="btq-ver-tamper-btn" class="btq-ver-link-btn" hidden>Tamper 1 char</button>
+                  <button type="button" id="btq-ver-tamper-btn" class="btq-ver-link-btn" hidden><svg class="btq-ico btq-ver-btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span class="btq-ver-btn-lbl">Tamper 1 char</span></button>
                 </div>
                 <div id="btq-ver-proof-kv" class="btq-ver-kv"></div>
               </div>
@@ -9802,7 +9835,7 @@
 
             <div id="btq-ver-panel-kat" class="btq-ver-panel" role="tabpanel" hidden>
               <div class="btq-ver-actions" style="margin-top:0;">
-                <button type="button" id="btq-ver-kat-run" class="btq-ver-btn">Run Test Vectors</button>
+                <button type="button" id="btq-ver-kat-run" class="btq-ver-btn"><svg class="btq-ico btq-ver-btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg><span class="btq-ver-btn-lbl">Run Test Vectors</span></button>
                 <span id="btq-ver-kat-summary" class="btq-ver-badge-offline"></span>
               </div>
               <div id="btq-ver-kat-list" class="btq-ver-kat-list"></div>
@@ -9822,8 +9855,8 @@
                   spellcheck="false"
                 />
                 <div class="btq-ver-actions">
-                  <button type="submit" id="btq-ver-tx-run" class="btq-ver-btn">Verify On-Chain Tx</button>
-                  <button type="button" id="btq-ver-tx-sample" class="btq-ver-link-btn">Load BTQ genesis tx</button>
+                  <button type="submit" id="btq-ver-tx-run" class="btq-ver-btn"><svg class="btq-ico btq-ver-btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span class="btq-ver-btn-lbl">Verify On-Chain Tx</span></button>
+                  <button type="button" id="btq-ver-tx-sample" class="btq-ver-link-btn"><svg class="btq-ico btq-ver-btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg><span class="btq-ver-btn-lbl">Load BTQ genesis tx</span></button>
                 </div>
               </form>
 
@@ -19644,7 +19677,7 @@ var qrcode = function() {
           manualMode = !manualMode;
           modeBundle.hidden = manualMode;
           modeManual.hidden = !manualMode;
-          toggleMode.textContent = manualMode ? "Switch to JSON / #verify link" : "Switch to manual fields";
+          (toggleMode.querySelector(".btq-ver-btn-lbl") || toggleMode).textContent = manualMode ? "Switch to JSON / #verify link" : "Switch to manual fields";
         });
       }
 
@@ -19680,7 +19713,7 @@ var qrcode = function() {
           : "✗ INVALID — Public key fingerprint mismatch (" + res.elapsedMs.toFixed(1) + " ms)";
         if (tamperBtn) {
           tamperBtn.hidden = !allowTamper;
-          tamperBtn.textContent = isTamperedPreview ? "Restore original" : "Tamper 1 char";
+          (tamperBtn.querySelector(".btq-ver-btn-lbl") || tamperBtn).textContent = isTamperedPreview ? "Restore original" : "Tamper 1 char";
         }
         renderKvRows([
           ["Payload", res.payload],
@@ -19756,7 +19789,7 @@ var qrcode = function() {
       if (katRun && katList) {
         katRun.addEventListener("click", async function () {
           katRun.disabled = true;
-          katRun.textContent = "Running…";
+          (katRun.querySelector(".btq-ver-btn-lbl") || katRun).textContent = "Running…";
           var rows = await runVerifierKats();
           katList.textContent = "";
           var passed = 0;
@@ -19782,7 +19815,7 @@ var qrcode = function() {
           });
           if (katSummary) katSummary.textContent = passed + " / " + rows.length + " passed";
           katRun.disabled = false;
-          katRun.textContent = "Re-run Test Vectors";
+          (katRun.querySelector(".btq-ver-btn-lbl") || katRun).textContent = "Re-run Test Vectors";
         });
       }
 
@@ -19861,7 +19894,7 @@ var qrcode = function() {
 
         if (txRunBtn) {
           txRunBtn.disabled = true;
-          txRunBtn.textContent = "Checking…";
+          (txRunBtn.querySelector(".btq-ver-btn-lbl") || txRunBtn).textContent = "Checking…";
         }
         var controller = typeof AbortController === "function" ? new AbortController() : null;
         var timer = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
@@ -19978,7 +20011,7 @@ var qrcode = function() {
           if (timer) clearTimeout(timer);
           if (txRunBtn) {
             txRunBtn.disabled = false;
-            txRunBtn.textContent = "Verify On-Chain Tx";
+            (txRunBtn.querySelector(".btq-ver-btn-lbl") || txRunBtn).textContent = "Verify On-Chain Tx";
           }
         }
       }
@@ -20003,7 +20036,7 @@ var qrcode = function() {
           manualMode = false;
           if (modeBundle) modeBundle.hidden = false;
           if (modeManual) modeManual.hidden = true;
-          toggleMode.textContent = "Switch to manual fields";
+          (toggleMode.querySelector(".btq-ver-btn-lbl") || toggleMode).textContent = "Switch to manual fields";
         }
         if (bundleInput) bundleInput.value = rawStr;
         var parsed = parseProofBundle(rawStr);
