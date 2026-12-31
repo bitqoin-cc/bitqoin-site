@@ -6597,7 +6597,6 @@
     }
     #view-verify .btq-ver-top,
     #view-verify .btq-ver-title,
-    #view-verify .btq-ver-intro,
     #view-verify .btq-ver-sub {
       display: none !important;
     }
@@ -6721,6 +6720,26 @@
     }
     #view-verify .btq-ver-panel[hidden] {
       display: none !important;
+    }
+    /* Place dynamic green intro sentence right below the 3 tabs on mobile */
+    #view-verify .btq-ver-tabs {
+      order: 1;
+      margin-bottom: 4px !important;
+    }
+    #view-verify .btq-ver-intro {
+      order: 2;
+      flex-shrink: 0;
+      margin: 2px 2px 10px !important;
+      font-size: 12.5px !important;
+      line-height: 1.35 !important;
+      color: #2ee59d !important;
+    }
+    #view-verify .btq-ver-info-pop {
+      order: 3;
+      flex-shrink: 0;
+    }
+    #view-verify .btq-ver-panel {
+      order: 4;
     }
     #view-verify .btq-ver-actions {
       display: flex;
