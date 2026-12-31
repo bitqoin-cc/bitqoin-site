@@ -6728,6 +6728,14 @@
 
 /* Desktop-matched green border on CODE box */
 .btq-mob-live-code{border:1px solid rgba(46,229,157,.42)!important}
+/* Bridge Hash -> Key gap when Key summary is taller */
+.btq-mob-step:not(#btq-mob-status-card)::before{bottom:-48px!important}
+/* White icons for all action buttons in DATA & FINGERPRINT */
+.btq-mob-act-btn .btq-ico,.btq-mob-regen-btn .btq-ico{color:#ffffff!important}
+#btq-mob-tamper-btn.is-active .btq-ico{color:#ff4d6d!important}
+/* Keep CODE copy button cleanly inside the green border */
+.btq-mob-code-box .btq-mob-live-code{margin-top:0!important}
+.btq-mob-code-copy{top:10px!important;right:10px!important}
 
 .btq-mob-code-box{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .btq-mob-code-copy{position:absolute;top:8px;right:8px;z-index:2;background:rgba(6,13,18,.88)!important}
@@ -9525,7 +9533,7 @@
 
             <div class="btq-mob-stage">
               <div id="btq-mob-panel-p1" class="btq-mob-panel btq-mob-panel--scroll" role="tabpanel" hidden>
-                <p class="btq-mob-tab-lead">Every piece of data your device just signed and verified.</p>
+                <p class="btq-mob-tab-lead">The data your device just signed and verified.</p>
                 <details class="btq-mob-step">
                   <summary class="btq-mob-step-sum"><span class="btq-mob-hex-ico"><svg class="btq-mob-hex-ico-bg" viewBox="0 0 26 26" aria-hidden="true"><polygon points="13,1.5 23,7.25 23,18.75 13,24.5 3,18.75 3,7.25"/></svg><span class="btq-mob-hex-ico-in"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span></span><span class="btq-mob-step-title">Your quantum-signed payload<span class="btq-mob-step-tag">(WOTS+ Input)</span></span><span class="btq-mob-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                   <div class="btq-mob-step-body"><div class="btq-mob-body-row"><code id="btq-mob-input" class="btq-mob-step-val"></code><button type="button" class="btq-mob-copy-ico" data-mob-copy="btq-mob-input" aria-label="Copy payload"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div>
@@ -9579,12 +9587,12 @@
               </div>
 
               <div id="btq-mob-panel-p3" class="btq-mob-panel btq-mob-panel--scroll" role="tabpanel" hidden>
-                <p class="btq-mob-tab-lead">The exact open-source code your browser just ran.</p>
+                <p class="btq-mob-tab-lead">The exact open-source code your browser ran.</p>
                 <div class="btq-mob-code-box">
                   <button type="button" class="btq-mob-copy-ico btq-mob-code-copy" data-mob-copy="btq-mob-live-code" aria-label="Copy source code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
                   <pre id="btq-mob-live-code" class="btq-live-code btq-mob-live-code"></pre>
                 </div>
-                <p class="btq-mob-code-foot">Live function executed in your browser · <a href="https://github.com/bitqoin-cc/bitqoin-site/blob/main/verify-wots.mjs" target="_blank" rel="noopener noreferrer">Offline Verifier on GitHub ↗</a></p>
+                <p class="btq-mob-code-foot">Live function executed in your browser<br><a href="https://github.com/bitqoin-cc/bitqoin-site/blob/main/verify-wots.mjs" target="_blank" rel="noopener noreferrer" style="white-space:nowrap;">Offline Verifier on GitHub ↗</a></p>
               </div>
             </div>
 
