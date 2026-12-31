@@ -6652,6 +6652,18 @@
       font-size: 11px;
     }
   }
+
+.btq-mob-tab-lead{margin:0 0 2px;font-size:12.5px;font-weight:500;color:#2ee59d;line-height:1.35}
+.btq-mob-proof-shell.is-tampered .btq-mob-tab-lead{color:#ff4d6d}
+.btq-mob-step-sum{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;user-select:none}
+.btq-mob-step-sum::-webkit-details-marker{display:none}
+.btq-mob-chev{color:rgba(255,255,255,.5);font-size:12px;transition:transform 150ms ease;flex-shrink:0}
+.btq-mob-step[open] .btq-mob-chev{transform:rotate(180deg);color:#00e5ff}
+.btq-mob-step-body{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}
+.btq-mob-body-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.btq-mob-copy-ico{width:28px;height:28px;padding:0;border-radius:7px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:rgba(255,255,255,.78);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.btq-mob-copy-ico.is-copied{border-color:#2ee59d;color:#2ee59d}
+#btq-mob-hex-fp polygon.is-selected{stroke:#fff;stroke-width:2.2}
 </style>
 </head>
   <body>
@@ -9459,39 +9471,40 @@
 
             <div class="btq-mob-stage">
               <div id="btq-mob-panel-p1" class="btq-mob-panel btq-mob-panel--scroll" role="tabpanel" hidden>
-                <div class="btq-mob-step">
-                  <div class="btq-mob-step-head"><span class="btq-mob-step-title">Signed payload <span class="btq-mob-step-tag">(WOTS+ Input)</span></span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-input">Copy</button></div>
-                  <code id="btq-mob-input" class="btq-mob-step-val"></code>
-                </div>
-                <div class="btq-mob-step">
-                  <div class="btq-mob-step-head"><span class="btq-mob-step-title">Quantum-safe hash <span class="btq-mob-step-tag">(SHA-256)</span></span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-hash">Copy</button></div>
-                  <code id="btq-mob-hash" class="btq-mob-step-val"></code>
-                </div>
-                <div class="btq-mob-step">
-                  <div class="btq-mob-step-head"><span class="btq-mob-step-title">Key &amp; signature <span class="btq-mob-step-tag">(67 chains · 2,144 B)</span></span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-pk">Copy PK</button></div>
-                  <div class="btq-mob-sub-label">Public key fingerprint (SHA-256)</div>
-                  <code id="btq-mob-pk" class="btq-mob-step-val"></code>
-                  <div class="btq-mob-sub-label" style="margin-top:6px;">WOTS+ signature (preview)</div>
-                  <code id="btq-mob-sig" class="btq-mob-step-val"></code>
-                </div>
-                <div class="btq-mob-step" id="btq-mob-status-card">
-                  <div class="btq-mob-step-head"><span class="btq-mob-step-title"><span id="btq-mob-verify-icon">✓</span> <span id="btq-mob-verify-title">Signature verified</span> <span class="btq-mob-step-tag">(WOTS+ local)</span></span></div>
-                  <div id="btq-mob-badge" class="btq-mob-step-verified"></div>
-                  <div id="btq-mob-device" class="btq-mob-step-meta"></div>
-                </div>
+                <p class="btq-mob-tab-lead">Every piece of data your device just signed and verified.</p>
+                <details class="btq-mob-step">
+                  <summary class="btq-mob-step-sum"><span class="btq-mob-step-title">Your quantum-signed payload <span class="btq-mob-step-tag">(WOTS+ Input)</span></span><span class="btq-mob-chev" aria-hidden="true">▾</span></summary>
+                  <div class="btq-mob-step-body"><div class="btq-mob-body-row"><code id="btq-mob-input" class="btq-mob-step-val"></code><button type="button" class="btq-mob-copy-ico" data-mob-copy="btq-mob-input" aria-label="Copy payload"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div>
+                </details>
+                <details class="btq-mob-step">
+                  <summary class="btq-mob-step-sum"><span class="btq-mob-step-title">Your quantum-safe hash <span class="btq-mob-step-tag">(SHA-256 · Message digest)</span></span><span class="btq-mob-chev" aria-hidden="true">▾</span></summary>
+                  <div class="btq-mob-step-body"><div class="btq-mob-body-row"><code id="btq-mob-hash" class="btq-mob-step-val"></code><button type="button" class="btq-mob-copy-ico" data-mob-copy="btq-mob-hash" aria-label="Copy hash"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div>
+                </details>
+                <details class="btq-mob-step">
+                  <summary class="btq-mob-step-sum"><span class="btq-mob-step-title">Your quantum-safe key &amp; signature <span class="btq-mob-step-tag">(WOTS+ · 67 chains · 2,144 B)</span></span><span class="btq-mob-chev" aria-hidden="true">▾</span></summary>
+                  <div class="btq-mob-step-body">
+                    <div class="btq-mob-sub-label">Public key fingerprint (SHA-256)</div>
+                    <div class="btq-mob-body-row"><code id="btq-mob-pk" class="btq-mob-step-val"></code><button type="button" class="btq-mob-copy-ico" data-mob-copy="btq-mob-pk" aria-label="Copy public key"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div>
+                    <div class="btq-mob-sub-label" style="margin-top:8px;">WOTS+ signature (preview)</div>
+                    <div class="btq-mob-body-row"><code id="btq-mob-sig" class="btq-mob-step-val"></code><button type="button" class="btq-mob-copy-ico" data-mob-copy="btq-mob-sig" aria-label="Copy signature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div>
+                  </div>
+                </details>
+                <details class="btq-mob-step" id="btq-mob-status-card" open>
+                  <summary class="btq-mob-step-sum"><span class="btq-mob-step-title"><span id="btq-mob-verify-icon">✓</span> <span id="btq-mob-verify-title">Your quantum-safe signature verified</span> <span class="btq-mob-step-tag">(WOTS+ local)</span></span><span class="btq-mob-chev" aria-hidden="true">▾</span></summary>
+                  <div class="btq-mob-step-body"><div id="btq-mob-badge" class="btq-mob-step-verified"></div><div id="btq-mob-device" class="btq-mob-step-meta"></div></div>
+                </details>
               </div>
 
               <div id="btq-mob-panel-p2" class="btq-mob-panel btq-mob-panel--center" role="tabpanel">
-                <p id="btq-mob-proof-lead" class="btq-mob-proof-lead">Verified real quantum-safe signature locally.</p>
-                <p class="btq-mob-hex-hint">Tap any tile to pinpoint its hash digit.</p>
+                <p id="btq-mob-proof-lead" class="btq-mob-tab-lead">Click any tile to pinpoint its hash digit.</p>
                 <svg id="btq-mob-hex-fp" class="btq-mob-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-label="Visual Hash Fingerprint"></svg>
                 <div id="btq-mob-hex-readout" class="btq-mob-hex-readout" aria-live="polite">Drawn from your hash. Each proof looks different.</div>
               </div>
 
               <div id="btq-mob-panel-p3" class="btq-mob-panel btq-mob-panel--scroll" role="tabpanel" hidden>
-                <div class="btq-mob-code-head"><span class="btq-mob-code-cap">Live function executed in your browser</span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-live-code">Copy</button></div>
+                <div class="btq-mob-code-head"><p class="btq-mob-tab-lead" style="margin:0;">The exact open-source code your browser just ran.</p><button type="button" class="btq-mob-copy-ico" data-mob-copy="btq-mob-live-code" aria-label="Copy source code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div>
                 <pre id="btq-mob-live-code" class="btq-live-code btq-mob-live-code"></pre>
-                <p class="btq-mob-code-foot">Verify offline: <a href="https://github.com/bitqoin-cc/bitqoin-site/blob/main/verify-wots.mjs" target="_blank" rel="noopener noreferrer">Offline Verifier on GitHub ↗</a></p>
+                <p class="btq-mob-code-foot">Live function executed in your browser · <a href="https://github.com/bitqoin-cc/bitqoin-site/blob/main/verify-wots.mjs" target="_blank" rel="noopener noreferrer">Offline Verifier on GitHub ↗</a></p>
               </div>
             </div>
 
@@ -18823,7 +18836,7 @@ var qrcode = function() {
           var hHex = res.msgHashHex || res.hashHex || "";
           activeMobHash = hHex;
           shell.classList.remove("is-tampered");
-          if (leadEl) leadEl.textContent = "Verified real quantum-safe signature locally.";
+          if (leadEl) leadEl.textContent = "Click any tile to pinpoint its hash digit.";
           if (inputEl) inputEl.textContent = res.inputStr;
           if (hashEl) hashEl.textContent = hHex;
           if (pkEl) pkEl.textContent = res.pkFingerprint;
@@ -18861,21 +18874,36 @@ var qrcode = function() {
         });
 
         hexSvg.addEventListener("click", function (ev) {
-          var tile = ev.target && ev.target.closest ? ev.target.closest("[data-hex-idx]") : null;
-          if (!tile || !activeMobHash) return;
-          var idx = parseInt(tile.getAttribute("data-hex-idx"), 10);
-          if (hexReadout) hexReadout.textContent = "Tile #" + (idx + 1) + " → SHA-256 [" + idx + "] = 0x" + (activeMobHash.charAt(idx) || "?").toUpperCase();
+          var poly = ev.target && ev.target.closest ? ev.target.closest("polygon[data-nibble-idx]") : null;
+          if (!poly || !activeMobHash) return;
+          var cIdx = parseInt(poly.getAttribute("data-nibble-idx"), 10);
+          var tNum = poly.getAttribute("data-tile-num") || "";
+          var hChar = poly.getAttribute("data-hex-char") || "";
+          if (poly.classList.contains("is-selected")) {
+            if (hexReadout) hexReadout.textContent = "Tile #" + tNum + " → Hash digit #" + tNum + ": 0x" + hChar;
+            if (hashEl && !isNaN(cIdx) && cIdx >= 0 && cIdx < activeMobHash.length) {
+              hashEl.textContent = "";
+              hashEl.appendChild(document.createTextNode(activeMobHash.slice(0, cIdx)));
+              var hl = document.createElement("span");
+              hl.className = "btq-hash-hl";
+              hl.textContent = activeMobHash.charAt(cIdx);
+              hashEl.appendChild(hl);
+              hashEl.appendChild(document.createTextNode(activeMobHash.slice(cIdx + 1)));
+            }
+          } else {
+            if (hexReadout) hexReadout.textContent = "Drawn from your hash. Each proof looks different.";
+            if (hashEl) hashEl.textContent = activeMobHash;
+          }
         });
 
-        shell.querySelectorAll(".btq-mob-copy-btn[data-mob-copy]").forEach(function (btn) {
+        shell.querySelectorAll(".btq-mob-copy-ico[data-mob-copy]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             var target = document.getElementById(btn.getAttribute("data-mob-copy"));
             var txt = target ? target.textContent : "";
             if (!txt || !navigator.clipboard || !navigator.clipboard.writeText) return;
             navigator.clipboard.writeText(txt).then(function () {
-              var orig = btn.textContent;
-              btn.textContent = "Copied ✓";
-              setTimeout(function () { btn.textContent = orig; }, 1300);
+              btn.classList.add("is-copied");
+              setTimeout(function () { btn.classList.remove("is-copied"); }, 1200);
             });
           });
         });
