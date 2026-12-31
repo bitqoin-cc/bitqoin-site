@@ -6828,7 +6828,7 @@
                             </span>
                             <div class="btq-desk-step-body">
                               <div class="btq-desk-step-head">
-                                <div class="btq-desk-step-title"><span id="btq-desk-verify-title">Your quantum-safe signature verified</span> <button type="button" class="btq-lp-jargon btq-jargon-link" onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;">(WOTS+ demo)</button></div>
+                                <div class="btq-desk-step-title"><span id="btq-desk-verify-title">Your quantum-safe signature verified</span> <button type="button" class="btq-lp-jargon btq-jargon-link" onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;">(WOTS+ local)</button></div>
                                 <button type="button" class="btq-lp-copy btq-desk-inline-copy btq-icon-copy-btn" data-copy-target="btq-desk-verify-copy-wrap" aria-label="Copy verification details" title="Copy verification details"><svg class="btq-ico btq-ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="btq-ico btq-ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
                               </div>
                               <div id="btq-desk-verify-copy-wrap">
@@ -9171,11 +9171,11 @@
           <div class="btq-ver-shell">
             <div class="btq-ver-top">
               <button type="button" id="btq-ver-back-btn" class="btq-ver-back">← Back to Home</button>
-              <span id="btq-ver-net-state" class="btq-ver-badge-offline">0 bytes sent · local WebCrypto</span>
             </div>
 
             <h1 class="btq-ver-title">Quantum Check</h1>
             <p class="btq-ver-intro">Double-check any BitQoin proof yourself—100% locally on your device.</p>
+            <span id="btq-ver-net-state" class="btq-ver-badge-offline">0 bytes sent · local WebCrypto</span>
             <p class="btq-ver-sub">
               Independently re-verify a shared WOTS+ proof receipt or link, run deterministic cryptographic test vectors, or inspect mainnet transactions. Everything runs locally in your browser.
             </p>
@@ -13975,9 +13975,11 @@
   }
 
   .btq-ver-badge-offline {
+    display: block;
+    margin: 0 0 10px;
     font-size: 11.5px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    color: rgba(46, 229, 157, 0.9);
+    color: #ffffff;
     letter-spacing: 0.02em;
   }
 
@@ -14475,7 +14477,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 14px;
   }
 
   .btq-desk-reverify-icon {
@@ -14807,8 +14809,8 @@
   .btq-desk-main-tab.is-active::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
+    left: 26px;
+    right: 26px;
     bottom: -1px;
     height: 2.5px;
     background: #00e5ff;
@@ -17766,7 +17768,7 @@ var qrcode = function() {
         );
         var jargonEl = document.createElement("span");
         jargonEl.className = "btq-lp-jargon";
-        jargonEl.textContent = "(WOTS+ demo)";
+        jargonEl.textContent = "(WOTS+ local)";
         badgeEl.appendChild(jargonEl);
       } else {
         badgeEl.textContent = "Verification failed";
