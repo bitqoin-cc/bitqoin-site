@@ -6539,48 +6539,51 @@
   }
 </style>
 <style id="btq-mob-proof-css">
-#view-proof{color:rgba(255,255,255,.92)}
-.btq-mob-proof-shell{width:100%;max-width:520px;margin:0 auto;padding:6px 4px 48px;display:flex;flex-direction:column;gap:16px}
-.btq-mob-proof-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.btq-mob-proof-pill{padding:3px 9px;border-radius:999px;border:1px solid rgba(0,229,255,.24);background:rgba(0,229,255,.06);font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:rgba(255,255,255,.85)}
-.btq-mob-proof-head{text-align:center}
-.btq-mob-proof-title{margin:0 0 6px;font-size:20px;font-weight:700;letter-spacing:-.02em;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btq-mob-proof-title .btq-ico{color:#00e5ff;flex-shrink:0}
-.btq-mob-proof-lead{margin:0 0 4px;font-size:13.5px;font-weight:500;color:#2ee59d;line-height:1.4}
-.btq-mob-proof-shell.is-tampered .btq-mob-proof-lead,.btq-mob-proof-shell.is-tampered .btq-mob-step-verified{color:#ff4d6d}
-.btq-mob-proof-sub{margin:0;font-size:12px;color:rgba(255,255,255,.58)}
-.btq-mob-proof-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.02)}
-.btq-mob-hex-hint{margin:0;font-size:11.5px;color:rgba(255,255,255,.56)}
-.btq-mob-hex-fp{display:block;width:216px;height:184px;max-width:100%;cursor:pointer;touch-action:manipulation}
-.btq-mob-hex-readout{min-height:18px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:rgba(255,255,255,.72);text-align:center}
-.btq-mob-act-grid{width:100%;max-width:296px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
-.btq-mob-act-btn{min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:rgba(255,255,255,.92);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+#view-proof{color:rgba(255,255,255,.92);padding-top:6px!important;padding-bottom:8px!important;overflow:hidden!important}
+.btq-mob-proof-shell{width:100%;max-width:520px;height:calc(100dvh - 148px);max-height:680px;margin:0 auto;padding:0 2px;display:flex;flex-direction:column;gap:10px;position:relative}
+.btq-mob-proof-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.btq-mob-proof-pill{padding:3px 8px;border-radius:999px;border:1px solid rgba(46,229,157,.3);background:rgba(46,229,157,.08);font-size:10.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#2ee59d}
+.btq-mob-proof-shell.is-tampered .btq-mob-proof-pill{border-color:rgba(255,77,109,.45);background:rgba(255,77,109,.12);color:#ff4d6d}
+.btq-mob-tools-btn{height:32px;padding:0 10px;border-radius:9px;border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.1);color:#00e5ff;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.btq-mob-tools-menu{position:absolute;top:40px;left:0;right:0;z-index:20;padding:12px;border-radius:14px;border:1px solid rgba(0,229,255,.35);background:rgba(6,13,18,.97);box-shadow:0 14px 36px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:10px}
+.btq-mob-tools-menu[hidden]{display:none}
+.btq-mob-act-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btq-mob-act-btn{min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:rgba(255,255,255,.94);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
 .btq-mob-act-btn .btq-ico,.btq-mob-regen-btn .btq-ico{color:#00e5ff}
-.btq-mob-act-btn--accent{border-color:rgba(0,229,255,.36);background:rgba(0,229,255,.09)}
+.btq-mob-act-btn--accent{border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.12)}
 .btq-mob-act-btn--full{grid-column:1/-1}
-.btq-mob-act-btn:active{transform:scale(.98);border-color:rgba(0,229,255,.65)}
-.btq-mob-custom-form{width:100%;max-width:296px;display:flex;gap:6px}
-.btq-mob-custom-input{flex:1;min-width:0;height:38px;padding:0 10px;border-radius:8px;border:1px solid rgba(0,229,255,.32);background:rgba(0,0,0,.45);color:#fff;font-size:13px}
+.btq-mob-custom-form{display:flex;gap:6px}
+.btq-mob-custom-input{flex:1;min-width:0;height:38px;padding:0 10px;border-radius:8px;border:1px solid rgba(0,229,255,.35);background:rgba(0,0,0,.5);color:#fff;font-size:13px}
 .btq-mob-custom-submit{height:38px;padding:0 14px;border-radius:8px;border:1px solid rgba(0,229,255,.5);background:rgba(0,229,255,.16);color:#00e5ff;font-size:12.5px;font-weight:600;cursor:pointer}
-.btq-mob-regen-btn{width:100%;max-width:296px;min-height:44px;margin-top:2px;border-radius:12px;border:1px solid rgba(0,229,255,.45);background:linear-gradient(180deg,rgba(0,229,255,.14) 0%,rgba(0,229,255,.05) 100%);color:#fff;font-size:13px;font-weight:600;letter-spacing:.03em;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
-.btq-mob-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
-.btq-mob-detail-tab{min-height:38px;border:none;border-radius:9px;background:transparent;color:rgba(255,255,255,.65);font-size:12.5px;font-weight:600;cursor:pointer}
-.btq-mob-detail-tab.is-active{background:rgba(0,229,255,.14);color:#00e5ff;box-shadow:inset 0 0 0 1px rgba(0,229,255,.32)}
-.btq-mob-detail-panel{display:flex;flex-direction:column;gap:12px}
-.btq-mob-step{padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025)}
-.btq-mob-step-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
-.btq-mob-step-title{font-size:13px;font-weight:600;color:#fff;line-height:1.35}
-.btq-mob-step-tag{color:#00e5ff;font-weight:500;font-size:11.5px}
-.btq-mob-sub-label{font-size:11px;color:rgba(255,255,255,.55);margin-bottom:3px}
-.btq-mob-step-val{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.86);word-break:break-all}
-.btq-mob-step-verified{font-size:12.5px;font-weight:600;color:#2ee59d;margin-bottom:4px}
-.btq-mob-step-meta{font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:rgba(255,255,255,.62)}
-.btq-mob-copy-btn{padding:4px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(255,255,255,.8);font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0}
-.btq-mob-code-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.btq-mob-code-cap{font-size:12px;color:rgba(255,255,255,.65)}
-.btq-mob-live-code{margin:0;max-height:300px;overflow:auto;font-size:11px;line-height:1.45}
-.btq-mob-code-foot{margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.65)}
+.btq-mob-3tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.btq-mob-3tab{min-height:36px;border:none;border-radius:8px;background:transparent;color:rgba(255,255,255,.65);font-size:12.5px;font-weight:600;cursor:pointer}
+.btq-mob-3tab.is-active{background:rgba(0,229,255,.14);color:#00e5ff;box-shadow:inset 0 0 0 1px rgba(0,229,255,.35)}
+.btq-mob-stage{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.02);overflow:hidden}
+.btq-mob-panel{flex:1;min-height:0;padding:12px}
+.btq-mob-panel[hidden]{display:none}
+.btq-mob-panel--center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btq-mob-panel--scroll{display:flex;flex-direction:column;gap:10px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.btq-mob-proof-lead{margin:0;font-size:13px;font-weight:500;color:#2ee59d}
+.btq-mob-proof-shell.is-tampered .btq-mob-proof-lead,.btq-mob-proof-shell.is-tampered .btq-mob-step-verified{color:#ff4d6d}
+.btq-mob-hex-hint{margin:0;font-size:11.5px;color:rgba(255,255,255,.55)}
+.btq-mob-hex-fp{display:block;width:230px;height:196px;max-width:100%;cursor:pointer;touch-action:manipulation}
+.btq-mob-hex-readout{min-height:18px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:rgba(255,255,255,.72)}
+.btq-mob-step{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
+.btq-mob-step-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px}
+.btq-mob-step-title{font-size:12.5px;font-weight:600;color:#fff;line-height:1.3}
+.btq-mob-step-tag{color:#00e5ff;font-weight:500;font-size:11px}
+.btq-mob-sub-label{font-size:10.5px;color:rgba(255,255,255,.55);margin-bottom:2px}
+.btq-mob-step-val{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;line-height:1.4;color:rgba(255,255,255,.86);word-break:break-all}
+.btq-mob-step-verified{font-size:12px;font-weight:600;color:#2ee59d;margin-bottom:3px}
+.btq-mob-step-meta{font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:rgba(255,255,255,.62)}
+.btq-mob-copy-btn{padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(255,255,255,.82);font-size:10.5px;font-weight:600;cursor:pointer;flex-shrink:0}
+.btq-mob-code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.btq-mob-code-cap{font-size:11.5px;color:rgba(255,255,255,.65)}
+.btq-mob-live-code{margin:0;flex:1;min-height:0;overflow:auto;font-size:10.5px;line-height:1.4}
+.btq-mob-code-foot{margin:0;font-size:11.5px;color:rgba(255,255,255,.65);flex-shrink:0}
 .btq-mob-code-foot a{color:#00e5ff;text-decoration:none}
+.btq-mob-proof-foot{flex-shrink:0}
+.btq-mob-regen-btn{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(0,229,255,.45);background:linear-gradient(180deg,rgba(0,229,255,.14) 0%,rgba(0,229,255,.05) 100%);color:#fff;font-size:13px;font-weight:600;letter-spacing:.03em;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 </style>
 <style id="btq-mob-verify-polish-css">
   @media (max-width: 767px) {
@@ -9436,20 +9439,14 @@
           <div class="btq-mob-proof-shell" id="btq-mob-proof-shell">
             <div class="btq-mob-proof-top">
               <button type="button" class="btq-ver-back" onclick="showView('view-quantum')">← Quantum</button>
-              <span class="btq-mob-proof-pill">0 bytes sent · local</span>
+              <span class="btq-mob-proof-pill" id="btq-mob-proof-pill">✓ 0 bytes sent</span>
+              <button type="button" id="btq-mob-tools-btn" class="btq-mob-tools-btn" aria-expanded="false" aria-controls="btq-mob-tools-menu" aria-label="Proof actions">
+                <svg class="btq-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                <span>Actions</span>
+              </button>
             </div>
-            <header class="btq-mob-proof-head">
-              <h1 class="btq-mob-proof-title">
-                <svg class="btq-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-                <span>Proof of Quantum Resistance</span>
-              </h1>
-              <p id="btq-mob-proof-lead" class="btq-mob-proof-lead">Your device just created and verified a real quantum-safe signature.</p>
-              <p class="btq-mob-proof-sub">Optional: turn off Wi-Fi or enable Airplane Mode and regenerate.</p>
-            </header>
-            <div class="btq-mob-proof-hero">
-              <p class="btq-mob-hex-hint">Tap any tile to pinpoint its hash digit.</p>
-              <svg id="btq-mob-hex-fp" class="btq-mob-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-label="Visual Hash Fingerprint"></svg>
-              <div id="btq-mob-hex-readout" class="btq-mob-hex-readout" aria-live="polite">Drawn from your hash. Each proof looks different.</div>
+
+            <div id="btq-mob-tools-menu" class="btq-mob-tools-menu" hidden>
               <div class="btq-mob-act-grid">
                 <button type="button" id="btq-mob-custom-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>Custom</span></button>
                 <button type="button" id="btq-mob-tamper-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>Tamper</span></button>
@@ -9461,38 +9458,57 @@
                 <input type="text" id="btq-mob-custom-input" class="btq-mob-custom-input" maxlength="120" placeholder="Type any message to sign locally..." autocomplete="off" />
                 <button type="submit" class="btq-mob-custom-submit">Sign</button>
               </form>
-              <button type="button" id="btq-mob-reverify-btn" class="btq-mob-regen-btn"><svg class="btq-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Regenerate Proof</span></button>
             </div>
-            <div class="btq-mob-detail-tabs" role="tablist" aria-label="Proof Details">
-              <button type="button" class="btq-mob-detail-tab is-active" role="tab" aria-selected="true" data-mob-proof-tab="data">Cryptographic Data</button>
-              <button type="button" class="btq-mob-detail-tab" role="tab" aria-selected="false" data-mob-proof-tab="code">Executable Code</button>
+
+            <div class="btq-mob-3tabs" role="tablist" aria-label="Proof Views">
+              <button type="button" class="btq-mob-3tab" role="tab" aria-selected="false" data-mob-ptab="p1">Proof 1</button>
+              <button type="button" class="btq-mob-3tab is-active" role="tab" aria-selected="true" data-mob-ptab="p2">Proof 2</button>
+              <button type="button" class="btq-mob-3tab" role="tab" aria-selected="false" data-mob-ptab="p3">Proof 3</button>
             </div>
-            <div id="btq-mob-panel-data" class="btq-mob-detail-panel" role="tabpanel">
-              <div class="btq-mob-step">
-                <div class="btq-mob-step-head"><span class="btq-mob-step-title">Your quantum-signed payload <span class="btq-mob-step-tag">(WOTS+ Input)</span></span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-input">Copy</button></div>
-                <code id="btq-mob-input" class="btq-mob-step-val"></code>
+
+            <div class="btq-mob-stage">
+              <div id="btq-mob-panel-p1" class="btq-mob-panel btq-mob-panel--scroll" role="tabpanel" hidden>
+                <div class="btq-mob-step">
+                  <div class="btq-mob-step-head"><span class="btq-mob-step-title">Signed payload <span class="btq-mob-step-tag">(WOTS+ Input)</span></span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-input">Copy</button></div>
+                  <code id="btq-mob-input" class="btq-mob-step-val"></code>
+                </div>
+                <div class="btq-mob-step">
+                  <div class="btq-mob-step-head"><span class="btq-mob-step-title">Quantum-safe hash <span class="btq-mob-step-tag">(SHA-256)</span></span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-hash">Copy</button></div>
+                  <code id="btq-mob-hash" class="btq-mob-step-val"></code>
+                </div>
+                <div class="btq-mob-step">
+                  <div class="btq-mob-step-head"><span class="btq-mob-step-title">Key &amp; signature <span class="btq-mob-step-tag">(67 chains · 2,144 B)</span></span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-pk">Copy PK</button></div>
+                  <div class="btq-mob-sub-label">Public key fingerprint (SHA-256)</div>
+                  <code id="btq-mob-pk" class="btq-mob-step-val"></code>
+                  <div class="btq-mob-sub-label" style="margin-top:6px;">WOTS+ signature (preview)</div>
+                  <code id="btq-mob-sig" class="btq-mob-step-val"></code>
+                </div>
+                <div class="btq-mob-step" id="btq-mob-status-card">
+                  <div class="btq-mob-step-head"><span class="btq-mob-step-title"><span id="btq-mob-verify-icon">✓</span> <span id="btq-mob-verify-title">Signature verified</span> <span class="btq-mob-step-tag">(WOTS+ local)</span></span></div>
+                  <div id="btq-mob-badge" class="btq-mob-step-verified"></div>
+                  <div id="btq-mob-device" class="btq-mob-step-meta"></div>
+                </div>
               </div>
-              <div class="btq-mob-step">
-                <div class="btq-mob-step-head"><span class="btq-mob-step-title">Your quantum-safe hash <span class="btq-mob-step-tag">(SHA-256 · Message digest)</span></span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-hash">Copy</button></div>
-                <code id="btq-mob-hash" class="btq-mob-step-val"></code>
+
+              <div id="btq-mob-panel-p2" class="btq-mob-panel btq-mob-panel--center" role="tabpanel">
+                <p id="btq-mob-proof-lead" class="btq-mob-proof-lead">Verified real quantum-safe signature locally.</p>
+                <p class="btq-mob-hex-hint">Tap any tile to pinpoint its hash digit.</p>
+                <svg id="btq-mob-hex-fp" class="btq-mob-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-label="Visual Hash Fingerprint"></svg>
+                <div id="btq-mob-hex-readout" class="btq-mob-hex-readout" aria-live="polite">Drawn from your hash. Each proof looks different.</div>
               </div>
-              <div class="btq-mob-step">
-                <div class="btq-mob-step-head"><span class="btq-mob-step-title">Your quantum-safe key &amp; signature <span class="btq-mob-step-tag">(WOTS+ · 67 chains · 2,144 B)</span></span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-pk">Copy PK</button></div>
-                <div class="btq-mob-sub-label">Public key fingerprint (SHA-256)</div>
-                <code id="btq-mob-pk" class="btq-mob-step-val"></code>
-                <div class="btq-mob-sub-label" style="margin-top:8px;">WOTS+ signature (preview)</div>
-                <code id="btq-mob-sig" class="btq-mob-step-val"></code>
-              </div>
-              <div class="btq-mob-step" id="btq-mob-status-card">
-                <div class="btq-mob-step-head"><span class="btq-mob-step-title"><span id="btq-mob-verify-icon">✓</span> <span id="btq-mob-verify-title">Your quantum-safe signature verified</span> <span class="btq-mob-step-tag">(WOTS+ local)</span></span></div>
-                <div id="btq-mob-badge" class="btq-mob-step-verified"></div>
-                <div id="btq-mob-device" class="btq-mob-step-meta"></div>
+
+              <div id="btq-mob-panel-p3" class="btq-mob-panel btq-mob-panel--scroll" role="tabpanel" hidden>
+                <div class="btq-mob-code-head"><span class="btq-mob-code-cap">Live function executed in your browser</span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-live-code">Copy</button></div>
+                <pre id="btq-mob-live-code" class="btq-live-code btq-mob-live-code"></pre>
+                <p class="btq-mob-code-foot">Verify offline: <a href="https://github.com/bitqoin-cc/bitqoin-site/blob/main/verify-wots.mjs" target="_blank" rel="noopener noreferrer">Offline Verifier on GitHub ↗</a></p>
               </div>
             </div>
-            <div id="btq-mob-panel-code" class="btq-mob-detail-panel" role="tabpanel" hidden>
-              <div class="btq-mob-code-head"><span class="btq-mob-code-cap">Live function executed in your browser</span><button type="button" class="btq-mob-copy-btn" data-mob-copy="btq-mob-live-code">Copy</button></div>
-              <pre id="btq-mob-live-code" class="btq-live-code btq-mob-live-code"></pre>
-              <p class="btq-mob-code-foot">Verify independently offline: <a href="https://github.com/bitqoin-cc/bitqoin-site/blob/main/verify-wots.mjs" target="_blank" rel="noopener noreferrer">Offline Verifier on GitHub ↗</a></p>
+
+            <div class="btq-mob-proof-foot">
+              <button type="button" id="btq-mob-reverify-btn" class="btq-mob-regen-btn">
+                <svg class="btq-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                <span>Regenerate Proof</span>
+              </button>
             </div>
           </div>
         </section>
@@ -18761,6 +18777,7 @@ var qrcode = function() {
         var shell = document.getElementById("btq-mob-proof-shell");
         var hexSvg = document.getElementById("btq-mob-hex-fp");
         var hexReadout = document.getElementById("btq-mob-hex-readout");
+        var pillEl = document.getElementById("btq-mob-proof-pill");
         var leadEl = document.getElementById("btq-mob-proof-lead");
         var inputEl = document.getElementById("btq-mob-input");
         var hashEl = document.getElementById("btq-mob-hash");
@@ -18771,6 +18788,8 @@ var qrcode = function() {
         var badgeEl = document.getElementById("btq-mob-badge");
         var deviceEl = document.getElementById("btq-mob-device");
         var codeEl = document.getElementById("btq-mob-live-code");
+        var toolsBtn = document.getElementById("btq-mob-tools-btn");
+        var toolsMenu = document.getElementById("btq-mob-tools-menu");
         var customBtn = document.getElementById("btq-mob-custom-btn");
         var customForm = document.getElementById("btq-mob-custom-form");
         var customInput = document.getElementById("btq-mob-custom-input");
@@ -18779,13 +18798,29 @@ var qrcode = function() {
         var qrBtn = document.getElementById("btq-mob-qr-btn");
         var saveBtn = document.getElementById("btq-mob-save-json");
         var regenBtn = document.getElementById("btq-mob-reverify-btn");
-        var detailTabs = document.querySelectorAll(".btq-mob-detail-tab[data-mob-proof-tab]");
-        var panelData = document.getElementById("btq-mob-panel-data");
-        var panelCode = document.getElementById("btq-mob-panel-code");
+        var tabs = document.querySelectorAll(".btq-mob-3tab[data-mob-ptab]");
+        var panels = {
+          p1: document.getElementById("btq-mob-panel-p1"),
+          p2: document.getElementById("btq-mob-panel-p2"),
+          p3: document.getElementById("btq-mob-panel-p3")
+        };
         if (!shell || !hexSvg) return;
 
         var lastMobProof = null, isMobTampered = false, activeMobPayload = "", activeMobHash = "";
         if (codeEl) codeEl.textContent = computeWotsProof.toString();
+
+        function closeTools() {
+          if (toolsMenu) toolsMenu.hidden = true;
+          if (toolsBtn) toolsBtn.setAttribute("aria-expanded", "false");
+        }
+
+        if (toolsBtn && toolsMenu) {
+          toolsBtn.addEventListener("click", function () {
+            var opening = toolsMenu.hidden;
+            toolsMenu.hidden = !opening;
+            toolsBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+          });
+        }
 
         function renderMobProof(res) {
           if (!res || res.unsupported) {
@@ -18798,37 +18833,49 @@ var qrcode = function() {
           activeMobPayload = res.inputStr;
           activeMobHash = res.hashHex;
           shell.classList.remove("is-tampered");
-          if (leadEl) leadEl.textContent = "Your device just created and verified a real quantum-safe signature.";
+          if (pillEl) pillEl.textContent = "✓ 0 bytes sent";
+          if (leadEl) leadEl.textContent = "Verified real quantum-safe signature locally.";
           if (inputEl) inputEl.textContent = res.inputStr;
           if (hashEl) hashEl.textContent = res.hashHex;
           if (pkEl) pkEl.textContent = res.pkFingerprint;
           if (sigEl) sigEl.textContent = res.sigHex.slice(0, 32) + "…" + res.sigHex.slice(-16);
           if (iconEl) iconEl.textContent = "✓";
-          if (titleEl) titleEl.textContent = "Your quantum-safe signature verified";
+          if (titleEl) titleEl.textContent = "Signature verified";
           if (badgeEl) badgeEl.textContent = "Verified on your device · " + res.elapsedMs + " ms · 0 bytes sent";
           if (deviceEl) deviceEl.textContent = "WOTS+ · w=16 · SHA-256 · 67 chains · " + res.localTime;
           if (hexReadout) hexReadout.textContent = "Drawn from your hash. Each proof looks different.";
           renderDeskHexFingerprint(hexSvg, res.hashHex, false);
         }
 
-        hexSvg.addEventListener("click", function (ev) {
-          var tile = ev.target && ev.target.closest ? ev.target.closest("[data-hex-idx]") : null;
-          if (!tile || !activeMobHash) return;
-          var idx = parseInt(tile.getAttribute("data-hex-idx"), 10);
-          if (hexReadout) hexReadout.textContent = "Tile #" + (idx + 1) + " → SHA-256 nibble [" + idx + "] = 0x" + (activeMobHash.charAt(idx) || "?").toUpperCase();
-        });
+        async function ensureMobProof() {
+          if (lastMobProof) return;
+          if (window.__btqLastProof && !window.__btqLastProof.unsupported) {
+            renderMobProof(window.__btqLastProof);
+          } else {
+            renderMobProof(await computeWotsProof());
+          }
+        }
 
-        detailTabs.forEach(function (btn) {
+        tabs.forEach(function (btn) {
           btn.addEventListener("click", function () {
-            var target = btn.getAttribute("data-mob-proof-tab");
-            detailTabs.forEach(function (b) {
+            var t = btn.getAttribute("data-mob-ptab");
+            tabs.forEach(function (b) {
               var on = b === btn;
               b.classList.toggle("is-active", on);
               b.setAttribute("aria-selected", on ? "true" : "false");
             });
-            if (panelData) panelData.hidden = target !== "data";
-            if (panelCode) panelCode.hidden = target !== "code";
+            Object.keys(panels).forEach(function (k) {
+              if (panels[k]) panels[k].hidden = k !== t;
+            });
+            closeTools();
           });
+        });
+
+        hexSvg.addEventListener("click", function (ev) {
+          var tile = ev.target && ev.target.closest ? ev.target.closest("[data-hex-idx]") : null;
+          if (!tile || !activeMobHash) return;
+          var idx = parseInt(tile.getAttribute("data-hex-idx"), 10);
+          if (hexReadout) hexReadout.textContent = "Tile #" + (idx + 1) + " → SHA-256 [" + idx + "] = 0x" + (activeMobHash.charAt(idx) || "?").toUpperCase();
         });
 
         shell.querySelectorAll(".btq-mob-copy-btn[data-mob-copy]").forEach(function (btn) {
@@ -18844,7 +18891,7 @@ var qrcode = function() {
           });
         });
 
-        if (regenBtn) regenBtn.addEventListener("click", async function () { renderMobProof(await computeWotsProof()); });
+        if (regenBtn) regenBtn.addEventListener("click", async function () { closeTools(); renderMobProof(await computeWotsProof()); });
 
         if (customBtn && customForm) {
           customBtn.addEventListener("click", function () {
@@ -18857,31 +18904,37 @@ var qrcode = function() {
             if (!msg) return;
             renderMobProof(await computeWotsProof(msg));
             customForm.hidden = true;
+            closeTools();
           });
         }
 
         if (tamperBtn) {
           tamperBtn.addEventListener("click", async function () {
+            await ensureMobProof();
             if (!lastMobProof || lastMobProof.unsupported) return;
             var orig = lastMobProof.inputStr;
             var tamperedPayload = orig.slice(0, -1) + (orig.slice(-1) === "X" ? "Y" : "X");
             var tamperedHash = toHex(await sha256Bytes(new TextEncoder().encode(tamperedPayload)));
             isMobTampered = true; activeMobPayload = tamperedPayload; activeMobHash = tamperedHash;
             shell.classList.add("is-tampered");
-            if (leadEl) leadEl.textContent = "Tamper detected: 1-character change broke WOTS+ verification.";
+            if (pillEl) pillEl.textContent = "✗ Tampered";
+            if (leadEl) leadEl.textContent = "Tamper detected: 1-char change broke WOTS+.";
             if (inputEl) inputEl.textContent = tamperedPayload;
             if (hashEl) hashEl.textContent = tamperedHash;
             if (iconEl) iconEl.textContent = "✗";
-            if (titleEl) titleEl.textContent = "Signature verification FAILED (tampered)";
-            if (badgeEl) badgeEl.textContent = "✗ Public key mismatch · signature rejected locally";
+            if (titleEl) titleEl.textContent = "Verification FAILED (tampered)";
+            if (badgeEl) badgeEl.textContent = "✗ Public key mismatch · rejected locally";
             if (hexReadout) hexReadout.textContent = "Hash mutated — crystal invalidated.";
             renderDeskHexFingerprint(hexSvg, tamperedHash, true);
+            closeTools();
           });
         }
 
         if (auditBtn) {
-          auditBtn.addEventListener("click", function () {
+          auditBtn.addEventListener("click", async function () {
+            await ensureMobProof();
             if (!lastMobProof || lastMobProof.unsupported) return;
+            closeTools();
             var bundle = JSON.stringify({ p: activeMobPayload || lastMobProof.inputStr, pk: lastMobProof.pkFingerprint, s: lastMobProof.sigHex });
             var b64 = btoa(unescape(encodeURIComponent(bundle))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
             if (window.btqOpenQuantumAudit) window.btqOpenQuantumAudit({ bundleStr: "https://bitqoin.cc/#verify=" + b64 });
@@ -18889,8 +18942,10 @@ var qrcode = function() {
         }
 
         if (saveBtn) {
-          saveBtn.addEventListener("click", function () {
+          saveBtn.addEventListener("click", async function () {
+            await ensureMobProof();
             if (!lastMobProof || lastMobProof.unsupported) return;
+            closeTools();
             var receipt = {
               schema: "bitqoin-wots-proof-v1",
               algorithm: "Simplified WOTS+ (w=16, n=32, SHA-256, 67 chains)",
@@ -18906,7 +18961,9 @@ var qrcode = function() {
 
         if (qrBtn && qrModal && qrCanvas) {
           qrBtn.addEventListener("click", async function () {
+            await ensureMobProof();
             if (!lastMobProof || lastMobProof.unsupported || typeof window.btqQrcode !== "function") return;
+            closeTools();
             var sigBytes = hexToBytes(lastMobProof.sigHex);
             var sigDigest = sigBytes ? toHex(await sha256Bytes(sigBytes)) : "";
             var receiptText = [
@@ -18927,11 +18984,10 @@ var qrcode = function() {
           });
         }
 
-        window.addEventListener("bitqoin:viewchange", async function (ev) {
-          if (ev && ev.detail && ev.detail.viewId === "view-proof" && !lastMobProof) {
-            renderMobProof(await computeWotsProof());
-          }
+        window.addEventListener("bitqoin:viewchange", function (ev) {
+          if (ev && ev.detail && ev.detail.viewId === "view-proof") ensureMobProof();
         });
+        ensureMobProof();
       })();
 
       if (deskBack && deskWrap) {
