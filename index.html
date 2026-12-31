@@ -6544,8 +6544,8 @@
 .btq-mob-proof-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
 .btq-mob-proof-pill{padding:3px 8px;border-radius:999px;border:1px solid rgba(46,229,157,.3);background:rgba(46,229,157,.08);font-size:10.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#2ee59d}
 .btq-mob-proof-shell.is-tampered .btq-mob-proof-pill{border-color:rgba(255,77,109,.45);background:rgba(255,77,109,.12);color:#ff4d6d}
-.btq-mob-tools-btn{height:32px;padding:0 10px;border-radius:9px;border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.1);color:#00e5ff;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
-.btq-mob-tools-menu{position:absolute;top:40px;left:0;right:0;z-index:20;padding:12px;border-radius:14px;border:1px solid rgba(0,229,255,.35);background:rgba(6,13,18,.97);box-shadow:0 14px 36px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:10px}
+.btq-mob-tools-btn{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}.btq-mob-tools-btn .btq-ico{color:#00e5ff}
+.btq-mob-tools-menu{position:absolute;bottom:54px;left:0;right:0;z-index:20;padding:12px;border-radius:14px;border:1px solid rgba(0,229,255,.35);background:rgba(6,13,18,.97);box-shadow:0 14px 36px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:10px}
 .btq-mob-tools-menu[hidden]{display:none}
 .btq-mob-act-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btq-mob-act-btn{min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:rgba(255,255,255,.94);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
@@ -6582,7 +6582,7 @@
 .btq-mob-live-code{margin:0;flex:1;min-height:0;overflow:auto;font-size:10.5px;line-height:1.4}
 .btq-mob-code-foot{margin:0;font-size:11.5px;color:rgba(255,255,255,.65);flex-shrink:0}
 .btq-mob-code-foot a{color:#00e5ff;text-decoration:none}
-.btq-mob-proof-foot{flex-shrink:0}
+.btq-mob-proof-foot{flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btq-mob-regen-btn{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(0,229,255,.45);background:linear-gradient(180deg,rgba(0,229,255,.14) 0%,rgba(0,229,255,.05) 100%);color:#fff;font-size:13px;font-weight:600;letter-spacing:.03em;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 </style>
 <style id="btq-mob-verify-polish-css">
@@ -9437,15 +9437,6 @@
 
         <section id="view-proof" class="view view--doc view--narrow" aria-hidden="true" aria-label="Proof of Quantum Resistance">
           <div class="btq-mob-proof-shell" id="btq-mob-proof-shell">
-            <div class="btq-mob-proof-top">
-              <button type="button" class="btq-ver-back" onclick="showView('view-quantum')">← Quantum</button>
-              <span class="btq-mob-proof-pill" id="btq-mob-proof-pill">✓ 0 bytes sent</span>
-              <button type="button" id="btq-mob-tools-btn" class="btq-mob-tools-btn" aria-expanded="false" aria-controls="btq-mob-tools-menu" aria-label="Proof actions">
-                <svg class="btq-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
-                <span>Actions</span>
-              </button>
-            </div>
-
             <div id="btq-mob-tools-menu" class="btq-mob-tools-menu" hidden>
               <div class="btq-mob-act-grid">
                 <button type="button" id="btq-mob-custom-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>Custom</span></button>
@@ -9461,9 +9452,9 @@
             </div>
 
             <div class="btq-mob-3tabs" role="tablist" aria-label="Proof Views">
-              <button type="button" class="btq-mob-3tab" role="tab" aria-selected="false" data-mob-ptab="p1">Proof 1</button>
-              <button type="button" class="btq-mob-3tab is-active" role="tab" aria-selected="true" data-mob-ptab="p2">Proof 2</button>
-              <button type="button" class="btq-mob-3tab" role="tab" aria-selected="false" data-mob-ptab="p3">Proof 3</button>
+              <button type="button" class="btq-mob-3tab" role="tab" aria-selected="false" data-mob-ptab="p1">DATA</button>
+              <button type="button" class="btq-mob-3tab is-active" role="tab" aria-selected="true" data-mob-ptab="p2">FINGERPRINT</button>
+              <button type="button" class="btq-mob-3tab" role="tab" aria-selected="false" data-mob-ptab="p3">CODE</button>
             </div>
 
             <div class="btq-mob-stage">
@@ -9505,10 +9496,8 @@
             </div>
 
             <div class="btq-mob-proof-foot">
-              <button type="button" id="btq-mob-reverify-btn" class="btq-mob-regen-btn">
-                <svg class="btq-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-                <span>Regenerate Proof</span>
-              </button>
+              <button type="button" id="btq-mob-reverify-btn" class="btq-mob-regen-btn"><svg class="btq-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Regenerate</span></button>
+              <button type="button" id="btq-mob-tools-btn" class="btq-mob-tools-btn" aria-expanded="false" aria-controls="btq-mob-tools-menu" aria-label="Proof actions"><svg class="btq-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg><span>Actions</span></button>
             </div>
           </div>
         </section>
@@ -18831,12 +18820,12 @@ var qrcode = function() {
           window.__btqLastProof = res;
           isMobTampered = false;
           activeMobPayload = res.inputStr;
-          activeMobHash = res.hashHex;
+          var hHex = res.msgHashHex || res.hashHex || "";
+          activeMobHash = hHex;
           shell.classList.remove("is-tampered");
-          if (pillEl) pillEl.textContent = "✓ 0 bytes sent";
           if (leadEl) leadEl.textContent = "Verified real quantum-safe signature locally.";
           if (inputEl) inputEl.textContent = res.inputStr;
-          if (hashEl) hashEl.textContent = res.hashHex;
+          if (hashEl) hashEl.textContent = hHex;
           if (pkEl) pkEl.textContent = res.pkFingerprint;
           if (sigEl) sigEl.textContent = res.sigHex.slice(0, 32) + "…" + res.sigHex.slice(-16);
           if (iconEl) iconEl.textContent = "✓";
@@ -18844,7 +18833,7 @@ var qrcode = function() {
           if (badgeEl) badgeEl.textContent = "Verified on your device · " + res.elapsedMs + " ms · 0 bytes sent";
           if (deviceEl) deviceEl.textContent = "WOTS+ · w=16 · SHA-256 · 67 chains · " + res.localTime;
           if (hexReadout) hexReadout.textContent = "Drawn from your hash. Each proof looks different.";
-          renderDeskHexFingerprint(hexSvg, res.hashHex, false);
+          renderDeskHexFingerprint(hexSvg, hHex, false);
         }
 
         async function ensureMobProof() {
