@@ -6586,44 +6586,109 @@
 .btq-mob-regen-btn{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(0,229,255,.45);background:linear-gradient(180deg,rgba(0,229,255,.14) 0%,rgba(0,229,255,.05) 100%);color:#fff;font-size:13px;font-weight:600;letter-spacing:.03em;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 </style>
 <style id="btq-mob-verify-polish-css">
+  .btq-ver-lbl-mob { display: none; }
+  .btq-ver-mob-meta { display: contents; }
+  .btq-ver-info-btn, .btq-ver-info-pop { display: none; }
   @media (max-width: 767px) {
+    .btq-ver-lbl-full { display: none; }
+    .btq-ver-lbl-mob { display: inline; }
     #view-verify .btq-ver-shell {
-      padding: 6px 4px 56px;
+      padding: 0 4px 56px;
     }
-    #view-verify .btq-ver-top {
-      margin-bottom: 12px;
-    }
-    #view-verify .btq-ver-title {
-      font-size: 21px;
-    }
-    #view-verify .btq-ver-intro {
-      font-size: 13.5px;
-      line-height: 1.45;
-    }
+    #view-verify .btq-ver-top,
+    #view-verify .btq-ver-title,
+    #view-verify .btq-ver-intro,
     #view-verify .btq-ver-sub {
-      font-size: 12.5px;
-      margin-bottom: 16px;
+      display: none !important;
     }
     #view-verify .btq-ver-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      padding: 0;
+      margin: 0 0 10px;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: transparent;
     }
     #view-verify .btq-ver-tab {
-      flex: 1 1 0;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      padding: 8px 6px;
-      font-size: 11.5px;
+      min-height: 38px;
+      padding: 8px 4px 10px;
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #ffffff !important;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       white-space: nowrap;
+      transition: color 160ms ease;
+    }
+    #view-verify .btq-ver-tab .btq-ico {
+      display: none !important;
+    }
+    #view-verify .btq-ver-tab.is-active {
+      color: #00e5ff !important;
+      font-weight: 700;
+    }
+    #view-verify .btq-ver-tab.is-active::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: -1px;
+      height: 2.5px;
+      background: #00e5ff;
+      box-shadow: 0 3px 12px 1px rgba(0, 229, 255, 0.45), 0 0 5px rgba(0, 229, 255, 0.75);
+      pointer-events: none;
+    }
+    #view-verify .btq-ver-mob-meta {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 2px 2px;
     }
     #view-verify .btq-ver-badge-offline {
-      order: 4;
-      flex: 0 0 auto;
-      margin: 4px 0 0;
+      margin: 0;
       font-size: 10.5px;
+    }
+    #view-verify .btq-ver-info-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      background: rgba(0, 229, 255, 0.08);
+      color: #00e5ff;
+      font-family: ui-serif, Georgia, serif;
+      font-size: 12px;
+      font-weight: 700;
+      font-style: italic;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    #view-verify .btq-ver-info-pop {
+      display: block;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      background: rgba(6, 13, 18, 0.92);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    #view-verify .btq-ver-info-pop[hidden] {
+      display: none !important;
     }
     #view-verify .btq-ver-actions {
       display: flex;
@@ -9625,10 +9690,16 @@
             </p>
 
             <div class="btq-ver-tabs" role="tablist" aria-label="Verification tools">
-              <button type="button" class="btq-ver-tab is-active" role="tab" aria-selected="true" data-ver-tab="proof"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span>Verify Proof / Link</span></button>
+              <button type="button" class="btq-ver-tab is-active" role="tab" aria-selected="true" data-ver-tab="proof"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span class="btq-ver-lbl-full">Verify Proof / Link</span><span class="btq-ver-lbl-mob">Verify</span></button>
               <button type="button" class="btq-ver-tab" role="tab" aria-selected="false" data-ver-tab="kat"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L5.2 18.4A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.6L14 9.5V3"></path></svg><span>Test Vectors</span></button>
               <button type="button" class="btq-ver-tab" role="tab" aria-selected="false" data-ver-tab="tx"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span>Mainnet Tx</span></button>
-              <span id="btq-ver-net-state" class="btq-ver-badge-offline">0 bytes sent · local WebCrypto</span>
+              <div class="btq-ver-mob-meta">
+                <span id="btq-ver-net-state" class="btq-ver-badge-offline">0 bytes sent · local WebCrypto</span>
+                <button type="button" id="btq-ver-info-btn" class="btq-ver-info-btn" aria-label="About Quantum Check" aria-expanded="false" aria-controls="btq-ver-info-pop">i</button>
+              </div>
+            </div>
+            <div id="btq-ver-info-pop" class="btq-ver-info-pop" hidden>
+              Re-verify a shared WOTS+ proof receipt or link, run deterministic cryptographic test vectors, or inspect mainnet transactions. Cryptographic checks run locally in your browser; Mainnet Tx queries the explorer API on demand.
             </div>
 
             <div id="btq-ver-panel-proof" class="btq-ver-panel" role="tabpanel">
@@ -18766,6 +18837,7 @@ var qrcode = function() {
 
       window.addEventListener("bitqoin:viewchange", function (ev) {
         if (ev && ev.detail && ev.detail.viewId === "view-verify") {
+          var _ib = document.getElementById("btq-ver-info-btn"), _ip = document.getElementById("btq-ver-info-pop"); if (_ib && _ip && !_ib._btqWired) { _ib._btqWired = true; _ib.addEventListener("click", function () { var o = _ip.hidden; _ip.hidden = !o; _ib.setAttribute("aria-expanded", o ? "true" : "false"); }); }
           mountVerifyShell("standalone");
         }
       });
