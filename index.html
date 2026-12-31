@@ -6856,9 +6856,8 @@
                           <button type="button" id="btq-desk-audit-btn" class="btq-desk-act-btn btq-desk-act-btn--audit" data-tip="Independently re-verify this proof"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7"></polygon></svg><span class="btq-act-label">Check</span></button>
                           <button type="button" id="btq-desk-qr-btn" class="btq-desk-act-btn btq-desk-act-btn--qr" data-tip="Scan a local offline receipt QR"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"></path></svg><span class="btq-act-label">QR</span></button>
                         </div>
-                        <div class="btq-desk-fp-audit-row">
+                        <div class="btq-desk-fp-audit-row btq-desk-fp-audit-row--single">
                           <button type="button" id="btq-desk-save-json" class="btq-desk-act-btn" data-tip="Download signed .json proof receipt"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span class="btq-act-label">Download .json</span></button>
-                          <button type="button" id="btq-desk-share-btn" class="btq-desk-act-btn" data-tip="Copy or share this proof receipt"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span class="btq-act-label">Share</span></button>
                         </div>
                         <form id="btq-desk-custom-form" class="btq-desk-custom-form btq-desk-custom-form--fp" hidden>
                           <input type="text" id="btq-desk-custom-input" class="btq-desk-custom-input" maxlength="120" placeholder="Type any message to sign..." autocomplete="off" />
@@ -14905,6 +14904,10 @@
     margin-top: 4px;
   }
 
+  .btq-desk-fp-audit-row--single {
+    grid-template-columns: 242px;
+  }
+
 
   /* Local Compact Receipt QR Modal */
   .btq-qr-modal {
@@ -18223,35 +18226,6 @@ var qrcode = function() {
           var orig = lbl.textContent;
           lbl.textContent = "Saved ✓";
           setTimeout(function () { lbl.textContent = orig; }, 1400);
-        });
-      }
-      var deskShareBtn = document.getElementById("btq-desk-share-btn");
-      if (deskShareBtn) {
-        deskShareBtn.addEventListener("click", async function () {
-          if (!lastDeskProof || lastDeskProof.unsupported) return;
-          var receipt = JSON.stringify({
-            schema: "bitqoin-wots-proof-v1",
-            algorithm: "Simplified WOTS+ (w=16, n=32, SHA-256, 67 chains)",
-            payload: lastDeskProof.inputStr,
-            sha256: lastDeskProof.msgHashHex,
-            pkFingerprint: lastDeskProof.pkFingerprint,
-            signatureHex: lastDeskProof.sigHex,
-            verified: !!lastDeskProof.allValid,
-            elapsedMs: Number(lastDeskProof.elapsedMs.toFixed(2)),
-            localTime: lastDeskProof.localTime
-          }, null, 2);
-          var lbl = deskShareBtn.querySelector(".btq-act-label") || deskShareBtn;
-          var orig = lbl.textContent;
-          try {
-            if (navigator.share) {
-              await navigator.share({ title: "BitQoin WOTS+ Proof Receipt", text: receipt });
-              lbl.textContent = "Shared ✓";
-            } else if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(receipt);
-              lbl.textContent = "Copied ✓";
-            }
-            setTimeout(function () { lbl.textContent = orig; }, 1400);
-          } catch (_) {}
         });
       }
 
