@@ -6690,6 +6690,38 @@
     #view-verify .btq-ver-info-pop[hidden] {
       display: none !important;
     }
+    /* Hide long bottom notes on mobile (moved into context-aware (i) popover) */
+    #view-verify .btq-ver-note {
+      display: none !important;
+    }
+    /* Remove pill border/bg from status text on mobile */
+    #view-verify .btq-ver-badge-offline {
+      border: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      color: rgba(255, 255, 255, 0.68) !important;
+    }
+    /* Viewport-locked shell matching Proof (no scroll until results expand) */
+    #view-verify .btq-ver-shell {
+      height: calc(100dvh - 176px - env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      padding: 0 4px 0 !important;
+      overflow: hidden;
+    }
+    #view-verify .btq-ver-tabs {
+      flex-shrink: 0;
+    }
+    #view-verify .btq-ver-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding-bottom: 8px;
+    }
+    #view-verify .btq-ver-panel[hidden] {
+      display: none !important;
+    }
     #view-verify .btq-ver-actions {
       display: flex;
       flex-wrap: wrap;
@@ -18837,7 +18869,28 @@ var qrcode = function() {
 
       window.addEventListener("bitqoin:viewchange", function (ev) {
         if (ev && ev.detail && ev.detail.viewId === "view-verify") {
-          var _ib = document.getElementById("btq-ver-info-btn"), _ip = document.getElementById("btq-ver-info-pop"); if (_ib && _ip && !_ib._btqWired) { _ib._btqWired = true; _ib.addEventListener("click", function () { var o = _ip.hidden; _ip.hidden = !o; _ib.setAttribute("aria-expanded", o ? "true" : "false"); }); }
+          var _ib = document.getElementById("btq-ver-info-btn"), _ip = document.getElementById("btq-ver-info-pop");
+          if (_ib && _ip && !_ib._btqWired) {
+            _ib._btqWired = true;
+            function _syncInfoText() {
+              var activeTab = document.querySelector("#view-verify .btq-ver-tab.is-active");
+              var tabKey = activeTab ? activeTab.getAttribute("data-ver-tab") : "proof";
+              var noteEl = document.querySelector("#btq-ver-panel-" + tabKey + " .btq-ver-note");
+              if (noteEl && noteEl.textContent) _ip.textContent = noteEl.textContent.trim();
+            }
+            _ib.addEventListener("click", function () {
+              var o = _ip.hidden;
+              if (o) _syncInfoText();
+              _ip.hidden = !o;
+              _ib.setAttribute("aria-expanded", o ? "true" : "false");
+            });
+            document.querySelectorAll("#view-verify .btq-ver-tab").forEach(function (t) {
+              t.addEventListener("click", function () {
+                _ip.hidden = true;
+                _ib.setAttribute("aria-expanded", "false");
+              });
+            });
+          }
           mountVerifyShell("standalone");
         }
       });
