@@ -6683,6 +6683,11 @@
 .btq-mob-tab-acts--fp{display:flex;flex-direction:column;gap:8px;flex-shrink:0;padding-top:4px}
 .btq-mob-fp-act-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btq-mob-hex-fp{width:210px;height:178px}
+.btq-mob-tab-acts--data-wrap{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.btq-mob-tab-acts--data-wrap .btq-mob-tab-acts--data{margin-top:0;padding-top:0}
+.btq-mob-proof-shell.is-tampered .btq-mob-fp-hash{border-color:rgba(255,77,109,.45);color:#ff8fa3}
+#btq-mob-tamper-btn.is-active{border-color:rgba(255,77,109,.6);background:rgba(255,77,109,.16);color:#ff4d6d}
+#btq-mob-tamper-btn.is-active .btq-ico{color:#ff4d6d}
 .btq-mob-code-box{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .btq-mob-code-copy{position:absolute;top:8px;right:8px;z-index:2;background:rgba(6,13,18,.88)!important}
 .btq-mob-code-box .btq-mob-live-code{padding-right:42px}
@@ -9501,10 +9506,17 @@
                   <summary class="btq-mob-step-sum"><span class="btq-mob-hex-ico"><svg class="btq-mob-hex-ico-bg" viewBox="0 0 26 26" aria-hidden="true"><polygon points="13,1.5 23,7.25 23,18.75 13,24.5 3,18.75 3,7.25"/></svg><span class="btq-mob-hex-ico-in" id="btq-mob-verify-icon">✓</span></span><span class="btq-mob-step-title"><span id="btq-mob-verify-title">Your quantum-safe signature verified</span><span class="btq-mob-step-tag">(WOTS+ local)</span></span><span class="btq-mob-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                   <div class="btq-mob-step-body"><div class="btq-mob-body-row"><div id="btq-mob-verify-copy-wrap"><div id="btq-mob-badge" class="btq-mob-step-verified"></div><div id="btq-mob-device" class="btq-mob-step-meta"></div></div><button type="button" class="btq-mob-copy-ico" data-mob-copy="btq-mob-verify-copy-wrap" aria-label="Copy verification status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div>
                 </details>
-                <div class="btq-mob-tab-acts btq-mob-tab-acts--data">
-                  <button type="button" id="btq-mob-audit-btn" class="btq-mob-act-btn btq-mob-act-btn--accent"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><polyline points="9 14 11 16 15 12"></polyline></svg><span>Check</span></button>
-                  <button type="button" id="btq-mob-qr-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"></path></svg><span>QR</span></button>
-                  <button type="button" id="btq-mob-save-json" class="btq-mob-act-btn btq-mob-act-btn--full"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Download .json</span></button>
+                <div class="btq-mob-tab-acts btq-mob-tab-acts--data-wrap">
+                  <form id="btq-mob-custom-form" class="btq-mob-custom-form" hidden>
+                    <input type="text" id="btq-mob-custom-input" class="btq-mob-custom-input" maxlength="120" placeholder="Type any message to sign locally..." autocomplete="off" />
+                    <button type="submit" class="btq-mob-custom-submit">Sign</button>
+                  </form>
+                  <div class="btq-mob-tab-acts--data">
+                    <button type="button" id="btq-mob-custom-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>Custom</span></button>
+                    <button type="button" id="btq-mob-audit-btn" class="btq-mob-act-btn btq-mob-act-btn--accent"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><polyline points="9 14 11 16 15 12"></polyline></svg><span>Check</span></button>
+                    <button type="button" id="btq-mob-qr-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"></path></svg><span>QR</span></button>
+                    <button type="button" id="btq-mob-save-json" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Download .json</span></button>
+                  </div>
                 </div>
               </div>
 
@@ -9513,19 +9525,14 @@
                 <div class="btq-mob-fp-body">
                   <svg id="btq-mob-hex-fp" class="btq-mob-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-label="Visual Hash Fingerprint"></svg>
                   <div id="btq-mob-hex-readout" class="btq-mob-hex-readout" aria-live="polite"></div>
-                  <code id="btq-mob-fp-hash" class="btq-mob-fp-hash" hidden></code>
+                  <code id="btq-mob-fp-hash" class="btq-mob-fp-hash"></code>
                   <p class="btq-mob-hex-caption">Drawn from your hash. Each proof looks different.</p>
                 </div>
                 <div class="btq-mob-tab-acts btq-mob-tab-acts--fp">
-                  <form id="btq-mob-custom-form" class="btq-mob-custom-form" hidden>
-                    <input type="text" id="btq-mob-custom-input" class="btq-mob-custom-input" maxlength="120" placeholder="Type any message to sign locally..." autocomplete="off" />
-                    <button type="submit" class="btq-mob-custom-submit">Sign</button>
-                  </form>
                   <div class="btq-mob-fp-act-row">
-                    <button type="button" id="btq-mob-custom-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>Custom</span></button>
-                    <button type="button" id="btq-mob-tamper-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>Tamper</span></button>
+                    <button type="button" id="btq-mob-tamper-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span class="btq-mob-tamper-lbl">Tamper</span></button>
+                    <button type="button" id="btq-mob-reverify-btn" class="btq-mob-regen-btn"><svg class="btq-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Regenerate</span></button>
                   </div>
-                  <button type="button" id="btq-mob-reverify-btn" class="btq-mob-regen-btn"><svg class="btq-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Regenerate Proof</span></button>
                 </div>
               </div>
 
@@ -18874,7 +18881,12 @@ var qrcode = function() {
           if (badgeEl) badgeEl.textContent = "Verified on your device · " + res.elapsedMs + " ms · 0 bytes sent";
           if (deviceEl) deviceEl.textContent = "WOTS+ · w=16 · SHA-256 · 67 chains · " + res.localTime;
           if (hexReadout) hexReadout.textContent = "";
-          if (fpHashEl) { fpHashEl.textContent = ""; fpHashEl.hidden = true; }
+          if (fpHashEl) { fpHashEl.textContent = hHex; fpHashEl.hidden = false; }
+          if (tamperBtn) {
+            tamperBtn.classList.remove("is-active");
+            var tLbl = tamperBtn.querySelector(".btq-mob-tamper-lbl");
+            if (tLbl) tLbl.textContent = "Tamper";
+          }
           renderDeskHexFingerprint(hexSvg, hHex, false);
         }
 
@@ -18923,7 +18935,7 @@ var qrcode = function() {
               }
             } else {
               if (hexReadout) hexReadout.textContent = "";
-              if (fpHashEl) { fpHashEl.textContent = ""; fpHashEl.hidden = true; }
+              if (fpHashEl) { fpHashEl.textContent = activeMobHash; fpHashEl.hidden = false; }
             }
           }, 0);
         });
@@ -18961,12 +18973,15 @@ var qrcode = function() {
           tamperBtn.addEventListener("click", async function () {
             await ensureMobProof();
             if (!lastMobProof || lastMobProof.unsupported) return;
+            if (isMobTampered) {
+              renderMobProof(lastMobProof);
+              return;
+            }
             var orig = lastMobProof.inputStr;
             var tamperedPayload = orig.slice(0, -1) + (orig.slice(-1) === "X" ? "Y" : "X");
             var tamperedHash = toHex(await sha256Bytes(new TextEncoder().encode(tamperedPayload)));
             isMobTampered = true; activeMobPayload = tamperedPayload; activeMobHash = tamperedHash;
             shell.classList.add("is-tampered");
-            if (pillEl) pillEl.textContent = "✗ Tampered";
             if (leadEl) leadEl.textContent = "Tamper detected: 1-char change broke WOTS+.";
             if (inputEl) inputEl.textContent = tamperedPayload;
             if (hashEl) hashEl.textContent = tamperedHash;
@@ -18974,9 +18989,11 @@ var qrcode = function() {
             if (titleEl) titleEl.textContent = "Verification FAILED (tampered)";
             if (badgeEl) badgeEl.textContent = "✗ Public key mismatch · rejected locally";
             if (hexReadout) hexReadout.textContent = "Hash mutated — crystal invalidated.";
-            if (fpHashEl) { fpHashEl.textContent = ""; fpHashEl.hidden = true; }
+            if (fpHashEl) { fpHashEl.textContent = tamperedHash; fpHashEl.hidden = false; }
+            tamperBtn.classList.add("is-active");
+            var tLbl = tamperBtn.querySelector(".btq-mob-tamper-lbl");
+            if (tLbl) tLbl.textContent = "Restore";
             renderDeskHexFingerprint(hexSvg, tamperedHash, true);
-            closeTools();
           });
         }
 
