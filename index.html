@@ -6717,6 +6717,17 @@
 .btq-mob-fp-payload{width:100%;max-width:300px;padding:5px 8px;border-radius:8px;border:1px solid rgba(255,77,109,.45);background:rgba(255,77,109,.09);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px;line-height:1.35;color:rgba(255,255,255,.82);word-break:break-all;text-align:center}
 .btq-mob-fp-payload[hidden]{display:none}
 .btq-mob-tamper-ch{display:inline-block;padding:0 3px;margin-left:1px;border-radius:3px;background:#ff4d6d;color:#080c10;font-weight:800}
+/* Always-visible payload in FINGERPRINT (subtle cyan/dark in normal state, red when tampered) */
+.btq-mob-fp-payload{border:1px solid rgba(0,229,255,.18)!important;background:rgba(0,0,0,.3)!important;color:rgba(255,255,255,.78)!important}
+.btq-mob-proof-shell.is-tampered .btq-mob-fp-payload{border:1px solid rgba(255,77,109,.5)!important;background:rgba(255,77,109,.1)!important;color:#ff8fa3!important}
+
+/* Solid, gap-free green connecting line in DATA + opaque hex backing */
+.btq-mob-step:not(#btq-mob-status-card)::before{top:24px!important;bottom:-28px!important;width:1.5px!important;background:#248f65!important;z-index:1!important}
+.btq-mob-hex-ico{z-index:2!important}
+.btq-mob-hex-ico-bg{fill:#0b1116!important}
+
+/* Desktop-matched green border on CODE box */
+.btq-mob-live-code{border:1px solid rgba(46,229,157,.42)!important}
 
 .btq-mob-code-box{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .btq-mob-code-copy{position:absolute;top:8px;right:8px;z-index:2;background:rgba(6,13,18,.88)!important}
@@ -9555,7 +9566,7 @@
                 <div class="btq-mob-fp-body">
                   <svg id="btq-mob-hex-fp" class="btq-mob-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-label="Visual Hash Fingerprint"></svg>
                   <div id="btq-mob-hex-readout" class="btq-mob-hex-readout" aria-live="polite"></div>
-                  <div id="btq-mob-fp-payload" class="btq-mob-fp-payload" hidden></div>
+                  <div id="btq-mob-fp-payload" class="btq-mob-fp-payload"></div>
                   <code id="btq-mob-fp-hash" class="btq-mob-fp-hash"></code>
                   <p class="btq-mob-hex-caption">Drawn from your hash. Each proof looks different.</p>
                 </div>
@@ -18913,7 +18924,7 @@ var qrcode = function() {
           if (badgeEl) badgeEl.textContent = "Verified on your device · " + res.elapsedMs + " ms · 0 bytes sent";
           if (deviceEl) deviceEl.textContent = "WOTS+ · w=16 · SHA-256 · 67 chains · " + res.localTime;
           if (hexReadout) hexReadout.textContent = "";
-          if (fpPayloadEl) { fpPayloadEl.textContent = ""; fpPayloadEl.hidden = true; }
+          if (fpPayloadEl) { fpPayloadEl.textContent = res.inputStr; fpPayloadEl.hidden = false; }
           if (fpHashEl) { fpHashEl.textContent = hHex; fpHashEl.hidden = false; }
           if (tamperBtn) {
             tamperBtn.classList.remove("is-active");
