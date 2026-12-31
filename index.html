@@ -6712,6 +6712,11 @@
 .btq-mob-regen-btn{min-height:36px!important;padding:6px 10px!important;border:none!important;border-radius:8px!important;background:rgba(0,229,255,.09)!important;color:#00e5ff!important;font-size:11px!important;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 .btq-mob-regen-btn:active,.btq-mob-regen-btn:focus-visible{background:rgba(0,229,255,.16)!important;filter:drop-shadow(0 0 6px rgba(0,229,255,.3))}
 #btq-mob-tamper-btn.is-active{border:none!important;background:rgba(255,77,109,.12)!important;color:#ff6b81!important}
+.btq-mob-custom-form[hidden]{display:none!important}
+.btq-mob-step-body{padding-left:34px}
+.btq-mob-fp-payload{width:100%;max-width:300px;padding:5px 8px;border-radius:8px;border:1px solid rgba(255,77,109,.45);background:rgba(255,77,109,.09);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px;line-height:1.35;color:rgba(255,255,255,.82);word-break:break-all;text-align:center}
+.btq-mob-fp-payload[hidden]{display:none}
+.btq-mob-tamper-ch{display:inline-block;padding:0 3px;margin-left:1px;border-radius:3px;background:#ff4d6d;color:#080c10;font-weight:800}
 
 .btq-mob-code-box{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .btq-mob-code-copy{position:absolute;top:8px;right:8px;z-index:2;background:rgba(6,13,18,.88)!important}
@@ -9550,6 +9555,7 @@
                 <div class="btq-mob-fp-body">
                   <svg id="btq-mob-hex-fp" class="btq-mob-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-label="Visual Hash Fingerprint"></svg>
                   <div id="btq-mob-hex-readout" class="btq-mob-hex-readout" aria-live="polite"></div>
+                  <div id="btq-mob-fp-payload" class="btq-mob-fp-payload" hidden></div>
                   <code id="btq-mob-fp-hash" class="btq-mob-fp-hash"></code>
                   <p class="btq-mob-hex-caption">Drawn from your hash. Each proof looks different.</p>
                 </div>
@@ -18839,6 +18845,7 @@ var qrcode = function() {
         var hexSvg = document.getElementById("btq-mob-hex-fp");
         var hexReadout = document.getElementById("btq-mob-hex-readout");
         var fpHashEl = document.getElementById("btq-mob-fp-hash");
+        var fpPayloadEl = document.getElementById("btq-mob-fp-payload");
         var pillEl = document.getElementById("btq-mob-proof-pill");
         var leadEl = document.getElementById("btq-mob-proof-lead");
         var inputEl = document.getElementById("btq-mob-input");
@@ -18906,6 +18913,7 @@ var qrcode = function() {
           if (badgeEl) badgeEl.textContent = "Verified on your device · " + res.elapsedMs + " ms · 0 bytes sent";
           if (deviceEl) deviceEl.textContent = "WOTS+ · w=16 · SHA-256 · 67 chains · " + res.localTime;
           if (hexReadout) hexReadout.textContent = "";
+          if (fpPayloadEl) { fpPayloadEl.textContent = ""; fpPayloadEl.hidden = true; }
           if (fpHashEl) { fpHashEl.textContent = hHex; fpHashEl.hidden = false; }
           if (tamperBtn) {
             tamperBtn.classList.remove("is-active");
@@ -18989,6 +18997,8 @@ var qrcode = function() {
             var msg = customInput ? customInput.value.trim() : "";
             if (!msg) return;
             renderMobProof(await computeWotsProof(msg));
+            var payloadCard = inputEl ? inputEl.closest("details") : null;
+            if (payloadCard) payloadCard.open = true;
             customForm.hidden = true;
             closeTools();
           });
@@ -19014,6 +19024,15 @@ var qrcode = function() {
             if (titleEl) titleEl.textContent = "Verification FAILED (tampered)";
             if (badgeEl) badgeEl.textContent = "✗ Public key mismatch · rejected locally";
             if (hexReadout) hexReadout.textContent = "Hash mutated — crystal invalidated.";
+            if (fpPayloadEl) {
+              fpPayloadEl.textContent = "";
+              fpPayloadEl.appendChild(document.createTextNode(tamperedPayload.slice(0, -1)));
+              var badCh = document.createElement("span");
+              badCh.className = "btq-mob-tamper-ch";
+              badCh.textContent = tamperedPayload.slice(-1);
+              fpPayloadEl.appendChild(badCh);
+              fpPayloadEl.hidden = false;
+            }
             if (fpHashEl) { fpHashEl.textContent = tamperedHash; fpHashEl.hidden = false; }
             tamperBtn.classList.add("is-active");
             var tLbl = tamperBtn.querySelector(".btq-mob-tamper-lbl");
