@@ -6428,7 +6428,117 @@
         }
       }
     </style>
-  </head>
+  <style id="btq-mob-qhub-css">
+  #view-quantum {
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .btq-mob-qhub {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 12px 4px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .btq-mob-qhub-head {
+    text-align: left;
+  }
+  .btq-mob-qhub-title {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .btq-mob-qhub-sub {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.65);
+  }
+  .btq-mob-qhub-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .btq-mob-qhub-card {
+    width: 100%;
+    text-align: left;
+    padding: 18px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 229, 255, 0.22);
+    background: linear-gradient(180deg, rgba(0, 229, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 150ms ease, background 150ms ease, transform 120ms ease;
+  }
+  .btq-mob-qhub-card:active {
+    transform: scale(0.99);
+    border-color: rgba(0, 229, 255, 0.55);
+    background: rgba(0, 229, 255, 0.12);
+  }
+  .btq-mob-qhub-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btq-mob-qhub-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(0, 229, 255, 0.12);
+    border: 1px solid rgba(0, 229, 255, 0.28);
+    color: #00e5ff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .btq-mob-qhub-card-title {
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    flex: 1;
+  }
+  .btq-mob-qhub-arrow {
+    color: #00e5ff;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .btq-mob-qhub-card-desc {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: rgba(255, 255, 255, 0.68);
+    padding-left: 44px;
+  }
+  .btq-mob-qhub-foot {
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: center;
+  }
+  .btq-mob-qhub-docs-link {
+    background: transparent;
+    border: none;
+    padding: 10px 14px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .btq-mob-qhub-docs-link:active {
+    color: #00e5ff;
+  }
+</style>
+</head>
   <body>
     <div class="app-shell">
       <!-- Persistent Top Header -->
@@ -9166,6 +9276,51 @@
         </section>
 
         <section
+          id="view-quantum"
+          class="view view--doc view--narrow"
+          aria-hidden="true"
+          aria-label="Quantum Tools"
+        >
+          <div class="btq-mob-qhub">
+            <header class="btq-mob-qhub-head">
+              <h1 class="btq-mob-qhub-title">Quantum</h1>
+              <p class="btq-mob-qhub-sub">Generate live post-quantum proofs or independently verify any receipt on your device.</p>
+            </header>
+
+            <nav class="btq-mob-qhub-cards" aria-label="Quantum Tools Navigation">
+              <button type="button" class="btq-mob-qhub-card" onclick="showView('view-proof')">
+                <span class="btq-mob-qhub-card-top">
+                  <span class="btq-mob-qhub-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                  </span>
+                  <span class="btq-mob-qhub-card-title">Proof of Quantum Resistance</span>
+                  <span class="btq-mob-qhub-arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="btq-mob-qhub-card-desc">Sign &amp; verify a real WOTS+ hash-chain locally, inspect your hex crystal, tamper test, QR &amp; .json receipt.</span>
+              </button>
+
+              <button type="button" class="btq-mob-qhub-card" onclick="if(window.btqOpenQuantumAudit){window.btqOpenQuantumAudit();}else{showView('view-verify');}">
+                <span class="btq-mob-qhub-card-top">
+                  <span class="btq-mob-qhub-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><polyline points="9 14 11 16 15 12"></polyline></svg>
+                  </span>
+                  <span class="btq-mob-qhub-card-title">Quantum Check</span>
+                  <span class="btq-mob-qhub-arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="btq-mob-qhub-card-desc">Re-verify any #verify= link or .json proof, run cryptographic test vectors, or inspect Mainnet Tx bindings.</span>
+              </button>
+            </nav>
+
+            <div class="btq-mob-qhub-foot">
+              <button type="button" class="btq-mob-qhub-docs-link" onclick="showView('view-docs')">
+                <span>Docs &amp; Whitepaper</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section
           id="view-verify"
           class="view view--doc view--narrow"
           aria-hidden="true"
@@ -9295,9 +9450,9 @@
         <button
           type="button"
           class="mobile-tab"
-          data-target="view-docs"
+          data-target="view-quantum"
           aria-label="Quantum"
-          onclick="showView('view-docs');var v=document.getElementById('view-docs');if(v)v.scrollTop=0;"
+          onclick="showView('view-quantum');var v=document.getElementById('view-quantum');if(v)v.scrollTop=0;"
         >
           <svg class="mobile-tab-svg" viewBox="0 0 80 72" aria-hidden="true"><svg x="27" y="14" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.75 20.01 7.38 20.01 16.63 12 21.25 3.99 16.63 3.99 7.38"/></svg><path d="M21.08 55.62L21.98 56.55L21.31 57.23L20.07 56L17.41 56L16.34 54.93L16.34 50.42L17.41 49.35L20.70 49.35L21.77 50.42L21.77 54.93L21.08 55.62M17.98 55.05L20.13 55.05L20.67 54.52L20.67 50.83L20.13 50.30L17.98 50.30L17.44 50.83L17.44 54.52L17.98 55.05M24.69 56L23.58 54.89L23.58 49.35L24.68 49.35L24.68 54.52L25.22 55.05L27.18 55.05L27.72 54.52L27.72 49.35L28.82 49.35L28.82 54.89L27.71 56L24.69 56M29.96 56L32.38 49.35L33.42 49.35L35.82 56L34.70 56L34.13 54.42L31.65 54.42L31.08 56L29.96 56M31.92 53.50L33.88 53.50L32.90 50.69L32.88 50.69L31.92 53.50M37.15 56L37.15 49.35L38.16 49.35L41.30 54.19L41.32 54.19L41.32 49.35L42.37 49.35L42.37 56L41.36 56L38.23 51.17L38.21 51.17L38.21 56L37.15 56M45.79 56L45.79 50.29L43.80 50.29L43.80 49.35L48.89 49.35L48.89 50.29L46.89 50.29L46.89 56L45.79 56M51.42 56L50.31 54.89L50.31 49.35L51.41 49.35L51.41 54.52L51.96 55.05L53.91 55.05L54.45 54.52L54.45 49.35L55.56 49.35L55.56 54.89L54.44 56L51.42 56M57.46 56L57.46 49.35L58.51 49.35L60.54 53.93L60.56 53.93L62.60 49.35L63.66 49.35L63.66 56L62.61 56L62.61 51.55L62.59 51.55L60.91 55.15L60.19 55.15L58.53 51.55L58.51 51.55L58.51 56" fill="currentColor" stroke="none"/></svg>
         </button>
@@ -9492,14 +9647,17 @@
         var activeTabTarget =
           viewId === "view-post-wallet"
             ? "view-home"
-: viewId === "view-docs" ||
-                  viewId === "view-whitepaper" ||
-                  viewId === "view-doc-xmss" ||
-                  viewId === "view-doc-airgap" ||
-                  viewId === "view-doc-beginners" ||
-                  viewId === "view-doc-disclosures"
-                ? "view-docs"
-                : viewId;
+            : viewId === "view-quantum" ||
+                viewId === "view-proof" ||
+                viewId === "view-verify" ||
+                viewId === "view-docs" ||
+                viewId === "view-whitepaper" ||
+                viewId === "view-doc-xmss" ||
+                viewId === "view-doc-airgap" ||
+                viewId === "view-doc-beginners" ||
+                viewId === "view-doc-disclosures"
+              ? "view-quantum"
+              : viewId;
 
         // Sync active state on mobile bottom tabs
         var mobileTabs = document.querySelectorAll(".mobile-tab[data-target]");
