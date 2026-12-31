@@ -9176,7 +9176,7 @@
             <h1 class="btq-ver-title">Quantum Check</h1>
             <p class="btq-ver-intro">Double-check any BitQoin proof yourself—100% locally on your device.</p>
             <p class="btq-ver-sub">
-              Independently re-verify a shared WOTS+ proof receipt or link, run deterministic cryptographic test vectors, or inspect mainnet transactions. Everything runs locally in your browser.
+              Re-verify a shared WOTS+ proof receipt or link, run deterministic cryptographic test vectors, or inspect mainnet transactions. Cryptographic checks run locally in your browser; Mainnet Tx queries the explorer API on demand.
             </p>
 
             <div class="btq-ver-tabs" role="tablist" aria-label="Verification tools">
@@ -14078,6 +14078,13 @@
   .btq-ver-textarea {
     min-height: 118px;
     resize: vertical;
+  }
+
+  .btq-ver-tab:focus:not(:focus-visible),
+  .btq-ver-btn:focus:not(:focus-visible),
+  .btq-ver-back:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
   }
 
   .btq-ver-textarea:focus,
@@ -19002,7 +19009,7 @@ var qrcode = function() {
           }
 
           if (overallOk) {
-            txStatusText.textContent = "✓ VERIFIED — XMSS public key binds to sender Q-address (" + elapsedMs.toFixed(1) + " ms)";
+            txStatusText.textContent = "✓ ADDRESS BINDING VERIFIED — XMSS public key matches sender Q-address · full signature not checked (" + elapsedMs.toFixed(1) + " ms)";
           } else if (!bindingOk && masterAddr) {
             txStatusText.textContent = "✗ Derived signer address differs from addr_from (check master/slave key)";
           } else {
@@ -19015,14 +19022,14 @@ var qrcode = function() {
           if (txObj.status === 1) blockText += " · Confirmed";
 
           var otsText = txObj.ots_key != null ? ("OTS #" + txObj.ots_key) : "Not provided";
-          if (txObj.qrl_sig_size != null) otsText += " · Recorded sig size: " + Number(txObj.qrl_sig_size).toLocaleString("en-US") + " B (raw bytes not in API)";
+          if (txObj.qrl_sig_size != null) otsText += " · Reported sig size: " + Number(txObj.qrl_sig_size).toLocaleString("en-US") + " B (API metadata; raw bytes not checked)";
 
           var tsText = "—";
           var tsNum = Number(hdr.timestamp_seconds || 0);
           if (tsNum > 0) tsText = new Date(tsNum * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
 
           var rows = [
-            ["Local Verification", "Binding: " + (bindingOk ? "MATCH" : "MISMATCH") + " · Checksum: " + (fromCheck.valid ? "VALID" : "INVALID") + " · TxHash: " + (hashMatches ? "MATCH" : "MISMATCH")],
+            ["Local Verification", "Binding: " + (bindingOk ? "MATCH" : "MISMATCH") + " · Checksum: " + (fromCheck.valid ? "VALID" : "INVALID") + " · Transaction ID: " + (hashMatches ? "MATCH" : "MISMATCH")],
             ["Sender Address (from_addr)", fromAddr || "—"],
             ["Derived from XMSS Public Key", derived.address],
             ["XMSS Public Key (" + pkBytes.length + " B · descriptor " + derived.descriptorHex + ")", pkHex],
