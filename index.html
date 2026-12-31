@@ -6677,6 +6677,8 @@
 .btq-mob-fp-body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
 .btq-mob-hex-readout{min-height:18px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#00e5ff}
 .btq-mob-hex-caption{margin:0;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:rgba(255,255,255,.62)}
+.btq-mob-fp-hash{display:block;width:100%;max-width:300px;padding:6px 8px;border-radius:8px;border:1px solid rgba(0,229,255,.22);background:rgba(0,0,0,.35);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px;line-height:1.4;color:rgba(255,255,255,.78);word-break:break-all;text-align:center}
+.btq-mob-fp-hash[hidden]{display:none}
 .btq-mob-code-box{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .btq-mob-code-copy{position:absolute;top:8px;right:8px;z-index:2;background:rgba(6,13,18,.88)!important}
 .btq-mob-code-box .btq-mob-live-code{padding-right:42px}
@@ -9516,6 +9518,7 @@
                 <div class="btq-mob-fp-body">
                   <svg id="btq-mob-hex-fp" class="btq-mob-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-label="Visual Hash Fingerprint"></svg>
                   <div id="btq-mob-hex-readout" class="btq-mob-hex-readout" aria-live="polite"></div>
+                  <code id="btq-mob-fp-hash" class="btq-mob-fp-hash" hidden></code>
                   <p class="btq-mob-hex-caption">Drawn from your hash. Each proof looks different.</p>
                 </div>
               </div>
@@ -18801,6 +18804,7 @@ var qrcode = function() {
         var shell = document.getElementById("btq-mob-proof-shell");
         var hexSvg = document.getElementById("btq-mob-hex-fp");
         var hexReadout = document.getElementById("btq-mob-hex-readout");
+        var fpHashEl = document.getElementById("btq-mob-fp-hash");
         var pillEl = document.getElementById("btq-mob-proof-pill");
         var leadEl = document.getElementById("btq-mob-proof-lead");
         var inputEl = document.getElementById("btq-mob-input");
@@ -18868,6 +18872,7 @@ var qrcode = function() {
           if (badgeEl) badgeEl.textContent = "Verified on your device · " + res.elapsedMs + " ms · 0 bytes sent";
           if (deviceEl) deviceEl.textContent = "WOTS+ · w=16 · SHA-256 · 67 chains · " + res.localTime;
           if (hexReadout) hexReadout.textContent = "";
+          if (fpHashEl) { fpHashEl.textContent = ""; fpHashEl.hidden = true; }
           renderDeskHexFingerprint(hexSvg, hHex, false);
         }
 
@@ -18904,18 +18909,19 @@ var qrcode = function() {
             var hChar = poly.getAttribute("data-hex-char") || "";
             if (poly.classList.contains("is-selected")) {
               if (hexReadout) hexReadout.textContent = "Tile #" + tNum + " → Hash digit #" + tNum + ": 0x" + hChar;
-              if (hashEl && !isNaN(cIdx) && cIdx >= 0 && cIdx < activeMobHash.length) {
-                hashEl.textContent = "";
-                hashEl.appendChild(document.createTextNode(activeMobHash.slice(0, cIdx)));
+              if (fpHashEl && !isNaN(cIdx) && cIdx >= 0 && cIdx < activeMobHash.length) {
+                fpHashEl.textContent = "";
+                fpHashEl.appendChild(document.createTextNode(activeMobHash.slice(0, cIdx)));
                 var hl = document.createElement("span");
                 hl.className = "btq-hash-hl";
                 hl.textContent = activeMobHash.charAt(cIdx);
-                hashEl.appendChild(hl);
-                hashEl.appendChild(document.createTextNode(activeMobHash.slice(cIdx + 1)));
+                fpHashEl.appendChild(hl);
+                fpHashEl.appendChild(document.createTextNode(activeMobHash.slice(cIdx + 1)));
+                fpHashEl.hidden = false;
               }
             } else {
               if (hexReadout) hexReadout.textContent = "";
-              if (hashEl) hashEl.textContent = activeMobHash;
+              if (fpHashEl) { fpHashEl.textContent = ""; fpHashEl.hidden = true; }
             }
           }, 0);
         });
@@ -18966,6 +18972,7 @@ var qrcode = function() {
             if (titleEl) titleEl.textContent = "Verification FAILED (tampered)";
             if (badgeEl) badgeEl.textContent = "✗ Public key mismatch · rejected locally";
             if (hexReadout) hexReadout.textContent = "Hash mutated — crystal invalidated.";
+            if (fpHashEl) { fpHashEl.textContent = ""; fpHashEl.hidden = true; }
             renderDeskHexFingerprint(hexSvg, tamperedHash, true);
             closeTools();
           });
