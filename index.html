@@ -6540,7 +6540,7 @@
 </style>
 <style id="btq-mob-proof-css">
 #view-proof{color:rgba(255,255,255,.92);padding-top:6px!important;padding-bottom:8px!important;overflow:hidden!important}
-.btq-mob-proof-shell{width:100%;max-width:520px;height:calc(100dvh - 148px);max-height:680px;margin:0 auto;padding:0 2px;display:flex;flex-direction:column;gap:10px;position:relative}
+.btq-mob-proof-shell{width:100%;max-width:520px;height:calc(100dvh - 176px - env(safe-area-inset-bottom, 0px));max-height:680px;margin:0 auto;padding:0 2px;display:flex;flex-direction:column;gap:10px;position:relative}
 .btq-mob-proof-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
 .btq-mob-proof-pill{padding:3px 8px;border-radius:999px;border:1px solid rgba(46,229,157,.3);background:rgba(46,229,157,.08);font-size:10.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#2ee59d}
 .btq-mob-proof-shell.is-tampered .btq-mob-proof-pill{border-color:rgba(255,77,109,.45);background:rgba(255,77,109,.12);color:#ff4d6d}
@@ -6679,6 +6679,10 @@
 .btq-mob-hex-caption{margin:0;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:rgba(255,255,255,.62)}
 .btq-mob-fp-hash{display:block;width:100%;max-width:300px;padding:6px 8px;border-radius:8px;border:1px solid rgba(0,229,255,.22);background:rgba(0,0,0,.35);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px;line-height:1.4;color:rgba(255,255,255,.78);word-break:break-all;text-align:center}
 .btq-mob-fp-hash[hidden]{display:none}
+.btq-mob-tab-acts--data{margin-top:auto;padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;flex-shrink:0}
+.btq-mob-tab-acts--fp{display:flex;flex-direction:column;gap:8px;flex-shrink:0;padding-top:4px}
+.btq-mob-fp-act-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btq-mob-hex-fp{width:210px;height:178px}
 .btq-mob-code-box{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .btq-mob-code-copy{position:absolute;top:8px;right:8px;z-index:2;background:rgba(6,13,18,.88)!important}
 .btq-mob-code-box .btq-mob-live-code{padding-right:42px}
@@ -9467,20 +9471,6 @@
 
         <section id="view-proof" class="view view--doc view--narrow" aria-hidden="true" aria-label="Proof of Quantum Resistance">
           <div class="btq-mob-proof-shell" id="btq-mob-proof-shell">
-            <div id="btq-mob-tools-menu" class="btq-mob-tools-menu" hidden>
-              <div class="btq-mob-act-grid">
-                <button type="button" id="btq-mob-custom-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>Custom</span></button>
-                <button type="button" id="btq-mob-tamper-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>Tamper</span></button>
-                <button type="button" id="btq-mob-audit-btn" class="btq-mob-act-btn btq-mob-act-btn--accent"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><polyline points="9 14 11 16 15 12"></polyline></svg><span>Check</span></button>
-                <button type="button" id="btq-mob-qr-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"></path></svg><span>QR</span></button>
-                <button type="button" id="btq-mob-save-json" class="btq-mob-act-btn btq-mob-act-btn--full"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Download .json</span></button>
-              </div>
-              <form id="btq-mob-custom-form" class="btq-mob-custom-form" hidden>
-                <input type="text" id="btq-mob-custom-input" class="btq-mob-custom-input" maxlength="120" placeholder="Type any message to sign locally..." autocomplete="off" />
-                <button type="submit" class="btq-mob-custom-submit">Sign</button>
-              </form>
-            </div>
-
             <div class="btq-mob-3tabs" role="tablist" aria-label="Proof Views">
               <button type="button" class="btq-mob-3tab" role="tab" aria-selected="false" data-mob-ptab="p1">DATA</button>
               <button type="button" class="btq-mob-3tab is-active" role="tab" aria-selected="true" data-mob-ptab="p2">FINGERPRINT</button>
@@ -9511,6 +9501,11 @@
                   <summary class="btq-mob-step-sum"><span class="btq-mob-hex-ico"><svg class="btq-mob-hex-ico-bg" viewBox="0 0 26 26" aria-hidden="true"><polygon points="13,1.5 23,7.25 23,18.75 13,24.5 3,18.75 3,7.25"/></svg><span class="btq-mob-hex-ico-in" id="btq-mob-verify-icon">✓</span></span><span class="btq-mob-step-title"><span id="btq-mob-verify-title">Your quantum-safe signature verified</span><span class="btq-mob-step-tag">(WOTS+ local)</span></span><span class="btq-mob-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                   <div class="btq-mob-step-body"><div class="btq-mob-body-row"><div id="btq-mob-verify-copy-wrap"><div id="btq-mob-badge" class="btq-mob-step-verified"></div><div id="btq-mob-device" class="btq-mob-step-meta"></div></div><button type="button" class="btq-mob-copy-ico" data-mob-copy="btq-mob-verify-copy-wrap" aria-label="Copy verification status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div>
                 </details>
+                <div class="btq-mob-tab-acts btq-mob-tab-acts--data">
+                  <button type="button" id="btq-mob-audit-btn" class="btq-mob-act-btn btq-mob-act-btn--accent"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><polyline points="9 14 11 16 15 12"></polyline></svg><span>Check</span></button>
+                  <button type="button" id="btq-mob-qr-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"></path></svg><span>QR</span></button>
+                  <button type="button" id="btq-mob-save-json" class="btq-mob-act-btn btq-mob-act-btn--full"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Download .json</span></button>
+                </div>
               </div>
 
               <div id="btq-mob-panel-p2" class="btq-mob-panel btq-mob-panel--col" role="tabpanel">
@@ -9520,6 +9515,17 @@
                   <div id="btq-mob-hex-readout" class="btq-mob-hex-readout" aria-live="polite"></div>
                   <code id="btq-mob-fp-hash" class="btq-mob-fp-hash" hidden></code>
                   <p class="btq-mob-hex-caption">Drawn from your hash. Each proof looks different.</p>
+                </div>
+                <div class="btq-mob-tab-acts btq-mob-tab-acts--fp">
+                  <form id="btq-mob-custom-form" class="btq-mob-custom-form" hidden>
+                    <input type="text" id="btq-mob-custom-input" class="btq-mob-custom-input" maxlength="120" placeholder="Type any message to sign locally..." autocomplete="off" />
+                    <button type="submit" class="btq-mob-custom-submit">Sign</button>
+                  </form>
+                  <div class="btq-mob-fp-act-row">
+                    <button type="button" id="btq-mob-custom-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>Custom</span></button>
+                    <button type="button" id="btq-mob-tamper-btn" class="btq-mob-act-btn"><svg class="btq-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>Tamper</span></button>
+                  </div>
+                  <button type="button" id="btq-mob-reverify-btn" class="btq-mob-regen-btn"><svg class="btq-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Regenerate Proof</span></button>
                 </div>
               </div>
 
@@ -9533,10 +9539,6 @@
               </div>
             </div>
 
-            <div class="btq-mob-proof-foot">
-              <button type="button" id="btq-mob-reverify-btn" class="btq-mob-regen-btn"><svg class="btq-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Regenerate</span></button>
-              <button type="button" id="btq-mob-tools-btn" class="btq-mob-tools-btn" aria-expanded="false" aria-controls="btq-mob-tools-menu" aria-label="Proof actions"><svg class="btq-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg><span>Actions</span></button>
-            </div>
           </div>
         </section>
 
