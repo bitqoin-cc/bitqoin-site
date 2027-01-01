@@ -6930,6 +6930,11 @@
 /* Clean frameless mobile stage (drop box-in-a-box outer border) */
 .btq-mob-proof-shell .btq-mob-stage{border:none!important;background:transparent!important;border-radius:0!important}
 .btq-mob-proof-shell .btq-mob-panel{padding:10px 2px!important}
+/* Fix #1: Keep Custom input focus border 100% visible (no clipped outward outline) */
+.btq-mob-proof-shell .btq-mob-custom-input:focus,
+.btq-mob-proof-shell .btq-mob-custom-input:focus-visible{outline:none!important;border-color:#00e5ff!important;box-shadow:inset 0 0 0 1px rgba(0,229,255,.55)!important}
+/* Fix #3: Fit 45-char default payload on 1 clean line in FINGERPRINT */
+.btq-mob-proof-shell .btq-mob-fp-payload{max-width:340px!important;font-size:9.8px!important;padding:5px 6px!important}
 </style>
 </head>
   <body>
@@ -15600,8 +15605,9 @@
   .btq-qr-status {
     margin-top: 3px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11.5px;
+    font-size: 11px;
     color: #2ee59d;
+    white-space: nowrap;
   }
 
   .btq-qr-status.is-invalid {
@@ -15734,7 +15740,7 @@
     <pre id="btq-qr-preview" class="btq-qr-preview"></pre>
     <div class="btq-qr-actions">
       <button type="button" id="btq-qr-copy-btn" class="btq-ver-btn">Copy Receipt</button>
-      <button type="button" id="btq-qr-save-btn" class="btq-ver-btn btq-ver-btn--ghost">Save Full .json</button>
+      <button type="button" id="btq-qr-save-btn" class="btq-ver-btn btq-ver-btn--ghost">Save QR</button>
       <button type="button" class="btq-ver-link-btn" data-qr-close="1">Close</button>
     </div>
     <p class="btq-qr-note">
@@ -19038,9 +19044,36 @@ var qrcode = function() {
         });
       }
 
-      if (qrSaveBtn && deskSaveJson) {
+      if (qrSaveBtn && qrCanvas) {
         qrSaveBtn.addEventListener("click", function () {
-          deskSaveJson.click();
+          var svg = qrCanvas.querySelector("svg");
+          if (!svg) return;
+          var xml = new XMLSerializer().serializeToString(svg);
+          var svgBlob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+          var url = URL.createObjectURL(svgBlob);
+          var img = new Image();
+          img.onload = function () {
+            var size = 600, pad = 36;
+            var c = document.createElement("canvas");
+            c.width = size; c.height = size;
+            var ctx = c.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, size, size);
+            ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
+            URL.revokeObjectURL(url);
+            c.toBlob(function (pngBlob) {
+              if (!pngBlob) return;
+              var a = document.createElement("a");
+              var pUrl = URL.createObjectURL(pngBlob);
+              a.href = pUrl;
+              a.download = "bitqoin-quantum-proof-qr.png";
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(function () { URL.revokeObjectURL(pUrl); }, 1000);
+            }, "image/png");
+          };
+          img.src = url;
         });
       }
 
@@ -19072,8 +19105,8 @@ var qrcode = function() {
           if (qrPreview) qrPreview.textContent = receiptText;
           if (qrStatus) {
             qrStatus.textContent = isTampered
-              ? "✗ INVALID (TAMPERED) · 0 bytes sent"
-              : "✓ VALID WOTS+ PROOF · 0 bytes sent";
+              ? "✗ TAMPERED · 0 bytes sent"
+              : "✓ VALID WOTS+ · 0 bytes sent";
             qrStatus.classList.toggle("is-invalid", isTampered);
           }
           qrModal.hidden = false;
@@ -19395,7 +19428,7 @@ var qrcode = function() {
             qrCanvas.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
             if (qrPreview) qrPreview.textContent = receiptText;
             if (qrStatus) {
-              qrStatus.textContent = isMobTampered ? "✗ INVALID (TAMPERED) · 0 bytes sent" : "✓ VALID WOTS+ PROOF · 0 bytes sent";
+              qrStatus.textContent = isMobTampered ? "✗ TAMPERED · 0 bytes sent" : "✓ VALID WOTS+ · 0 bytes sent";
               qrStatus.classList.toggle("is-invalid", isMobTampered);
             }
             qrModal.hidden = false;
