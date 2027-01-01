@@ -6947,7 +6947,8 @@
 .btq-mob-proof-shell .btq-mob-fp-hash.is-copied{color:#2ee59d!important}
 /* Tamper: keep payload neutral and highlight ONLY the single mutated char in red */
 .btq-mob-proof-shell.is-tampered .btq-mob-fp-payload{border:none!important;border-bottom:1px solid rgba(255,77,109,.35)!important;background:transparent!important;color:rgba(255,255,255,.78)!important}
-.btq-mob-proof-shell .btq-mob-tamper-ch{color:#ff4d6d!important;font-weight:700!important;background:rgba(255,77,109,.22);border-radius:3px;padding:0 3px}
+.btq-mob-proof-shell .btq-mob-tamper-ch{color:#ff4d6d!important;font-weight:700!important;background:rgba(255,77,109,.18)!important;border-radius:3px;padding:0 2px}
+.btq-mob-proof-shell.is-tampered .btq-hash-hl{background:rgba(255,77,109,.34);box-shadow:0 0 8px rgba(255,77,109,.65)}
 </style>
 </head>
   <body>
@@ -19364,7 +19365,9 @@ var qrcode = function() {
               return;
             }
             var orig = lastMobProof.inputStr;
-            var tamperedPayload = orig.slice(0, -1) + (orig.slice(-1) === "X" ? "Y" : "X");
+            var lastChar = orig.slice(-1);
+            var flipped = lastChar === "f" ? "0" : "f";
+            var tamperedPayload = orig.slice(0, -1) + flipped;
             var tamperedHash = toHex(await sha256Bytes(new TextEncoder().encode(tamperedPayload)));
             isMobTampered = true; activeMobPayload = tamperedPayload; activeMobHash = tamperedHash;
             shell.classList.add("is-tampered");
