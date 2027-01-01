@@ -6841,7 +6841,7 @@
 .btq-mob-hex-fp{width:210px;height:178px}
 .btq-mob-tab-acts--data-wrap{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
 .btq-mob-tab-acts--data-wrap .btq-mob-tab-acts--data{margin-top:0;padding-top:0}
-.btq-mob-proof-shell.is-tampered .btq-mob-fp-hash{border-color:rgba(255,77,109,.45);color:#ff8fa3}
+.btq-mob-proof-shell.is-tampered .btq-mob-fp-hash{border-color:transparent;color:rgba(255,255,255,.78)}
 #btq-mob-tamper-btn.is-active{border-color:rgba(255,77,109,.6);background:rgba(255,77,109,.16);color:#ff4d6d}
 #btq-mob-tamper-btn.is-active .btq-ico{color:#ff4d6d}
 /* 1. Desktop-matched green hex icons + connecting line in DATA */
@@ -19370,7 +19370,14 @@ var qrcode = function() {
             shell.classList.add("is-tampered");
             if (leadEl) leadEl.textContent = "Tamper detected: 1-char change broke WOTS+.";
             if (dataLeadEl) dataLeadEl.textContent = "Tamper detected: 1-char change broke WOTS+.";
-            if (inputEl) inputEl.textContent = tamperedPayload;
+            if (inputEl) {
+              inputEl.textContent = "";
+              inputEl.appendChild(document.createTextNode(tamperedPayload.slice(0, -1)));
+              var badInCh = document.createElement("span");
+              badInCh.className = "btq-mob-tamper-ch";
+              badInCh.textContent = tamperedPayload.slice(-1);
+              inputEl.appendChild(badInCh);
+            }
             if (hashEl) hashEl.textContent = tamperedHash;
             if (iconEl) iconEl.textContent = "✗";
             if (titleEl) titleEl.textContent = "Verification FAILED (tampered)";
