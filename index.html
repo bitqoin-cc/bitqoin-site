@@ -6927,6 +6927,9 @@
 /* Give FINGERPRINT comfortable room above stacked buttons */
 .btq-mob-proof-shell .btq-mob-fp-body{gap:6px!important;justify-content:flex-start!important}
 .btq-mob-proof-shell .btq-mob-hex-fp{max-height:186px!important}
+/* Clean frameless mobile stage (drop box-in-a-box outer border) */
+.btq-mob-proof-shell .btq-mob-stage{border:none!important;background:transparent!important;border-radius:0!important}
+.btq-mob-proof-shell .btq-mob-panel{padding:10px 2px!important}
 </style>
 </head>
   <body>
@@ -9760,10 +9763,10 @@
                 <p id="btq-mob-proof-lead" class="btq-mob-tab-lead">Click any tile to pinpoint its hash digit.</p>
                 <div class="btq-mob-fp-body">
                   <svg id="btq-mob-hex-fp" class="btq-mob-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-label="Visual Hash Fingerprint"></svg>
+                  <p class="btq-mob-hex-caption">Drawn from your hash. Each proof looks different.</p>
                   <div id="btq-mob-hex-readout" class="btq-mob-hex-readout" aria-live="polite"></div>
                   <div id="btq-mob-fp-payload" class="btq-mob-fp-payload"></div>
                   <code id="btq-mob-fp-hash" class="btq-mob-fp-hash"></code>
-                  <p class="btq-mob-hex-caption">Drawn from your hash. Each proof looks different.</p>
                 </div>
                 <div class="btq-mob-tab-acts btq-mob-tab-acts--fp">
                   <div class="btq-mob-fp-act-row">
