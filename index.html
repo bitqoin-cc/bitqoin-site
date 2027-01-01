@@ -6843,7 +6843,7 @@
 .btq-mob-hex-ico{z-index:1}
 .btq-mob-hex-ico-bg{fill:rgba(46,229,157,.08)!important;stroke:rgba(46,229,157,.65)!important;stroke-width:1.4;stroke-linejoin:round}
 .btq-mob-hex-ico-in{color:#ffffff!important}
-.btq-mob-proof-shell.is-tampered #btq-mob-status-card .btq-mob-hex-ico-bg{fill:rgba(255,77,109,.12)!important;stroke:rgba(255,77,109,.65)!important}
+.btq-mob-proof-shell.is-tampered #btq-mob-status-card .btq-mob-hex-ico-bg{fill:#261118!important;stroke:rgba(255,77,109,.65)!important}
 .btq-mob-proof-shell.is-tampered #btq-mob-verify-icon{color:#ff4d6d!important}
 
 /* 2. Desktop-matched borderless 3-tab bar with glowing cyan underline */
@@ -6894,6 +6894,25 @@
 .btq-mob-code-box{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .btq-mob-code-copy{position:absolute;top:8px;right:8px;z-index:2;background:rgba(6,13,18,.88)!important}
 .btq-mob-code-box .btq-mob-live-code{padding-right:42px}
+/* Task #3: Clean mobile focus/tap states (no harsh cyan outline boxes) */
+.btq-mob-proof-shell .btq-mob-3tab,
+.btq-mob-proof-shell .btq-mob-act-btn,
+.btq-mob-proof-shell .btq-mob-regen-btn,
+.btq-mob-proof-shell .btq-mob-step-sum,
+.btq-mob-proof-shell .btq-mob-copy-ico{-webkit-tap-highlight-color:transparent;outline:none!important}
+.btq-mob-proof-shell .btq-mob-3tab:focus-visible,
+.btq-mob-proof-shell .btq-mob-step-sum:focus-visible{background:rgba(0,229,255,.07)!important}
+/* Task #4: Subtle right-edge horizontal scroll cue on mobile CODE box */
+.btq-mob-code-box::after{content:"";position:absolute;top:30px;right:0;bottom:0;width:28px;background:linear-gradient(to right,rgba(6,13,18,0),rgba(6,13,18,.92));pointer-events:none;z-index:1}
+/* Task #5 & #7: 44x44px invisible touch hit-area on copy buttons + tap-to-copy feedback + mobile toast */
+.btq-mob-proof-shell .btq-mob-copy-ico{position:relative}
+.btq-mob-proof-shell .btq-mob-copy-ico::before{content:"";position:absolute;inset:-8px}
+.btq-mob-fp-payload,.btq-mob-fp-hash{cursor:pointer;transition:border-color 150ms ease,background-color 150ms ease}
+.btq-mob-fp-payload.is-copied,.btq-mob-fp-hash.is-copied{border-color:#2ee59d!important}
+.btq-mob-toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);padding:6px 14px;border-radius:999px;background:rgba(11,17,22,.96);border:1px solid rgba(46,229,157,.55);color:#2ee59d;font-size:12px;font-weight:600;letter-spacing:.02em;opacity:0;pointer-events:none;transition:opacity 160ms ease,transform 160ms ease;z-index:9999}
+.btq-mob-toast.is-show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Task #6: Safe-area bottom padding on mobile DATA actions for soft keyboard / home bar */
+.btq-mob-proof-shell .btq-mob-tab-acts--data-wrap{padding-bottom:env(safe-area-inset-bottom,0px)}
 </style>
 </head>
   <body>
@@ -9687,7 +9706,7 @@
 
             <div class="btq-mob-stage">
               <div id="btq-mob-panel-p1" class="btq-mob-panel btq-mob-panel--scroll" role="tabpanel" hidden>
-                <p class="btq-mob-tab-lead">The data your device just signed and verified.</p>
+                <p id="btq-mob-data-lead" class="btq-mob-tab-lead">The data your device just signed and verified.</p>
                 <details class="btq-mob-step">
                   <summary class="btq-mob-step-sum"><span class="btq-mob-hex-ico"><svg class="btq-mob-hex-ico-bg" viewBox="0 0 26 26" aria-hidden="true"><polygon points="13,1.5 23,7.25 23,18.75 13,24.5 3,18.75 3,7.25"/></svg><span class="btq-mob-hex-ico-in"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span></span><span class="btq-mob-step-title">Your quantum-signed payload<span class="btq-mob-step-tag">(WOTS+ Input)</span></span><span class="btq-mob-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                   <div class="btq-mob-step-body"><div class="btq-mob-body-row"><code id="btq-mob-input" class="btq-mob-step-val"></code><button type="button" class="btq-mob-copy-ico" data-mob-copy="btq-mob-input" aria-label="Copy payload"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div>
@@ -19052,6 +19071,7 @@ var qrcode = function() {
         var fpPayloadEl = document.getElementById("btq-mob-fp-payload");
         var pillEl = document.getElementById("btq-mob-proof-pill");
         var leadEl = document.getElementById("btq-mob-proof-lead");
+        var dataLeadEl = document.getElementById("btq-mob-data-lead");
         var inputEl = document.getElementById("btq-mob-input");
         var hashEl = document.getElementById("btq-mob-hash");
         var pkEl = document.getElementById("btq-mob-pk");
@@ -19108,6 +19128,7 @@ var qrcode = function() {
           activeMobHash = hHex;
           shell.classList.remove("is-tampered");
           if (leadEl) leadEl.textContent = "Click any tile to pinpoint its hash digit.";
+          if (dataLeadEl) dataLeadEl.textContent = "The data your device just signed and verified.";
           if (inputEl) inputEl.textContent = res.inputStr;
           if (hashEl) hashEl.textContent = hHex;
           if (pkEl) pkEl.textContent = res.pkFingerprint;
@@ -19151,6 +19172,30 @@ var qrcode = function() {
           });
         });
 
+        /* Task #8: Left/right swipe between DATA / FINGERPRINT / CODE (ignores CODE scroll & inputs) */
+        var mobStage = shell.querySelector(".btq-mob-stage");
+        if (mobStage && tabs.length) {
+          var swX = 0, swY = 0, swIgnore = false;
+          mobStage.addEventListener("touchstart", function (ev) {
+            if (!ev.touches || ev.touches.length !== 1) { swIgnore = true; return; }
+            var tgt = ev.target;
+            swIgnore = !!(tgt && tgt.closest && tgt.closest(".btq-mob-live-code, input, textarea"));
+            swX = ev.touches[0].clientX;
+            swY = ev.touches[0].clientY;
+          }, { passive: true });
+          mobStage.addEventListener("touchend", function (ev) {
+            if (swIgnore || !ev.changedTouches || !ev.changedTouches.length) return;
+            var dx = ev.changedTouches[0].clientX - swX;
+            var dy = ev.changedTouches[0].clientY - swY;
+            if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+            var tabArr = Array.prototype.slice.call(tabs);
+            var cur = tabArr.findIndex(function (b) { return b.classList.contains("is-active"); });
+            if (cur < 0) return;
+            var next = dx < 0 ? cur + 1 : cur - 1;
+            if (next >= 0 && next < tabArr.length) tabArr[next].click();
+          }, { passive: true });
+        }
+
         hexSvg.addEventListener("click", function (ev) {
           var poly = ev.target && ev.target.closest ? ev.target.closest("polygon[data-nibble-idx]") : null;
           if (!poly || !activeMobHash) return;
@@ -19177,6 +19222,23 @@ var qrcode = function() {
           }, 0);
         });
 
+        var mobToastTimer = null;
+        function showMobToast(msg) {
+          var t = document.getElementById("btq-mob-toast");
+          if (!t) {
+            t = document.createElement("div");
+            t.id = "btq-mob-toast";
+            t.className = "btq-mob-toast";
+            t.setAttribute("role", "status");
+            t.setAttribute("aria-live", "polite");
+            document.body.appendChild(t);
+          }
+          t.textContent = msg;
+          t.classList.add("is-show");
+          clearTimeout(mobToastTimer);
+          mobToastTimer = setTimeout(function () { t.classList.remove("is-show"); }, 1400);
+        }
+
         shell.querySelectorAll(".btq-mob-copy-ico[data-mob-copy]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             var target = document.getElementById(btn.getAttribute("data-mob-copy"));
@@ -19184,12 +19246,35 @@ var qrcode = function() {
             if (!txt || !navigator.clipboard || !navigator.clipboard.writeText) return;
             navigator.clipboard.writeText(txt).then(function () {
               btn.classList.add("is-copied");
+              showMobToast("✓ Copied");
               setTimeout(function () { btn.classList.remove("is-copied"); }, 1200);
             });
           });
         });
 
+        [fpPayloadEl, fpHashEl].forEach(function (el) {
+          if (!el) return;
+          el.setAttribute("title", "Tap to copy");
+          el.addEventListener("click", function () {
+            var txt = el.textContent ? el.textContent.trim() : "";
+            if (!txt || !navigator.clipboard || !navigator.clipboard.writeText) return;
+            navigator.clipboard.writeText(txt).then(function () {
+              el.classList.add("is-copied");
+              showMobToast("✓ Copied");
+              setTimeout(function () { el.classList.remove("is-copied"); }, 1200);
+            });
+          });
+        });
+
         if (regenBtn) regenBtn.addEventListener("click", async function () { closeTools(); renderMobProof(await computeWotsProof()); });
+
+        if (customInput) {
+          customInput.addEventListener("focus", function () {
+            setTimeout(function () {
+              if (customInput.scrollIntoView) customInput.scrollIntoView({ block: "center", behavior: "smooth" });
+            }, 220);
+          });
+        }
 
         if (customBtn && customForm) {
           customBtn.addEventListener("click", function () {
@@ -19222,6 +19307,7 @@ var qrcode = function() {
             isMobTampered = true; activeMobPayload = tamperedPayload; activeMobHash = tamperedHash;
             shell.classList.add("is-tampered");
             if (leadEl) leadEl.textContent = "Tamper detected: 1-char change broke WOTS+.";
+            if (dataLeadEl) dataLeadEl.textContent = "Tamper detected: 1-char change broke WOTS+.";
             if (inputEl) inputEl.textContent = tamperedPayload;
             if (hashEl) hashEl.textContent = tamperedHash;
             if (iconEl) iconEl.textContent = "✗";
