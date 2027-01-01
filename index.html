@@ -6716,7 +6716,7 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
-      padding-bottom: 8px;
+      padding-bottom: 96px;
     }
     #view-verify .btq-ver-panel[hidden] {
       display: none !important;
@@ -6799,6 +6799,13 @@
       max-width: 100%;
       overflow-x: auto;
       font-size: 11px;
+    }
+    #view-verify .btq-ver-tab,
+    #view-verify .btq-ver-btn,
+    #view-verify .btq-ver-link-btn,
+    #view-verify .btq-ver-info-btn {
+      -webkit-tap-highlight-color: transparent;
+      outline: none !important;
     }
   }
 
@@ -6934,7 +6941,13 @@
 .btq-mob-proof-shell .btq-mob-custom-input:focus,
 .btq-mob-proof-shell .btq-mob-custom-input:focus-visible{outline:none!important;border-color:#00e5ff!important;box-shadow:inset 0 0 0 1px rgba(0,229,255,.55)!important}
 /* Fix #3: Fit 45-char default payload on 1 clean line in FINGERPRINT */
-.btq-mob-proof-shell .btq-mob-fp-payload{max-width:340px!important;font-size:9.8px!important;padding:5px 6px!important}
+.btq-mob-proof-shell .btq-mob-fp-payload{max-width:340px!important;font-size:9.8px!important;padding:4px 4px 8px!important;border:none!important;border-bottom:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;background:transparent!important;color:rgba(255,255,255,.78)!important}
+.btq-mob-proof-shell .btq-mob-fp-hash{max-width:340px!important;padding:4px 4px 2px!important;border:none!important;border-radius:0!important;background:transparent!important}
+.btq-mob-proof-shell .btq-mob-fp-payload.is-copied,
+.btq-mob-proof-shell .btq-mob-fp-hash.is-copied{color:#2ee59d!important}
+/* Tamper: keep payload neutral and highlight ONLY the single mutated char in red */
+.btq-mob-proof-shell.is-tampered .btq-mob-fp-payload{border:none!important;border-bottom:1px solid rgba(255,77,109,.35)!important;background:transparent!important;color:rgba(255,255,255,.78)!important}
+.btq-mob-proof-shell .btq-mob-tamper-ch{color:#ff4d6d!important;font-weight:700!important;background:rgba(255,77,109,.22);border-radius:3px;padding:0 3px}
 </style>
 </head>
   <body>
@@ -9765,7 +9778,7 @@
               </div>
 
               <div id="btq-mob-panel-p2" class="btq-mob-panel btq-mob-panel--col" role="tabpanel">
-                <p id="btq-mob-proof-lead" class="btq-mob-tab-lead">Click any tile to pinpoint its hash digit.</p>
+                <p id="btq-mob-proof-lead" class="btq-mob-tab-lead">Tap any tile to pinpoint its hash digit.</p>
                 <div class="btq-mob-fp-body">
                   <svg id="btq-mob-hex-fp" class="btq-mob-hex-fp" width="244" height="208" viewBox="0 0 244 208" aria-label="Visual Hash Fingerprint"></svg>
                   <p class="btq-mob-hex-caption">Drawn from your hash. Each proof looks different.</p>
@@ -9892,7 +9905,7 @@
                   id="btq-ver-tx-input"
                   class="btq-ver-input"
                   type="text"
-                  placeholder="359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640"
+                  placeholder="Paste transaction hash"
                   spellcheck="false"
                 />
                 <div class="btq-ver-actions">
@@ -15664,7 +15677,7 @@
     text-align: left;
     white-space: pre-wrap;
     word-break: break-all;
-    max-height: 108px;
+    max-height: 126px;
     overflow-y: auto;
   }
 
@@ -15741,7 +15754,6 @@
     <div class="btq-qr-actions">
       <button type="button" id="btq-qr-copy-btn" class="btq-ver-btn">Copy Receipt</button>
       <button type="button" id="btq-qr-save-btn" class="btq-ver-btn btq-ver-btn--ghost">Save QR</button>
-      <button type="button" class="btq-ver-link-btn" data-qr-close="1">Close</button>
     </div>
     <p class="btq-qr-note">
       Generated 100% locally (0 bytes sent). Scan to capture the payload, SHA-256 hash, public key &amp; signature digest. Full 2,144 B signature verification stays in Save (.json) or Quantum Check.
@@ -19177,7 +19189,7 @@ var qrcode = function() {
           var hHex = res.msgHashHex || res.hashHex || "";
           activeMobHash = hHex;
           shell.classList.remove("is-tampered");
-          if (leadEl) leadEl.textContent = "Click any tile to pinpoint its hash digit.";
+          if (leadEl) leadEl.textContent = "Tap any tile to pinpoint its hash digit.";
           if (dataLeadEl) dataLeadEl.textContent = "The data your device just signed and verified.";
           if (inputEl) inputEl.textContent = res.inputStr;
           if (hashEl) hashEl.textContent = hHex;
@@ -19836,6 +19848,9 @@ var qrcode = function() {
       function renderVerifyOutcome(res, allowTamper) {
         if (!resultBox || !statusText || !kvBox) return;
         resultBox.hidden = false;
+        if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
+          requestAnimationFrame(function () { resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+        }
         resultBox.classList.toggle("is-pass", !!res.ok);
         resultBox.classList.toggle("is-fail", !res.ok);
         if (res.error) {
@@ -20084,6 +20099,9 @@ var qrcode = function() {
 
           txResultBox.hidden = false;
           txResultBox.classList.toggle("is-pass", overallOk);
+          if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
+            requestAnimationFrame(function () { txResultBox.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+          }
           txResultBox.classList.toggle("is-fail", !overallOk);
           if (txExtLink) {
             txExtLink.href = "https://explorer.bitqoin.cc/?tx=" + encodeURIComponent(txHash);
